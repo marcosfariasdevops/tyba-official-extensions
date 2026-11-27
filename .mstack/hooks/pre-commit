@@ -1,0 +1,10 @@
+#!/bin/sh
+previous_dir="$(git config --get mstack.previousHooksPath || echo "$(git rev-parse --git-common-dir)/hooks")"
+if [ -x "$previous_dir/pre-commit" ]; then
+  "$previous_dir/pre-commit" "$@" || exit $?
+fi
+if ! command -v mstack >/dev/null 2>&1; then
+  echo "mstack is not installed; skipping stage checks" >&2
+  exit 0
+fi
+exec mstack check --staged

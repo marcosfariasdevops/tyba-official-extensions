@@ -1,0 +1,14 @@
+{
+  "name": "tyba-official-extensions",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "sh scripts/build.sh",
+    "check": "sh scripts/check.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}
