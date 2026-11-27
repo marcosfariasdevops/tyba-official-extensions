@@ -46,9 +46,9 @@
    },
    {
     "protocol": "https",
-    "address": "relay.plex.direct",
+    "address": "172-16-0-1.abcdef0123456789.plex.direct",
     "port": 8443,
-    "uri": "https://relay.plex.direct:8443",
+    "uri": "https://172-16-0-1.abcdef0123456789.plex.direct:8443",
     "local": false,
     "relay": true,
     "IPv6": false
