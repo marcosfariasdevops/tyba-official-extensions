@@ -1,34 +1,15 @@
 // Draws each extension's 64x64 icon (rounded square, or a circle with r: 32, + play triangle) and writes it into its manifest.json as "icon".
-// Sources of bilibili and bilibili-tv get their own icon (SOURCE_ICONS, same shape, keyed "<extension>/<source id>").
+// A source of an extension gets its own icon through SOURCE_ICONS (same shape, keyed "<extension>/<source id>").
 // Re-run `node scripts/icon.mjs` when an icon changes.
 import { readFileSync, writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
 const S = 64, SS = 4;
 const ICONS = {
-  youtube: { bg: [0xff, 0x00, 0x33], fg: [0xff, 0xff, 0xff] },
-  peertube: { bg: [0xf1, 0x68, 0x0d], fg: [0x21, 0x1f, 0x20] },
-  "youtube-music": { bg: [0xff, 0x00, 0x33], fg: [0xff, 0xff, 0xff], r: 32 },
-  odysee: { bg: [0xef, 0x1c, 0x70], fg: [0xff, 0xff, 0xff] },
-  twitch: { bg: [0x91, 0x46, 0xff], fg: [0xff, 0xff, 0xff] },
-  kick: { bg: [0x53, 0xfc, 0x18], fg: [0x00, 0x00, 0x00] },
-  kotoplay: { bg: [0x22, 0xc3, 0xe6], fg: [0xff, 0xc4, 0x0a] },
-  mangadex: { bg: [0xff, 0x67, 0x40], fg: [0xff, 0xff, 0xff] },
-  bilibili: { bg: [0x00, 0xae, 0xec], fg: [0xff, 0xff, 0xff] },
-  "bilibili-tv": { bg: [0x00, 0xae, 0xec], fg: [0xff, 0xff, 0xff], r: 32 },
+  jellyfin: { bg: [0x00, 0xa4, 0xdc], fg: [0xff, 0xff, 0xff] },
 };
-const B = [0x00, 0xae, 0xec], W = [0xff, 0xff, 0xff];
-const SOURCE_ICONS = {
-  "bilibili/videos": { bg: B, fg: W },
-  "bilibili/live": { bg: [0xfb, 0x72, 0x99], fg: W },
-  "bilibili/anime": { bg: [0xff, 0x8c, 0x00], fg: W },
-  "bilibili/movies": { bg: [0x6c, 0x4c, 0xd8], fg: W },
-  "bilibili/music": { bg: [0x1d, 0xb9, 0x54], fg: W },
-  "bilibili-tv/videos": { bg: B, fg: W, r: 32 },
-  "bilibili-tv/anime": { bg: [0xff, 0x8c, 0x00], fg: W, r: 32 },
-  "bilibili-tv/shows": { bg: [0x6c, 0x4c, 0xd8], fg: W, r: 32 },
-  "bilibili-tv/dramas": { bg: [0xe6, 0x3e, 0x5c], fg: W, r: 32 },
-};
+// why: no extension in this repo has per-source icons yet; the loop below still reads this table for the day one does
+const SOURCE_ICONS = {};
 const TRI = [[24, 18], [24, 46], [46, 32]];
 
 function inRound(x, y, R) {
