@@ -1,0 +1,23 @@
+{
+  "id": "plex",
+  "name": "Plex",
+  "version": "0.1.0",
+  "minApi": "1.32.0",
+  "domains": ["plex.tv", "plex.direct"],
+  "userDomains": true,
+  "capabilities": ["search", "feed", "creator", "detail", "streams"],
+  "settings": [
+    {
+      "key": "token",
+      "type": "secret",
+      "title": "Plex token",
+      "hint": "Your X-Plex-Token. Without it the extension cannot reach your server."
+    },
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Server address",
+      "hint": "Optional. A direct address such as http://192.168.1.10:32400. Leave empty to find your server through plex.tv."
+    }
+  ]
+}
