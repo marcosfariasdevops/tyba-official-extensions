@@ -1,0 +1,61 @@
+{
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "format": "Item Tile",
+   "size": "17473"
+  },
+  {
+   "name": "frankensteinormo0000shel_g7b4.epub",
+   "source": "derivative",
+   "format": "EPUB",
+   "size": "1317900",
+   "private": "true"
+  },
+  {
+   "name": "frankensteinormo0000shel_g7b4.lcpdf",
+   "source": "derivative",
+   "format": "LCP Encrypted PDF",
+   "size": "10830513"
+  },
+  {
+   "name": "frankensteinormo0000shel_g7b4.pdf",
+   "source": "derivative",
+   "format": "Text PDF",
+   "size": "10502336",
+   "private": "true"
+  }
+ ],
+ "metadata": {
+  "identifier": "frankensteinormo0000shel_g7b4",
+  "creator": "Shelley, Mary Wollstonecraft, 1797-1851",
+  "date": "2010",
+  "description": [
+   "240 pages ; 21 cm",
+   "--by the glimmer of the half-extinguished light, I saw the dull yellow eye of the creature open; it breathed hard, and a convulsive motion agitated its limbs. In a secret attic lab, young victor Frankenstein creates what no man has ever created before. It's an electrifying, brilliant achievement. But it is a monster. A monster that will torment his creator until his dying day",
+   "Unabridged & annotated",
+   "Written in 1818",
+   "Dalmatian Press Classics offer enjoyable editions of great works of literature. The unabridged texts are enhanced with helpful footnotes. Punctuation and spelling have been updated to conform to modern American usage"
+  ],
+  "language": "eng",
+  "mediatype": "texts",
+  "subject": [
+   "Frankenstein, Victor (Fictitious character)",
+   "Frankenstein, Victor (Fictitious character) -- Fiction",
+   "Horror tales, English",
+   "Monsters -- Fiction",
+   "Scientists -- Fiction",
+   "Scientists",
+   "Monsters"
+  ],
+  "title": "Frankenstein : or, the Modern Prometheus",
+  "publicdate": "2019-11-16 12:42:46",
+  "access-restricted-item": "true",
+  "collection": [
+   "internetarchivebooks",
+   "inlibrary",
+   "printdisabled"
+  ]
+ }
+}
