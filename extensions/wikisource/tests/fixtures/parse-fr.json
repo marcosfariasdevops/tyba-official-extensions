@@ -1,0 +1,14 @@
+{
+ "parse": {
+  "title": "Les Misérables",
+  "pageid": 5529,
+  "redirects": [],
+  "text": "<div class=\"mw-content-ltr mw-parser-output\" lang=\"fr\" dir=\"ltr\"><div id=\"ws-data\" class=\"ws-noexport\" style=\"display:none;speak:none\"><span class=\"ws-type\">book</span><span class=\"ws-title\"><span itemprop=\"name\">Les Misérables</span></span><span class=\"ws-author\"><a href=\"/wiki/Auteur:Victor_Hugo\" title=\"Auteur:Victor Hugo\">Victor Hugo</a></span><span class=\"ws-illustrator\"><a href=\"/wiki/Auteur:Georges_Jeanniot\" title=\"Auteur:Georges Jeanniot\">Georges Jeanniot</a></span><span class=\"ws-publisher\">Émile Testard</span><span class=\"ws-year\">1890</span><span class=\"ws-place\">Paris</span><span class=\"ws-progress\">T</span><span class=\"ws-volume\">5 tomes</span><span class=\"ws-scan\">Hugo - Les Misérables Tome I (1890).djvu</span><span class=\"ws-cover\">Hugo - Les Misérables Tome I (1890).djvu/3</span><span class=\"ws-pages\">NP</span><span class=\"Z3988\" title=\"ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.place=Paris&amp;rft.spage=NP&amp;rft.genre=book&amp;rft.au=Victor+Hugo&amp;rft.pub=%C3%89mile+Testard&amp;rft.btitle=%3Cspan+itemprop%3D%22name%22%3ELes+Mis%C3%A9rables%3C%2Fspan%3E&amp;rft.epage=NP&amp;rft.date=1890&amp;rfr&#95;id=https%3A%2F%2Ffr.wikisource.org%2Fwiki%2FLes&#95;Mis%25C3%25A9rables\">&#160;</span></div></div>",
+  "displaytitle": "<span lang=\"fr\" dir=\"ltr\"><span class=\"mw-page-title-main\">Les Misérables</span></span>",
+  "properties": {
+   "defaultsort": "miserables",
+   "wikibase_item": "Q23011963",
+   "wikibase-badge-Q20748093": ""
+  }
+ }
+}
