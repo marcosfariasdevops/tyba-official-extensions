@@ -1,0 +1,161 @@
+{
+    "call": "search",
+    "args": [
+        "alice wonderland",
+        null
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://en.wikisource.org/w/api.php?action=query&generator=search&gsrsearch=alice%20wonderland&gsrnamespace=0&gsrlimit=20&gsroffset=0&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=320&ppprop=disambiguation&format=json&formatversion=2",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (wikisource; +https://gitlab.com/marcosFariasDev/tyba-official-extensions)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://en.wikisource.org/w/api.php?action=query&generator=search&gsrsearch=alice%20wonderland&gsrnamespace=0&gsrlimit=20&gsroffset=0&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=320&ppprop=disambiguation&format=json&formatversion=2",
+                "status": 200,
+                "headers": {
+                    "accept-ranges": "bytes",
+                    "age": "0",
+                    "cache-control": "private, must-revalidate, max-age=0",
+                    "content-disposition": "inline; filename=api-result.json",
+                    "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+                    "content-type": "application/json; charset=utf-8",
+                    "date": "Mon, 30 Nov 2026 19:12:44 GMT",
+                    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+                    "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+                    "server": "mw-api-ext.eqiad.migration-67b76c454c-h9bpz",
+                    "server-timing": "cache;desc=\"pass\", host;desc=\"cp7011\",co_id;desc=\"EFBC2262A7D30BE308B573D6EB0EE56FF59E0086\"",
+                    "set-cookie": "WMF-Last-Access=30-Nov-2026;Path=/;HttpOnly;secure;Expires=Fri, 01 Jan 2027 12:00:00 GMT, WMF-Last-Access-Global=30-Nov-2026;Path=/;Domain=.wikisource.org;HttpOnly;secure;Expires=Fri, 01 Jan 2027 12:00:00 GMT, GeoIP=BR:SP:S__o_Paulo:-23.55:-46.64:v4; Path=/; secure; Domain=.wikisource.org, NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600, WMF-Uniq=NZ3dDcTi1kRPFY76fAcLYgQoAAAAAFvdtjoE4FE1SwpjwjI-0k5um-731CG4TvVD;Domain=.wikisource.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Tue, 30 Nov 2027 00:00:00 GMT",
+                    "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+                    "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+                    "x-analytics": "",
+                    "x-cache": "cp7011 miss, cp7011 pass",
+                    "x-cache-status": "pass",
+                    "x-client-ip": "149.102.251.213",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "DENY",
+                    "x-request-id": "37523d95-ead7-4ad5-9774-f1b7187baea9",
+                    "x-search-id": "e5ztejrcf14mqe1f5dam0394g"
+                },
+                "body": "{\"batchcomplete\":true,\"continue\":{\"gsroffset\":20,\"continue\":\"gsroffset||\"},\"query\":{\"pages\":[{\"pageid\":581,\"ns\":0,\"title\":\"Alice's Adventures in Wonderland (1866)\",\"index\":7,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Alice_frontispiece-937x1333.jpg/330px-Alice_frontispiece-937x1333.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":455}},{\"pageid\":1434,\"ns\":0,\"title\":\"Through the Looking-Glass, and What Alice Found There\",\"index\":8,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Chessboard480.svg/330px-Chessboard480.svg.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":320}},{\"pageid\":42116,\"ns\":0,\"title\":\"Alice in Wonderland\",\"index\":2,\"pageprops\":{\"disambiguation\":\"\"}},{\"pageid\":57152,\"ns\":0,\"title\":\"You Are Old, Father William\",\"index\":18},{\"pageid\":264974,\"ns\":0,\"title\":\"Alice in Wonderland (Berlin)\",\"index\":4,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Alice_in_Wonderland_1.jpg/330px-Alice_in_Wonderland_1.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":412}},{\"pageid\":457140,\"ns\":0,\"title\":\"Alice's Adventures in Wonderland (1907)\",\"index\":9,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Alice%27s_Adventures_in_Wonderland_-_Carroll%2C_Robinson_-_S008_-_%27Off_with_her_head%21%27.jpg/330px-Alice%27s_Adventures_in_Wonderland_-_Carroll%2C_Robinson_-_S008_-_%27Off_with_her_head%21%27.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":434}},{\"pageid\":595229,\"ns\":0,\"title\":\"Alice in Wonderland (Kern)\",\"index\":6,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Alice_in_Wonderland_%28Jerome_Kern%29.jpg/330px-Alice_in_Wonderland_%28Jerome_Kern%29.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":408}},{\"pageid\":619600,\"ns\":0,\"title\":\"Alice in Wonderland in Words of One Syllable\",\"index\":1,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Alice%27s_adventures_in_Wonderland_-_%28IA_alicesadventures00carr_21%29_%28page_1_crop%29.jpg/330px-Alice%27s_adventures_in_Wonderland_-_%28IA_alicesadventures00carr_21%29_%28page_1_crop%29.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":317}},{\"pageid\":619608,\"ns\":0,\"title\":\"Alice in Wonderland in Words of One Syllable/Chapter 1\",\"index\":13,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Alice_par_John_Tenniel_02.svg/330px-Alice_par_John_Tenniel_02.svg.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":490}},{\"pageid\":793951,\"ns\":0,\"title\":\"Alice in Wonderland (1903 film)\",\"index\":3,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Alice_in_Wonderland_%281903%29_-_yt.webm/330px-Alice_in_Wonderland_%281903%29_-_yt.webm.jpg\",\"width\":320,\"height\":240}},{\"pageid\":1594209,\"ns\":0,\"title\":\"Alice's Adventures in Wonderland\",\"index\":5,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Alice_par_John_Tenniel_02.png/330px-Alice_par_John_Tenniel_02.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":490}},{\"pageid\":1943948,\"ns\":0,\"title\":\"Alice's Adventures Under Ground\",\"index\":14,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/AAUG_dedication_decoration.png/330px-AAUG_dedication_decoration.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":480}},{\"pageid\":3600099,\"ns\":0,\"title\":\"Alice\",\"index\":15,\"pageprops\":{\"disambiguation\":\"\"}},{\"pageid\":3752382,\"ns\":0,\"title\":\"Alice in Wonderland in Words of One Syllable/Chapter 3\",\"index\":20,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Alice_par_John_Tenniel_10.png/330px-Alice_par_John_Tenniel_10.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":243}},{\"pageid\":3752427,\"ns\":0,\"title\":\"Alice in Wonderland in Words of One Syllable/Chapter 9\",\"index\":19,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Alice_par_John_Tenniel_32.png/330px-Alice_par_John_Tenniel_32.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":476}},{\"pageid\":3752442,\"ns\":0,\"title\":\"Alice in Wonderland in Words of One Syllable/Advertisement\",\"index\":11},{\"pageid\":3752482,\"ns\":0,\"title\":\"All in the Golden Afternoon\",\"index\":16},{\"pageid\":3997152,\"ns\":0,\"title\":\"Alice's Adventures in Wonderland (Rackham)\",\"index\":17,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Alice-Rackham-002.jpg/330px-Alice-Rackham-002.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail\",\"width\":320,\"height\":398}},{\"pageid\":4408762,\"ns\":0,\"title\":\"Alice's Wonderland\",\"index\":10,\"thumbnail\":{\"source\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Alice%27s_Wonderland_%281923%29_02.webm/330px-Alice%27s_Wonderland_%281923%29_02.webm.jpg\",\"width\":320,\"height\":248}},{\"pageid\":5279648,\"ns\":0,\"title\":\"Notes and Queries/Series 12/Volume 6/Number 107/'Alice in Wonderland' and Wordsworth's 'Leech-gatherer'\",\"index\":12}]}}"
+            }
+        }
+    ],
+    "output": {
+        "items": [
+            {
+                "id": "en:Alice in Wonderland in Words of One Syllable",
+                "type": "book",
+                "title": "Alice in Wonderland in Words of One Syllable",
+                "url": "https://en.wikisource.org/wiki/Alice_in_Wonderland_in_Words_of_One_Syllable",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Alice%27s_adventures_in_Wonderland_-_%28IA_alicesadventures00carr_21%29_%28page_1_crop%29.jpg/330px-Alice%27s_adventures_in_Wonderland_-_%28IA_alicesadventures00carr_21%29_%28page_1_crop%29.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice in Wonderland (1903 film)",
+                "type": "book",
+                "title": "Alice in Wonderland (1903 film)",
+                "url": "https://en.wikisource.org/wiki/Alice_in_Wonderland_(1903_film)",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Alice_in_Wonderland_%281903%29_-_yt.webm/330px-Alice_in_Wonderland_%281903%29_-_yt.webm.jpg",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice in Wonderland (Berlin)",
+                "type": "book",
+                "title": "Alice in Wonderland (Berlin)",
+                "url": "https://en.wikisource.org/wiki/Alice_in_Wonderland_(Berlin)",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Alice_in_Wonderland_1.jpg/330px-Alice_in_Wonderland_1.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice's Adventures in Wonderland",
+                "type": "book",
+                "title": "Alice's Adventures in Wonderland",
+                "url": "https://en.wikisource.org/wiki/Alice's_Adventures_in_Wonderland",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Alice_par_John_Tenniel_02.png/330px-Alice_par_John_Tenniel_02.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice in Wonderland (Kern)",
+                "type": "book",
+                "title": "Alice in Wonderland (Kern)",
+                "url": "https://en.wikisource.org/wiki/Alice_in_Wonderland_(Kern)",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Alice_in_Wonderland_%28Jerome_Kern%29.jpg/330px-Alice_in_Wonderland_%28Jerome_Kern%29.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice's Adventures in Wonderland (1866)",
+                "type": "book",
+                "title": "Alice's Adventures in Wonderland (1866)",
+                "url": "https://en.wikisource.org/wiki/Alice's_Adventures_in_Wonderland_(1866)",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Alice_frontispiece-937x1333.jpg/330px-Alice_frontispiece-937x1333.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Through the Looking-Glass, and What Alice Found There",
+                "type": "book",
+                "title": "Through the Looking-Glass, and What Alice Found There",
+                "url": "https://en.wikisource.org/wiki/Through_the_Looking-Glass%2C_and_What_Alice_Found_There",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Chessboard480.svg/330px-Chessboard480.svg.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice's Adventures in Wonderland (1907)",
+                "type": "book",
+                "title": "Alice's Adventures in Wonderland (1907)",
+                "url": "https://en.wikisource.org/wiki/Alice's_Adventures_in_Wonderland_(1907)",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Alice%27s_Adventures_in_Wonderland_-_Carroll%2C_Robinson_-_S008_-_%27Off_with_her_head%21%27.jpg/330px-Alice%27s_Adventures_in_Wonderland_-_Carroll%2C_Robinson_-_S008_-_%27Off_with_her_head%21%27.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice's Wonderland",
+                "type": "book",
+                "title": "Alice's Wonderland",
+                "url": "https://en.wikisource.org/wiki/Alice's_Wonderland",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Alice%27s_Wonderland_%281923%29_02.webm/330px-Alice%27s_Wonderland_%281923%29_02.webm.jpg",
+                "language": "en"
+            },
+            {
+                "id": "en:Notes and Queries",
+                "type": "book",
+                "title": "Notes and Queries",
+                "url": "https://en.wikisource.org/wiki/Notes_and_Queries",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice's Adventures Under Ground",
+                "type": "book",
+                "title": "Alice's Adventures Under Ground",
+                "url": "https://en.wikisource.org/wiki/Alice's_Adventures_Under_Ground",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/AAUG_dedication_decoration.png/330px-AAUG_dedication_decoration.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:All in the Golden Afternoon",
+                "type": "book",
+                "title": "All in the Golden Afternoon",
+                "url": "https://en.wikisource.org/wiki/All_in_the_Golden_Afternoon",
+                "language": "en"
+            },
+            {
+                "id": "en:Alice's Adventures in Wonderland (Rackham)",
+                "type": "book",
+                "title": "Alice's Adventures in Wonderland (Rackham)",
+                "url": "https://en.wikisource.org/wiki/Alice's_Adventures_in_Wonderland_(Rackham)",
+                "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Alice-Rackham-002.jpg/330px-Alice-Rackham-002.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+                "language": "en"
+            },
+            {
+                "id": "en:You Are Old, Father William",
+                "type": "book",
+                "title": "You Are Old, Father William",
+                "url": "https://en.wikisource.org/wiki/You_Are_Old%2C_Father_William",
+                "language": "en"
+            }
+        ],
+        "nextCursor": "en:20"
+    }
+}

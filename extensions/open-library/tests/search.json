@@ -1,0 +1,290 @@
+{
+    "call": "search",
+    "args": [
+        "frankenstein",
+        null
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://openlibrary.org/search.json?q=frankenstein%20ebook_access%3Apublic&fields=key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i&limit=20&page=1",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (open-library)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://openlibrary.org/search.json?q=frankenstein%20ebook_access%3Apublic&fields=key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i&limit=20&page=1",
+                "status": 200,
+                "headers": {
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 19:13:07 GMT",
+                    "referrer-policy": "no-referrer-when-downgrade",
+                    "server": "nginx/1.30.8",
+                    "server-timing": "total;dur=1321.0, solr;dur=1312.6;desc=\"1 call\"",
+                    "vary": "Origin",
+                    "x-served-by": "FastAPI"
+                },
+                "body": "{\"numFound\":41,\"start\":0,\"numFoundExact\":true,\"num_found\":41,\"documentation_url\":\"https://openlibrary.org/dev/docs/api/search\",\"q\":\"frankenstein ebook_access:public\",\"offset\":null,\"docs\":[{\"author_name\":[\"Mary Shelley\"],\"cover_i\":12356249,\"ebook_access\":\"public\",\"first_publish_year\":1818,\"key\":\"/works/OL450063W\",\"language\":[\"rus\",\"dut\",\"chi\",\"ita\",\"ger\",\"por\",\"spa\",\"eng\",\"fre\"],\"title\":\"Frankenstein; or, The Modern Prometheus\",\"editions\":{\"numFound\":8,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL36620178M\",\"title\":\"Frankenstein\",\"cover_i\":12513880,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Shelley\"],\"cover_i\":7267770,\"ebook_access\":\"public\",\"first_publish_year\":1818,\"key\":\"/works/OL25595002W\",\"language\":[\"rus\",\"eng\",\"fre\"],\"title\":\"Mary Shelley's Frankenstein; or, the Modern Prometheus (1818 text)\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL25422618M\",\"title\":\"Frankenstein\",\"cover_i\":15113302,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Shelley\"],\"ebook_access\":\"public\",\"first_publish_year\":1816,\"key\":\"/works/OL41706747W\",\"language\":[\"eng\",\"alb\"],\"title\":\"Frankenstein\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL58840668M\",\"title\":\"frankenstein\",\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Bram Stoker\"],\"cover_i\":12216503,\"ebook_access\":\"public\",\"first_publish_year\":1897,\"key\":\"/works/OL85892W\",\"language\":[\"rus\",\"dut\",\"chi\",\"hun\",\"tur\",\"alb\",\"ita\",\"gle\",\"cat\",\"ger\",\"por\",\"spa\",\"pol\",\"eng\",\"glg\",\"fre\"],\"title\":\"Dracula\",\"editions\":{\"numFound\":5,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL37044817M\",\"title\":\"Dracula\",\"cover_i\":12622155,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Shelley\"],\"cover_i\":882662,\"ebook_access\":\"public\",\"first_publish_year\":1826,\"key\":\"/works/OL450124W\",\"language\":[\"ger\",\"ita\",\"eng\"],\"title\":\"The Last Man\",\"editions\":{\"numFound\":4,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL51733443M\",\"title\":\"The Last Man\",\"cover_i\":14634041,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Alfred V. Frankenstein\"],\"ebook_access\":\"public\",\"first_publish_year\":1925,\"key\":\"/works/OL31100754W\",\"language\":[\"eng\"],\"title\":\"Syncopating Saxophones\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL59066245M\",\"title\":\"Syncopating Saxophones\",\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Kuno Frankenstein\"],\"cover_i\":6487055,\"ebook_access\":\"public\",\"first_publish_year\":1896,\"key\":\"/works/OL11388431W\",\"language\":[\"ger\"],\"title\":\"Der Arbeiterschutz\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL23293647M\",\"title\":\"Arbeiterschutz\",\"cover_i\":6487055,\"language\":[\"ger\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Wollstonecraft Shelley\"],\"ebook_access\":\"public\",\"first_publish_year\":2026,\"key\":\"/works/OL45991980W\",\"language\":[\"eng\"],\"title\":\"Frankenstein\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL62710922M\",\"title\":\"Frankenstein\",\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Johannes von Frankenstein\"],\"cover_i\":5858677,\"ebook_access\":\"public\",\"first_publish_year\":1882,\"key\":\"/works/OL7838053W\",\"language\":[\"ger\"],\"title\":\"Der Kreuziger des Johannes von Frankenstein\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL6915242M\",\"title\":\"Der Kreuziger des Johannes von Frankenstein\",\"cover_i\":5858677,\"language\":[\"ger\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Kuno Frankenstein\"],\"cover_i\":6176901,\"ebook_access\":\"public\",\"first_publish_year\":1894,\"key\":\"/works/OL7842396W\",\"language\":[\"ger\"],\"title\":\"Vierteljahrsschrift für Staats-und Volkswirtschaft für Litteratur und ..\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL23463391M\",\"title\":\"Vierteljahrsschrift für Staats-und Volkswirtschaft für Litteratur und ...\",\"cover_i\":6176901,\"language\":[\"ger\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"John Frankenstein\"],\"cover_i\":6830263,\"ebook_access\":\"public\",\"first_publish_year\":1864,\"key\":\"/works/OL15867721W\",\"language\":[\"eng\"],\"title\":\"American art: its awful altitude\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL24776311M\",\"title\":\"American art: its awful altitude\",\"cover_i\":6830263,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"John Frankenstein\"],\"cover_i\":6884050,\"ebook_access\":\"public\",\"first_publish_year\":1864,\"key\":\"/works/OL16073657W\",\"language\":[\"eng\"],\"title\":\"American art: its awful altitude\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL24970173M\",\"title\":\"American art: its awful altitude\",\"cover_i\":6884050,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"John Frankenstein\"],\"cover_i\":6879559,\"ebook_access\":\"public\",\"first_publish_year\":1864,\"key\":\"/works/OL16047626W\",\"language\":[\"eng\"],\"title\":\"American art: its awful altitude\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL24948195M\",\"title\":\"American art: its awful altitude\",\"cover_i\":6879559,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"John Frankenstein\"],\"cover_i\":6853638,\"ebook_access\":\"public\",\"first_publish_year\":1864,\"key\":\"/works/OL15924450W\",\"language\":[\"eng\"],\"title\":\"American art: its awful altitude\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL24830661M\",\"title\":\"American art: its awful altitude\",\"cover_i\":6853638,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Carl Frankenstein\"],\"cover_i\":9656169,\"ebook_access\":\"public\",\"first_publish_year\":1927,\"key\":\"/works/OL1576208W\",\"language\":[\"ger\"],\"title\":\"Franz Joseph Molitors Metaphysische Geschichtsphilosophie\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL14023861M\",\"title\":\"Franz Joseph Molitors Metaphysische Geschichtsphilosophie\",\"cover_i\":9656169,\"language\":[\"ger\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Shelley\"],\"ebook_access\":\"public\",\"first_publish_year\":1921,\"key\":\"/works/OL43203415W\",\"language\":[\"eng\"],\"title\":\"frankenstein\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL58840663M\",\"title\":\"frankenstein\",\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Shelley\"],\"cover_i\":6011616,\"ebook_access\":\"public\",\"first_publish_year\":1823,\"key\":\"/works/OL24218871W\",\"title\":\"Frankenstein - 2/2\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL20459569M\",\"title\":\"Frankenstein: or, The modern Prometheus\",\"cover_i\":6011616,\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mrs Shelley\"],\"cover_i\":14964606,\"ebook_access\":\"public\",\"first_publish_year\":1888,\"key\":\"/works/OL35323911W\",\"language\":[\"eng\"],\"title\":\"Frankenstein. Or The Modern Prometheus.\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL47737636M\",\"title\":\"Frankenstein. Or The Modern Prometheus.\",\"cover_i\":14964606,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Mary Wollstonecraft Shelley\"],\"ebook_access\":\"public\",\"key\":\"/works/OL46170599W\",\"language\":[\"fre\"],\"title\":\"Frankenstein, ou le Prométhée moderne Volume 1 (of 3)\",\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL62713666M\",\"title\":\"Frankenstein, ou le Prométhée moderne Volume 1 (of 3)\",\"language\":[\"fre\"],\"ebook_access\":\"public\"}]}},{\"author_name\":[\"Robert Louis Stevenson\"],\"cover_i\":295773,\"ebook_access\":\"public\",\"first_publish_year\":1875,\"key\":\"/works/OL24156W\",\"language\":[\"rus\",\"epo\",\"yid\",\"fre\",\"chi\",\"und\",\"por\",\"ger\",\"spa\",\"eng\",\"ita\",\"jpn\"],\"title\":\"The Strange Case of Dr. Jekyll and Mr. Hyde\",\"editions\":{\"numFound\":10,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"key\":\"/books/OL37044555M\",\"title\":\"The Strange Case of Dr. Jekyll and Mr. Hyde\",\"cover_i\":12621821,\"language\":[\"eng\"],\"ebook_access\":\"public\"}]}}]}"
+            }
+        }
+    ],
+    "output": {
+        "items": [
+            {
+                "id": "OL36620178M",
+                "type": "book",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/books/OL36620178M",
+                "creator": {
+                    "id": "Mary Shelley",
+                    "name": "Mary Shelley"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/12513880-M.jpg",
+                "publishedAtMillis": -4796668800000,
+                "language": "en"
+            },
+            {
+                "id": "OL25422618M",
+                "type": "book",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/books/OL25422618M",
+                "creator": {
+                    "id": "Mary Shelley",
+                    "name": "Mary Shelley"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/15113302-M.jpg",
+                "publishedAtMillis": -4796668800000,
+                "language": "en"
+            },
+            {
+                "id": "OL58840668M",
+                "type": "book",
+                "title": "frankenstein",
+                "url": "https://openlibrary.org/books/OL58840668M",
+                "creator": {
+                    "id": "Mary Shelley",
+                    "name": "Mary Shelley"
+                },
+                "publishedAtMillis": -4859827200000,
+                "language": "en"
+            },
+            {
+                "id": "OL37044817M",
+                "type": "book",
+                "title": "Dracula",
+                "url": "https://openlibrary.org/books/OL37044817M",
+                "creator": {
+                    "id": "Bram Stoker",
+                    "name": "Bram Stoker"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/12622155-M.jpg",
+                "publishedAtMillis": -2303596800000,
+                "language": "en"
+            },
+            {
+                "id": "OL51733443M",
+                "type": "book",
+                "title": "The Last Man",
+                "url": "https://openlibrary.org/books/OL51733443M",
+                "creator": {
+                    "id": "Mary Shelley",
+                    "name": "Mary Shelley"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/14634041-M.jpg",
+                "publishedAtMillis": -4544208000000,
+                "language": "en"
+            },
+            {
+                "id": "OL59066245M",
+                "type": "book",
+                "title": "Syncopating Saxophones",
+                "url": "https://openlibrary.org/books/OL59066245M",
+                "creator": {
+                    "id": "Alfred V. Frankenstein",
+                    "name": "Alfred V. Frankenstein"
+                },
+                "publishedAtMillis": -1420070400000,
+                "language": "en"
+            },
+            {
+                "id": "OL23293647M",
+                "type": "book",
+                "title": "Arbeiterschutz",
+                "url": "https://openlibrary.org/books/OL23293647M",
+                "creator": {
+                    "id": "Kuno Frankenstein",
+                    "name": "Kuno Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6487055-M.jpg",
+                "publishedAtMillis": -2335219200000,
+                "language": "de"
+            },
+            {
+                "id": "OL62710922M",
+                "type": "book",
+                "title": "Frankenstein",
+                "url": "https://openlibrary.org/books/OL62710922M",
+                "creator": {
+                    "id": "Mary Wollstonecraft Shelley",
+                    "name": "Mary Wollstonecraft Shelley"
+                },
+                "publishedAtMillis": 1767225600000,
+                "language": "en"
+            },
+            {
+                "id": "OL6915242M",
+                "type": "book",
+                "title": "Der Kreuziger des Johannes von Frankenstein",
+                "url": "https://openlibrary.org/books/OL6915242M",
+                "creator": {
+                    "id": "Johannes von Frankenstein",
+                    "name": "Johannes von Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/5858677-M.jpg",
+                "publishedAtMillis": -2776982400000,
+                "language": "de"
+            },
+            {
+                "id": "OL23463391M",
+                "type": "book",
+                "title": "Vierteljahrsschrift für Staats-und Volkswirtschaft für Litteratur und ...",
+                "url": "https://openlibrary.org/books/OL23463391M",
+                "creator": {
+                    "id": "Kuno Frankenstein",
+                    "name": "Kuno Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6176901-M.jpg",
+                "publishedAtMillis": -2398291200000,
+                "language": "de"
+            },
+            {
+                "id": "OL24776311M",
+                "type": "book",
+                "title": "American art: its awful altitude",
+                "url": "https://openlibrary.org/books/OL24776311M",
+                "creator": {
+                    "id": "John Frankenstein",
+                    "name": "John Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6830263-M.jpg",
+                "publishedAtMillis": -3345062400000,
+                "language": "en"
+            },
+            {
+                "id": "OL24970173M",
+                "type": "book",
+                "title": "American art: its awful altitude",
+                "url": "https://openlibrary.org/books/OL24970173M",
+                "creator": {
+                    "id": "John Frankenstein",
+                    "name": "John Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6884050-M.jpg",
+                "publishedAtMillis": -3345062400000,
+                "language": "en"
+            },
+            {
+                "id": "OL24948195M",
+                "type": "book",
+                "title": "American art: its awful altitude",
+                "url": "https://openlibrary.org/books/OL24948195M",
+                "creator": {
+                    "id": "John Frankenstein",
+                    "name": "John Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6879559-M.jpg",
+                "publishedAtMillis": -3345062400000,
+                "language": "en"
+            },
+            {
+                "id": "OL24830661M",
+                "type": "book",
+                "title": "American art: its awful altitude",
+                "url": "https://openlibrary.org/books/OL24830661M",
+                "creator": {
+                    "id": "John Frankenstein",
+                    "name": "John Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6853638-M.jpg",
+                "publishedAtMillis": -3345062400000,
+                "language": "en"
+            },
+            {
+                "id": "OL14023861M",
+                "type": "book",
+                "title": "Franz Joseph Molitors Metaphysische Geschichtsphilosophie",
+                "url": "https://openlibrary.org/books/OL14023861M",
+                "creator": {
+                    "id": "Carl Frankenstein",
+                    "name": "Carl Frankenstein"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/9656169-M.jpg",
+                "publishedAtMillis": -1356998400000,
+                "language": "de"
+            },
+            {
+                "id": "OL58840663M",
+                "type": "book",
+                "title": "frankenstein",
+                "url": "https://openlibrary.org/books/OL58840663M",
+                "creator": {
+                    "id": "Mary Shelley",
+                    "name": "Mary Shelley"
+                },
+                "publishedAtMillis": -1546300800000,
+                "language": "en"
+            },
+            {
+                "id": "OL20459569M",
+                "type": "book",
+                "title": "Frankenstein: or, The modern Prometheus",
+                "url": "https://openlibrary.org/books/OL20459569M",
+                "creator": {
+                    "id": "Mary Shelley",
+                    "name": "Mary Shelley"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/6011616-M.jpg",
+                "publishedAtMillis": -4638902400000
+            },
+            {
+                "id": "OL47737636M",
+                "type": "book",
+                "title": "Frankenstein. Or The Modern Prometheus.",
+                "url": "https://openlibrary.org/books/OL47737636M",
+                "creator": {
+                    "id": "Mrs Shelley",
+                    "name": "Mrs Shelley"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/14964606-M.jpg",
+                "publishedAtMillis": -2587680000000,
+                "language": "en"
+            },
+            {
+                "id": "OL62713666M",
+                "type": "book",
+                "title": "Frankenstein, ou le Prométhée moderne Volume 1 (of 3)",
+                "url": "https://openlibrary.org/books/OL62713666M",
+                "creator": {
+                    "id": "Mary Wollstonecraft Shelley",
+                    "name": "Mary Wollstonecraft Shelley"
+                },
+                "language": "fr"
+            },
+            {
+                "id": "OL37044555M",
+                "type": "book",
+                "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+                "url": "https://openlibrary.org/books/OL37044555M",
+                "creator": {
+                    "id": "Robert Louis Stevenson",
+                    "name": "Robert Louis Stevenson"
+                },
+                "thumbnail": "https://covers.openlibrary.org/b/id/12621821-M.jpg",
+                "publishedAtMillis": -2997907200000,
+                "language": "en"
+            }
+        ],
+        "nextCursor": "2"
+    }
+}

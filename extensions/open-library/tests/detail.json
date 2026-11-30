@@ -1,0 +1,72 @@
+{
+    "call": "detail",
+    "args": [
+        "OL20510238M"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://openlibrary.org/books/OL20510238M.json",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (open-library)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://openlibrary.org/books/OL20510238M.json",
+                "status": 200,
+                "headers": {
+                    "access-control-allow-method": "GET, OPTIONS",
+                    "access-control-allow-origin": "*",
+                    "access-control-max-age": "86400",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 19:13:10 GMT",
+                    "referrer-policy": "no-referrer-when-downgrade",
+                    "server": "nginx/1.30.8",
+                    "vary": "Accept-Encoding",
+                    "x-ol-stats": "\"MC 2 0.001 TT 0 0.006\""
+                },
+                "body": "{\"title\": \"Frankenstein, Or, The Modern Prometheus\", \"authors\": [{\"key\": \"/authors/OL25342A\"}], \"publish_date\": \"1869\", \"publishers\": [\"Sever, Francis, & Co.\"], \"covers\": [6085279], \"type\": {\"key\": \"/type/edition\"}, \"key\": \"/books/OL20510238M\", \"works\": [{\"key\": \"/works/OL450063W\"}], \"identifiers\": {}, \"classifications\": {}, \"publish_places\": [\"Boston, MA, USA\", \"and Cambridge, MA, USA\"], \"languages\": [{\"key\": \"/languages/eng\"}], \"number_of_pages\": 177, \"ocaid\": \"frankensteinorm00shelgoog\", \"oclc_numbers\": [\"1051623253\"], \"source_records\": [\"marc:marc_columbia/Columbia-extract-20221130-032.mrc:201479773:1285\"], \"latest_revision\": 11, \"revision\": 11, \"created\": {\"type\": \"/type/datetime\", \"value\": \"2008-10-27T05:50:38.445299\"}, \"last_modified\": {\"type\": \"/type/datetime\", \"value\": \"2022-12-12T13:31:14.820816\"}}"
+            }
+        },
+        {
+            "request": {
+                "url": "https://openlibrary.org/search.json?q=edition_key%3AOL20510238M&fields=key,author_name,subject,editions,editions.key,editions.ebook_access&limit=1",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (open-library)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://openlibrary.org/search.json?q=edition_key%3AOL20510238M&fields=key,author_name,subject,editions,editions.key,editions.ebook_access&limit=1",
+                "status": 200,
+                "headers": {
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 19:13:11 GMT",
+                    "referrer-policy": "no-referrer-when-downgrade",
+                    "server": "nginx/1.30.8",
+                    "server-timing": "total;dur=749.6, solr;dur=732.1;desc=\"1 call\"",
+                    "vary": "Origin, Accept-Encoding",
+                    "x-served-by": "FastAPI"
+                },
+                "body": "{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"num_found\":1,\"documentation_url\":\"https://openlibrary.org/dev/docs/api/search\",\"q\":\"edition_key:OL20510238M\",\"offset\":null,\"docs\":[{\"author_name\":[\"Mary Shelley\"],\"key\":\"/works/OL450063W\",\"subject\":[\"Frankenstein (Fictitious character)\",\"Frankenstein's monster (Fictitious character)\",\"Fiction\",\"Victor Frankenstein (Fictitious character)\",\"Scientists\",\"Monsters\",\"Fiction, horror\",\"Frankenstein (fictitious character), fiction\",\"Physicians, fiction\",\"British fiction (fictional works by one author)\",\"Scientists, fiction\",\"Geneva (Switzerland), fiction\",\"Horror stories\",\"Fiction, science fiction, general\",\"Fiction, general\",\"Horror tales\",\"Frankenstein (Shelley, Mary Wollstonecraft)\",\"English fiction\",\"Fiction, gothic\",\"Monsters, fiction\",\"English literature\",\"Shelley, Mary Wollstonecraft, 1797-1851\",\"English fiction (collections), 19th century\",\"Literature and fiction, horror and ghost stories\",\"Readers\",\"Science fiction, history and criticism\",\"Horror tales, history and criticism\",\"Monstrous\",\"Novela\",\"Horror fiction\",\"British and irish fiction (fictional works by one author)\",\"Fiction, historical, general\",\"English Science fiction\",\"English Horror tales\",\"Scientists in literature\",\"Monsters in literature\",\"Science, experiments, fiction\",\"Reincarnation\",\"Fiction, science fiction, hard science fiction\",\"Switzerland, fiction\",\"Literature and fiction, women authors\",\"Literature, history and criticism\",\"Science fiction\",\"Monstres\",\"Classic science fiction\",\"Horror and supernatural fiction\",\"Classic fiction\",\"Science in literature\",\"Illustration\",\"Gothic fiction\",\"English language, juvenile literature\",\"Frankenstein, Victor (Fictitious character) -- Fiction\",\"Science & technology in literature\",\"Literary styles & movements - fiction\",\"English fiction & prose literature - general & miscellaneous - literary criticism\",\"Horror literature - literary criticism\",\"Shelley, mary wollstonecraft , 1797-1851\",\"Classics\",\"Horror\",\"Gothic\",\"Mary shelley\",\"Mary wollstonecraft shelley\",\"Women authors\",\"Ya\",\"Literature\",\"Madness\",\"Mad\",\"Epistolary fiction\",\"Drama (dramatic works by one author)\",\"Gothic literature\",\"Ghost\",\"Young Adult\"],\"editions\":{\"numFound\":1,\"start\":0,\"numFoundExact\":true,\"docs\":[{\"ebook_access\":\"public\",\"key\":\"/books/OL20510238M\"}]}}]}"
+            }
+        }
+    ],
+    "output": {
+        "item": {
+            "id": "OL20510238M",
+            "type": "book",
+            "title": "Frankenstein, Or, The Modern Prometheus",
+            "url": "https://openlibrary.org/books/OL20510238M",
+            "creator": {
+                "id": "Mary Shelley",
+                "name": "Mary Shelley"
+            },
+            "thumbnail": "https://covers.openlibrary.org/b/id/6085279-M.jpg",
+            "publishedAtMillis": -3187209600000,
+            "language": "en"
+        },
+        "category": "Frankenstein (Fictitious character)"
+    }
+}
