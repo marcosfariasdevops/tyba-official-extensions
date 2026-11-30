@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shortcut: hand-written; no Patrons Circle account at hand; replace with a real response -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/">
+	<id>https://standardebooks.org/feeds/opds/all</id>
+	<title>Standard Ebooks - All Ebooks</title>
+	<entry>
+		<id>https://standardebooks.org/ebooks/george-orwell/animal-farm</id>
+		<title>Animal Farm</title>
+		<author>
+			<name>George Orwell</name>
+		</author>
+		<published>2020-05-01T12:00:00Z</published>
+		<dc:language>en</dc:language>
+		<summary type="text">A short summary of Animal Farm.</summary>
+		<content type="text/html">&lt;p&gt;About &lt;i&gt;Animal Farm&lt;/i&gt;.&lt;/p&gt;</content>
+		<category scheme="https://standardebooks.org/vocab/subjects" term="Fiction"/>
+		<link href="https://standardebooks.org/ebooks/george-orwell/animal-farm/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+		<link href="https://standardebooks.org/ebooks/george-orwell/animal-farm" rel="alternate" type="application/xhtml+xml"/>
+		<link href="https://standardebooks.org/ebooks/george-orwell/animal-farm/downloads/george-orwell_animal-farm_advanced.epub?source=feed" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip"/>
+		<link href="https://standardebooks.org/ebooks/george-orwell/animal-farm/downloads/george-orwell_animal-farm.epub?source=feed" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+	</entry>
+	<entry>
+		<id>https://standardebooks.org/ebooks/mary-shelley/frankenstein</id>
+		<title>Frankenstein</title>
+		<author>
+			<name>Mary Shelley</name>
+		</author>
+		<published>2020-05-01T12:00:00Z</published>
+		<dc:language>en</dc:language>
+		<summary type="text">A short summary of Frankenstein.</summary>
+		<content type="text/html">&lt;p&gt;About &lt;i&gt;Frankenstein&lt;/i&gt;.&lt;/p&gt;</content>
+		<category scheme="https://standardebooks.org/vocab/subjects" term="Fiction"/>
+		<link href="https://standardebooks.org/ebooks/mary-shelley/frankenstein/downloads/cover-thumbnail.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+		<link href="https://standardebooks.org/ebooks/mary-shelley/frankenstein" rel="alternate" type="application/xhtml+xml"/>
+		<link href="https://standardebooks.org/ebooks/mary-shelley/frankenstein/downloads/mary-shelley_frankenstein_advanced.epub?source=feed" rel="http://opds-spec.org/acquisition/open-access" title="Advanced epub" type="application/epub+zip"/>
+		<link href="https://standardebooks.org/ebooks/mary-shelley/frankenstein/downloads/mary-shelley_frankenstein.epub?source=feed" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+	</entry>
+</feed>

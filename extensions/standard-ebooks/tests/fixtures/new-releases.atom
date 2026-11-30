@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="https://standardebooks.org/feeds/atom/style" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+	<script xmlns="http://www.w3.org/1999/xhtml" src="https://standardebooks.org/scripts/xslt-polyfill.min.js"/>
+	<id>https://standardebooks.org/feeds/atom/new-releases</id>
+	<link href="https://standardebooks.org/feeds/atom/new-releases" rel="self" type="application/atom+xml"/>
+	<title>Standard Ebooks - Newest Ebooks</title>
+	<subtitle>The 15 latest Standard Ebooks, most-recently-released first.</subtitle>
+	<icon>https://standardebooks.org/images/logo.png</icon>
+	<updated>2026-11-30T10:56:21Z</updated>
+	<author>
+		<name>Standard Ebooks</name>
+		<uri>https://standardebooks.org</uri>
+	</author>
+	<link href="https://standardebooks.org/opensearch" rel="search" title="Standard Ebooks" type="application/opensearchdescription+xml"/>
+	<entry>
+		<id>https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals</id>
+		<title>An Enquiry Concerning the Principles of Morals</title>
+		<author>
+			<name>David Hume</name>
+			<uri>https://standardebooks.org/ebooks/david-hume</uri>
+		</author>
+		<published>2026-11-30T03:17:06Z</published>
+		<updated>2026-11-30T05:38:04Z</updated>
+		<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+		<summary type="text">Philosopher David Hume argues that the general principles of morality are to be understood not in terms of reason but rather in terms of the “sentiment of humanity.”</summary>
+		<content type="html">&lt;p&gt;&lt;a href="https://standardebooks.org/ebooks/david-hume"&gt;David Hume&lt;/a&gt; published &lt;i&gt;The Enquiry Concerning the Principles of Morals&lt;/i&gt; in 1751, following the publication of his &lt;a href="https://standardebooks.org/ebooks/david-hume/a-treatise-of-human-nature"&gt;&lt;i&gt;Treatise of Human Nature&lt;/i&gt;&lt;/a&gt; in 1739–40 and his &lt;a href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding"&gt;&lt;i&gt;Enquiry Concerning Human Understanding&lt;/i&gt;&lt;/a&gt; in 1748. In these earlier works, he argues that our ability to reason is limited to matters of fact and “relations of ideas” (roughly, how concepts in our minds connect to each other). The implication is that reason can’t on its own help us discover what’s good or valuable. Rather, values in general derive from our “passions”: our perceptions of pleasure and pain that motivate us to act. Consequently, in &lt;i&gt;The Enquiry Concerning the Principles of Morals&lt;/i&gt;, which he ultimately assessed to be “incomparably the best” of his work, Hume offers an account of the general principles of morality in terms of the passions and our “sympathy,” which he understands to be our tendency to feel the passions of others.&lt;/p&gt; &lt;p&gt;The theory Hume develops is a kind of “virtue ethics,” finding our assessments of each other as having various virtues or vices as fundamental to our moral evaluations in general. Hume argues that when someone displays a character that makes them useful or agreeable (or their opposites) to themselves or to others, we naturally feel sentiments of pleasure (or pain) or of approval (or disapproval)—sentiments grounded in our sympathy with those affected by their conduct. When one has such sympathy in response to another’s character, regardless of the relation of oneself to either them or of those they affect, one’s sentiment is the “sentiment of humanity,” and the resulting evaluations are properly &lt;em&gt;moral&lt;/em&gt; evaluations, both of those characters as manifesting virtues or vices and of actions arising out of those characters as right or wrong.&lt;/p&gt; &lt;p&gt;This work is striking and original, grounded in astute observations of our moral psychology. It has had an enormous and lasting legacy on philosophical moral thought from its publication through the present day.&lt;/p&gt;</content>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Ethics"/>
+		<category scheme="https://standardebooks.org/vocab/subjects" term="Nonfiction"/>
+		<category scheme="https://standardebooks.org/vocab/subjects" term="Philosophy"/>
+		<media:thumbnail height="525" url="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/downloads/cover-thumbnail.jpg" width="350"/>
+		<link href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+		<link href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/downloads/david-hume_an-enquiry-concerning-the-principles-of-morals.epub?source=feed" length="643785" rel="enclosure" title="Recommended compatible epub" type="application/epub+zip"/>
+		<link href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/downloads/david-hume_an-enquiry-concerning-the-principles-of-morals_advanced.epub?source=feed" length="1052053" rel="enclosure" title="Advanced epub" type="application/epub+zip"/>
+		<link href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/downloads/david-hume_an-enquiry-concerning-the-principles-of-morals.kepub.epub?source=feed" length="505140" rel="enclosure" title="Kobo Kepub epub" type="application/kepub+zip"/>
+		<link href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/downloads/david-hume_an-enquiry-concerning-the-principles-of-morals.azw3?source=feed" length="648657" rel="enclosure" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook"/>
+		<link href="https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/text/single-page" length="450992" rel="enclosure" title="XHTML" type="application/xhtml+xml"/>
+	</entry>
+	<entry>
+		<id>https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete</id>
+		<title>Confessions of Zeno</title>
+		<author>
+			<name>Italo Svevo</name>
+			<uri>https://standardebooks.org/ebooks/italo-svevo</uri>
+		</author>
+		<published>2026-11-20T17:17:24Z</published>
+		<updated>2026-11-24T04:31:26Z</updated>
+		<rights>Public domain in the United States. Users located outside of the United States must check their local laws before using this ebook. Original content released to the public domain via the Creative Commons CC0 1.0 Universal Public Domain Dedication.</rights>
+		<summary type="text">To quit smoking, a man writes his memoirs.</summary>
+		<content type="html">&lt;p&gt;Zeno Cosini is a businessman in Trieste. Seeking to quit smoking, he starts treatment with a psychoanalyst, who asks him to write his memoirs, believing this will lead to a cure.&lt;/p&gt; &lt;p&gt;Zeno’s memoirs don’t follow a linear structure, and are instead organized by topic; it soon becomes apparent that he’s an unreliable narrator. He speaks of cigarettes, his studies, his marriage, and his business. Interlaced with his recollections are his ideas about society and the modern world, especially psychoanalysis, a then-new field of science. The character is likely partially based on &lt;a href="https://standardebooks.org/ebooks/italo-svevo"&gt;Svevo&lt;/a&gt; himself, who also lived in Trieste and was a heavy smoker. &lt;/p&gt; &lt;p&gt;&lt;i&gt;Confessions of Zeno&lt;/i&gt; is Italo Svevo’s third and final novel. His previous novels were ignored by critics and the public alike, and this one would have also remained obscure if not for Svevo’s friend and former English tutor, &lt;a href="https://standardebooks.org/ebooks/james-joyce"&gt;James Joyce&lt;/a&gt;. Joyce pushed for the novel to be translated into French; the translation received high praises from critics, leading to Svevo becoming a respected part of the modernist milieu. &lt;/p&gt;</content>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Adultery--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Sisters--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Married people--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Courtship--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Businesspeople--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Triangles (Interpersonal relations)--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Man-woman relationships--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Italian fiction--Translations into English"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Psychiatrists--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Sexual ethics--Fiction"/>
+		<category scheme="http://purl.org/dc/terms/LCSH" term="Smoking--Fiction"/>
+		<category scheme="https://standardebooks.org/vocab/subjects" term="Fiction"/>
+		<media:thumbnail height="525" url="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete/downloads/cover-thumbnail.jpg" width="350"/>
+		<link href="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete" rel="alternate" title="This ebook’s page at Standard Ebooks" type="application/xhtml+xml"/>
+		<link href="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete/downloads/italo-svevo_confessions-of-zeno_beryl-de-zoete.epub?source=feed" length="875588" rel="enclosure" title="Recommended compatible epub" type="application/epub+zip"/>
+		<link href="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete/downloads/italo-svevo_confessions-of-zeno_beryl-de-zoete_advanced.epub?source=feed" length="861369" rel="enclosure" title="Advanced epub" type="application/epub+zip"/>
+		<link href="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete/downloads/italo-svevo_confessions-of-zeno_beryl-de-zoete.kepub.epub?source=feed" length="802783" rel="enclosure" title="Kobo Kepub epub" type="application/kepub+zip"/>
+		<link href="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete/downloads/italo-svevo_confessions-of-zeno_beryl-de-zoete.azw3?source=feed" length="1062723" rel="enclosure" title="Amazon Kindle azw3" type="application/x-mobipocket-ebook"/>
+		<link href="https://standardebooks.org/ebooks/italo-svevo/confessions-of-zeno/beryl-de-zoete/text/single-page" length="1007716" rel="enclosure" title="XHTML" type="application/xhtml+xml"/>
+	</entry>
+</feed>

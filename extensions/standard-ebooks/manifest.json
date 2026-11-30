@@ -1,0 +1,28 @@
+{
+  "id": "standard-ebooks",
+  "name": "Standard Ebooks",
+  "version": "1.0.0",
+  "minApi": "1.34.0",
+  "domains": [
+    "standardebooks.org"
+  ],
+  "types": [
+    "book"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail"
+  ],
+  "languages": [
+    "en"
+  ],
+  "settings": [
+    {
+      "key": "patronEmail",
+      "type": "secret",
+      "title": "Patrons Circle email",
+      "hint": "Optional. The email of your Standard Ebooks Patrons Circle membership unlocks search and the full catalog. Leave empty for the New Releases feed only."
+    }
+  ]
+}
