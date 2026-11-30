@@ -2,7 +2,7 @@
   "id": "jellyfin",
   "name": "Jellyfin",
   "version": "1.0.0",
-  "minApi": "1.32.0",
+  "minApi": "1.33.0",
   "domains": [],
   "userDomains": true,
   "capabilities": [

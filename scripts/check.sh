@@ -9,7 +9,7 @@ harness=${TYBA_HARNESS:-$main/../tyba/harness/build/install/tyba-harness/bin/tyb
 npx tsc
 node --test "extensions/*/tests/*.test.mjs"
 sh scripts/build.sh
-# why: an extension whose settings the harness cannot pass yet (ADR 0108) has node tests only, no recordings to replay
+# why: jellyfin and plex send a device id made at random on first run and kept in store; replay starts with an empty store, so it cannot match their requests and their node tests cover them instead
 set --
 for dir in extensions/*/; do
   for rec in "$dir"tests/*.json; do [ -f "$rec" ] && { set -- "$@" "$dir"; break; }; done
