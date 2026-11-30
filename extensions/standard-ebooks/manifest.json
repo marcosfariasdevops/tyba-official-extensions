@@ -24,5 +24,6 @@
       "title": "Patrons Circle email",
       "hint": "Optional. The email of your Standard Ebooks Patrons Circle membership unlocks search and the full catalog. Leave empty for the New Releases feed only."
     }
-  ]
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABs0lEQVR4nO2bMUsEMRCF80fyC2yuNdVWCqkORFtXsLvrtRTsPVtBS4vrLO0OG+3uwD9wxYHYLaJ9JLABWVc2LObebGYGXv/ed5udbC6jVERpYwtt7Ewbu9DGVtpYR1RV7dF7LWKydQUvtbFrAsH6ynsv+wQfaWNXBAL8l3yWUWz4MfHHvK98pnFMeLTR1GqHUD/2Of7ybU/C7+WQ2Zrv0qoZviRgatsqfwIYcqvrq3UIXxAwg1Kh6l0T2ghKM1VvHdFGUFooJq3vL1WKgAmoBADaAFoCAG0AreQAHp+e3e7BCTwoDICvj88vd3F9Aw8LAxDqZfnq9o+n8NAwAKGu7u7hwaEAfG3e3t3R5IwvgFC38we3s3fIF0B4SZ6eX/IFEArRMkkBcICWSQ5AqG21TLIAQqVumeQBuMQtcxAAQqVomYMC4BK0TAEwJABslwDrlyDbNsh2I8R6K8z2Y4j15zDbAxHWR2JsD0XZHouz/mOE/V9j1CUA0AbQEgBoA2jJNTm5KClXZZlflmZ/XV4GJmRkRoamZGyuBUKOT0L34GRjOeT0TogfnW2A4Dk83QIi2/H5b1wB3J6rMbrBAAAAAElFTkSuQmCC"
 }

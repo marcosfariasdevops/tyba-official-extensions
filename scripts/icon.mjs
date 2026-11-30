@@ -7,6 +7,10 @@ import { deflateSync } from "node:zlib";
 const S = 64, SS = 4;
 const ICONS = {
   gutenberg: { bg: [0x2b, 0x2b, 0x2b], fg: [0xff, 0xff, 0xff] },
+  "standard-ebooks": { bg: [0x1d, 0x3a, 0x4a], fg: [0xff, 0xff, 0xff] },
+  wikisource: { bg: [0x33, 0x66, 0x99], fg: [0xff, 0xff, 0xff] },
+  "internet-archive": { bg: [0x22, 0x22, 0x22], fg: [0xff, 0xd7, 0x00] },
+  "open-library": { bg: [0x1f, 0x4e, 0x79], fg: [0xff, 0xff, 0xff] },
 };
 // why: no extension in this repo has per-source icons yet; the loop below still reads this table for the day one does
 const SOURCE_ICONS = {};
