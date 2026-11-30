@@ -177,6 +177,7 @@ test("resolveUrl takes desktop, mobile, index.php?title= and subpage links, and 
   assert.deepEqual(await id("https://en.wikisource.org/w/index.php?title=Frankenstein_(1818)&action=history"), { kind: "item", id: "en:Frankenstein (1818)" });
   assert.deepEqual(await id("https://de.wikisource.org/w/index.php?title=Faust_%E2%80%93_Der_Trag%C3%B6die_erster_Teil"), { kind: "item", id: "de:Faust – Der Tragödie erster Teil" });
   assert.deepEqual(await id("https://en.wikisource.org/wiki/Alice_in_Wonderland_in_Words_of_One_Syllable/Chapter_1"), { kind: "item", id: "en:Alice in Wonderland in Words of One Syllable/Chapter 1" });
+  assert.deepEqual(await id("https://en.wikisource.org/wiki/Hamlet:_Prince_of_Denmark"), { kind: "item", id: "en:Hamlet: Prince of Denmark" });
   for (const url of [
     "https://fr.wikisource.org/wiki/Auteur:Victor_Hugo",
     "https://en.wikisource.org/wiki/Author:Lewis_Carroll",

@@ -182,7 +182,8 @@ async function detail(id: string): Promise<Detail> {
   };
 }
 
-/** A reader link to a work (desktop, mobile or index.php?title=) as an item id; pages in a namespace (Author:, Index:, Special:) are not works. */
+/** A reader link to a work (desktop, mobile or index.php?title=) as an item id; pages in a namespace (Author:, Index:, Special:) are not works.
+ * A namespace prefix is never followed by a space, which is how "Hamlet: Prince of Denmark" stays a work. */
 export function linkedWork(url: string): string | null {
   const m = /^https?:\/\/([a-z-]{2,8})(?:\.m)?\.wikisource\.org\/(?:wiki\/([^?#]*)|w\/index\.php\?([^#]*))/i.exec(url.trim());
   if (!m) return null;
@@ -195,7 +196,7 @@ export function linkedWork(url: string): string | null {
   } catch {
     return null;
   }
-  if (!WIKIS.includes(wiki) || !checkTitle(title) || /^[^ :]+:/.test(title)) return null;
+  if (!WIKIS.includes(wiki) || !checkTitle(title) || /^[^ :]+:(?! )/.test(title)) return null;
   return `${wiki}:${title}`;
 }
 
