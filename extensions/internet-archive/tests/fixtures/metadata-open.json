@@ -1,0 +1,51 @@
+{
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "format": "Item Tile",
+   "size": "18653"
+  },
+  {
+   "name": "aliceinwonderlan00carriala.epub",
+   "source": "derivative",
+   "format": "EPUB",
+   "size": "14447197"
+  },
+  {
+   "name": "aliceinwonderlan00carriala.pdf",
+   "source": "derivative",
+   "format": "Text PDF",
+   "size": "4538590"
+  },
+  {
+   "name": "aliceinwonderlan00carriala_djvu.txt",
+   "source": "derivative",
+   "format": "DjVuTXT",
+   "size": "17230"
+  }
+ ],
+ "files_count": 4,
+ "metadata": {
+  "title": "Alice in Wonderland",
+  "creator": [
+   "Carroll, Lewis, 1832-1898",
+   "Gregg, Georgie"
+  ],
+  "subject": "Shorthand -- Gregg",
+  "date": "[1921?]",
+  "language": "eng",
+  "possible-copyright-status": "NOT_IN_COPYRIGHT",
+  "mediatype": "texts",
+  "identifier": "aliceinwonderlan00carriala",
+  "publicdate": "2007-06-07 15:38:33",
+  "collection": [
+   "cdl",
+   "americana"
+  ],
+  "description": [
+   "2 p.l., 154 p. 18 cm",
+   "\"Shorthand plates written by Georgie Gregg.\""
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "internet-archive",
+  "name": "Internet Archive",
+  "version": "1.0.0",
+  "minApi": "1.34.0",
+  "domains": [
+    "archive.org"
+  ],
+  "types": [
+    "book"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail"
+  ]
+}
