@@ -19,3 +19,9 @@ Four book extensions on top of the Project Gutenberg branch (feat/8, SDK 1.34.0 
 - Each extension follows the Gutenberg extension's shape: `extensions/<name>/{manifest.json,src/index.ts,tests/}`, version 1.0.0, minApi 1.34.0, `types: ["book"]`, User-Agent `tyba-official-extensions/<version> (<name>)`, a README section and a STATE line per extension.
 - README and STATE edits are shared files: each feature adds its own section; merge conflicts there are resolved by keeping both.
 - Manifest icons: generated with `scripts/icon.mjs` like Gutenberg's.
+
+## Round 2 (2026-11-30, after planning)
+
+- **Internet Archive**: uploader-declared licences (`licenseurl`) are not trusted. Only `possible-copyright-status: NOT_IN_COPYRIGHT` or the `americana` collection count as open.
+- **Open Library**: every `ebook_access: public` edition is shown and opened (e.g. *Animal Farm*); the extension does not judge the user's jurisdiction.
+- **Shared files** (README, STATE, scripts/icon.mjs) move to wave 002; wave 001 features leave their text in `extensions/<name>/NOTES.md`.

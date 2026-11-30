@@ -117,7 +117,7 @@ sh scripts/build.sh
 ```
 
 ## Risks
-- **"Public" on Open Library is not always US public domain.** The Popular feed's third result, *Animal Farm* (`animalfarm00orwe_0`, a 1946 scan in the `toronto`/University of Alberta collections), is public on IA but under copyright in the USA. The plan follows decision 5 (`ebook_access=public`) and says so in the README. Applying the internet-archive extension's stricter `isOpen` predicate in `book` instead is a policy call for the maintainer.
+- "Public" on Open Library is not always US public domain (e.g. *Animal Farm*, a 1946 Canadian scan). **Decision (2026-11-30, user): show and open every `ebook_access: public` edition; the extension does not judge where the user is.** No stricter check.
 - Some public editions' scans (old Google scans such as `aliceinwonderla00carrgoog`) have no EPUB. Listings cannot tell, so the item appears and `book` fails with a clear message. Checking each listing against IA would cost an extra request per page.
 - search.json is slow (about 3 s Solr time observed).
 - **Shared files:** README.md, STATE.md and scripts/icon.mjs are also touched by 001.1–001.3. Add only your own part; when merging, keep both sides.

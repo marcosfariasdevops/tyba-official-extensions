@@ -46,15 +46,15 @@ Out of scope:
 
    Base query `OPEN`:
    ```
-   mediatype:texts AND format:EPUB AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana OR licenseurl:*publicdomain* OR licenseurl:*creativecommons*)
+   mediatype:texts AND format:EPUB AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)
    ```
-   - `LICENCE_OK = /creativecommons\.org\/(publicdomain\/(zero|mark)\/|licenses\/(by|by-sa)\/)/i`. This leaves out the NC and ND licences, which are not "openly licensed".
+   - **Decision (2026-11-30, user): uploader-declared licences are not trusted.** `licenseurl` is ignored entirely; only items that IA itself marks as out of copyright (`possible-copyright-status: NOT_IN_COPYRIGHT`, set by its scanning centres) or that sit in the curated `americana` collection count as open.
    - `isOpen(meta)`, over the scrape doc or the metadata object, where every field may be a string or an array, so normalise:
      ```
      mediatype is "texts" (metadata only)
      && access-restricted-item !== "true"
      && no lending collection
-     && (possible-copyright-status === "NOT_IN_COPYRIGHT" || collections include "americana" || LICENCE_OK.test(licenseurl))
+     && (possible-copyright-status === "NOT_IN_COPYRIGHT" || collections include "americana")
      ```
    - Listings drop docs that fail `isOpen`, so a page can hold fewer than 100 items.
 5. **Languages.** `LANGS: Record<string, [string, string]>` maps BCP 47 primary subtags to `[MARC code, English name]`:
@@ -98,14 +98,14 @@ Out of scope:
 10. **Icon.** Add `"internet-archive": { bg: [0x22, 0x22, 0x22], fg: [0xff, 0xd7, 0x00] }` to `ICONS` and run `node scripts/icon.mjs`. Check that the gutenberg manifest is unchanged.
 11. **Fixtures and node tests.**
     - **Fixtures**, fetched with the extension's UA (about four requests, then trimmed):
-      - `scrape.json`: the scrape for `alice wonderland` with `OPEN` + the English clause. Keep 4 items, add one by hand with `licenseurl` `.../licenses/by-nc-nd/4.0/` and no americana collection (it must be dropped), and keep `cursor`.
+      - `scrape.json`: the scrape for `alice wonderland` with `OPEN` + the English clause. Keep 4 items, add one by hand with `licenseurl` `http://creativecommons.org/publicdomain/mark/1.0/`, no `possible-copyright-status` and no americana collection (it must be dropped: uploader licences are not trusted), and keep `cursor`.
       - `metadata-open.json`: `/metadata/aliceinwonderlan00carriala`. americana, NOT_IN_COPYRIGHT, has the `.epub` derivative; trim `files` to about 5 entries.
       - `metadata-noepub.json`: `/metadata/aliceinwonderla00carrgoog`. Open, but only `.djvu`/`.gif`/`.pdf`, no EPUB.
       - `metadata-lending.json`: `/metadata/frankensteinormo0000shel_g7b4`, an Open Library lending scan. If it does not show `access-restricted-item: "true"`, pick any item from `collection:inlibrary`.
     - In `run()`, stub `http` (record headers), `store`, `readingLanguages` and `settings`.
     - **Cases:**
       1. Search builds exactly the expected scrape URL (OPEN, `language:(eng OR English)` for `["en-US"]`, `count=100`, no sort). With `readingLanguages` undefined or unknown, there is no language clause.
-      2. The NC/ND item is dropped; creators are prettified; thumbnail and URL are right; `nextCursor` is the body's cursor.
+      2. The uploader-licensed item is dropped; creators are prettified; thumbnail and URL are right; `nextCursor` is the body's cursor.
       3. A bad cursor or an empty query throws before any request.
       4. The feeds use `downloads desc` and `publicdate desc`.
       5. `detail` of the open item: description, category, date, language `en`.
@@ -119,7 +119,7 @@ Out of scope:
     - Search, Popular and Recently added feeds, details, EPUBs from archive.org; filtered to the user's reading languages.
     - **How it filters** (required by the README rule for mixed-licence sources):
       - texts with an EPUB that are not lending or restricted items;
-      - and either marked not in copyright by IA's scanning centres (`possible-copyright-status`), in the American Libraries (`americana`) collection, or under CC0, the Public Domain Mark, CC BY or CC BY-SA.
+      - and either marked not in copyright by IA's scanning centres (`possible-copyright-status`), in the American Libraries (`americana`) collection, (uploader-declared licences are not trusted, so items that rely only on one are left out).
     - **Why it belongs here:** IA's own search and metadata APIs, a descriptive User-Agent, `Retry-After` honoured, and one request per user action.
 14. **STATE.md.** Add one "Working" line: `- Internet Archive (\`internet-archive\`): open texts with an EPUB (filter in README), search, Popular/Recent feeds, reading-language filter.`
 
@@ -132,7 +132,7 @@ sh scripts/build.sh
 ```
 
 ## Risks
-- **Uploader-declared licences are not reliable.** A public-domain mark on a 2009 novel ("What Alice Forgot") passes a licence-only filter. The CC branch of `isOpen` still trusts `licenseurl`. Narrowing it to scanning-centre items only (dropping the licence branch) is a policy call for the maintainer (see the report).
+- Uploader-declared licences are ignored (user decision), so openly licensed uploads without a scanning-centre status are left out.
 - Items PD only outside the USA (e.g. `toronto` collection scans without a copyright status) are excluded unless they carry a licence; this is deliberately conservative.
 - The `language` field is free text (`eng`, `English`, `Eng`); the clause covers the code and the name, but not every variant.
 - Scrape pages are 100 docs, so some responses are large. Not verified: whether `sorts=publicdate desc` works with the cursor (`downloads desc` does).
