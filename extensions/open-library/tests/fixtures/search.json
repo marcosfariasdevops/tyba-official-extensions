@@ -1,0 +1,63 @@
+{
+  "numFound": 1,
+  "start": 0,
+  "numFoundExact": true,
+  "num_found": 1,
+  "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+  "q": "frankenstein ebook_access:public",
+  "offset": null,
+  "docs": [
+    {
+      "author_name": [
+        "Mary Wollstonecraft Shelley"
+      ],
+      "ebook_access": "public",
+      "key": "/works/OL46170599W",
+      "language": [
+        "fre"
+      ],
+      "title": "Frankenstein, ou le Prométhée moderne Volume 1 (of 3)",
+      "editions": {
+        "numFound": 1,
+        "start": 0,
+        "numFoundExact": true,
+        "docs": [
+          {
+            "key": "/books/OL62713666M",
+            "title": "Frankenstein, ou le Prométhée moderne Volume 1 (of 3)",
+            "language": [
+              "fre"
+            ],
+            "ebook_access": "public"
+          }
+        ]
+      }
+    },
+    {
+      "author_name": [
+        "Anon"
+      ],
+      "ebook_access": "borrowable",
+      "key": "/works/OL1W",
+      "language": [
+        "fre"
+      ],
+      "title": "Borrowable only",
+      "editions": {
+        "numFound": 1,
+        "start": 0,
+        "numFoundExact": true,
+        "docs": [
+          {
+            "key": "/books/OL1M",
+            "title": "Borrowable only",
+            "language": [
+              "fre"
+            ],
+            "ebook_access": "borrowable"
+          }
+        ]
+      }
+    }
+  ]
+}

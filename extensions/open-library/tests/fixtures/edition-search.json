@@ -1,0 +1,34 @@
+{
+  "numFound": 1,
+  "start": 0,
+  "numFoundExact": true,
+  "num_found": 1,
+  "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+  "q": "edition_key:OL20510238M",
+  "offset": null,
+  "docs": [
+    {
+      "author_name": [
+        "Mary Shelley"
+      ],
+      "key": "/works/OL450063W",
+      "subject": [
+        "Frankenstein (Fictitious character)",
+        "Frankenstein's monster (Fictitious character)",
+        "Fiction",
+        "Victor Frankenstein (Fictitious character)"
+      ],
+      "editions": {
+        "numFound": 1,
+        "start": 0,
+        "numFoundExact": true,
+        "docs": [
+          {
+            "ebook_access": "public",
+            "key": "/books/OL20510238M"
+          }
+        ]
+      }
+    }
+  ]
+}
