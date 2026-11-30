@@ -1,0 +1,19 @@
+{
+  "id": "gutenberg",
+  "name": "Project Gutenberg",
+  "version": "1.0.0",
+  "minApi": "1.34.0",
+  "domains": [
+    "gutenberg.org",
+    "pglaf.org"
+  ],
+  "types": [
+    "book"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail"
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABmUlEQVR4nO2bMY6DMBBFfZ9pUlJSUUfiAr4A96BLxQW4B0pPkyOkokbiAl5ZwtKKJcJC6/zBMyP9/v8XzBjHY0xEEVFJRA8iehLRTESOqebVo/daxmQ7Cm6J6M0g2Fl57/ZM8BsRvRgE+C/5LLfY8Hfmj/lZ+Uz3mPBoo6m1D2F97HP85feehL/LIbM1f6TXNrxlYOrbsr8BXLnVndU7hC8ZmEGpNOuuCW0EpYdZt45oIyg9jZDW90mzYWACKgWANoCWAkAbQCs5gGEYXFVV8KAwAL6WZXFt28LDwgCEGsfR1XUNDw0DEKrrOnhwKABf0zQ5a61cAKH6vndFUcgFEF6STdPIBRAK0TJZAXCAlskOQKhvtUy2AEKlbpnsAbjELfMSAEKlaJmXAuAStEwFcCUAYpeA6Jeg2DYodiMkeiss9mNI9Oew2AMR0UdiYg9FxR6Li/5jRPxfY9ylANAG0FIAaANo6TU5vSipV2WFX5YWf11eByZ0ZEaHpnRsbgdCjk/C8eDkZjnk9E6IH53dgJA5PL0DItvx+R/3oxQnyhr6aQAAAABJRU5ErkJggg=="
+}

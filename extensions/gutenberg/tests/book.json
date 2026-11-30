@@ -1,0 +1,13 @@
+{
+    "call": "book",
+    "args": [
+        "1342"
+    ],
+    "exchanges": [],
+    "output": {
+        "epub": "https://gutenberg.pglaf.org/cache/epub/1342/pg1342-images-3.epub",
+        "headers": {
+            "user-agent": "tyba-official-extensions/1.0.0 (gutenberg)"
+        }
+    }
+}
