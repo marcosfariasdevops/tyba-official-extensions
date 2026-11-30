@@ -1,0 +1,64 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 20,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 581,
+    "ns": 0,
+    "title": "Alice's Adventures in Wonderland (1866)",
+    "index": 7,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Alice_frontispiece-937x1333.jpg/330px-Alice_frontispiece-937x1333.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 320,
+     "height": 455
+    }
+   },
+   {
+    "pageid": 42116,
+    "ns": 0,
+    "title": "Alice in Wonderland",
+    "index": 2,
+    "pageprops": {
+     "disambiguation": ""
+    }
+   },
+   {
+    "pageid": 619600,
+    "ns": 0,
+    "title": "Alice in Wonderland in Words of One Syllable",
+    "index": 1,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Alice%27s_adventures_in_Wonderland_-_%28IA_alicesadventures00carr_21%29_%28page_1_crop%29.jpg/330px-Alice%27s_adventures_in_Wonderland_-_%28IA_alicesadventures00carr_21%29_%28page_1_crop%29.jpg?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 320,
+     "height": 317
+    }
+   },
+   {
+    "pageid": 619608,
+    "ns": 0,
+    "title": "Alice in Wonderland in Words of One Syllable/Chapter 1",
+    "index": 13,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Alice_par_John_Tenniel_02.svg/330px-Alice_par_John_Tenniel_02.svg.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 320,
+     "height": 490
+    }
+   },
+   {
+    "pageid": 1594209,
+    "ns": 0,
+    "title": "Alice's Adventures in Wonderland",
+    "index": 5,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Alice_par_John_Tenniel_02.png/330px-Alice_par_John_Tenniel_02.png?utm_source=en.wikisource.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 320,
+     "height": 490
+    }
+   }
+  ]
+ }
+}
