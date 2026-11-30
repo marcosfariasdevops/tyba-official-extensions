@@ -2,15 +2,17 @@
 
 ## Working
 
-- Plex (`extensions/plex`, #4): libraries, continue watching, search, series (seasons, albums), detail, direct and HLS streams, sidecar subtitles. Tested offline against answers recorded from a real unclaimed Plex Media Server; plex.tv discovery is tested with hand-written answers. Needs tyba API 1.32.0 (settings `server`, `secret`).
+- Plex (`extensions/plex`, #4): libraries, continue watching, search, series (seasons, albums), detail, direct and HLS streams, sidecar subtitles. Tested offline against answers recorded from a real unclaimed Plex Media Server; plex.tv discovery is tested with hand-written answers. Needs tyba API 1.33.0 (settings `server`, `secret`, ADR 0121).
 - Tooling copied from tyba-extensions: typecheck, bundle, offline replay, signing and the Forgejo release workflow.
+- Project Gutenberg (`gutenberg`): search, Popular and Latest feeds, book details, EPUBs from the PGLAF mirror, `gutenberg.org` links. Its node tests run on feeds hand-written after Project Gutenberg's OPDS template, because gutenberg.org was down for maintenance when it was written; only `book` has a harness recording.
 - `docs/research/sources.md`: the survey of self-hosted servers and public-domain sources, with a roadmap.
 
 ## Not yet
 
-- Jellyfin (#3) is not done. Plex cannot run in the app until tyba ships the `server` and `secret` settings (tyba ADR 0108); there is no PIN sign-in, so the user pastes the token.
-- Plex: not played against a signed-in server, plex.tv discovery never run live, `/hubs/continueWatching/items` and the MP3 transcode checked only on the unclaimed server.
-- Books (Project Gutenberg, Standard Ebooks, OPDS) wait for a book content type and an EPUB reader in tyba.
+- Jellyfin (#3) is not merged yet. Plex has no PIN sign-in, so the user pastes the token.
+- Plex: not yet run in the app, not played against a signed-in server, plex.tv discovery never run live, `/hubs/continueWatching/items` and the MP3 transcode checked only on the unclaimed server.
+- Harness recordings of Project Gutenberg's search, feed and detail (record them once gutenberg.org is back up).
+- Standard Ebooks and generic OPDS catalogs.
 
 ## Modules
 

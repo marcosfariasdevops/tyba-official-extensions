@@ -2,10 +2,19 @@
   "id": "plex",
   "name": "Plex",
   "version": "0.1.0",
-  "minApi": "1.32.0",
-  "domains": ["plex.tv", "plex.direct"],
+  "minApi": "1.33.0",
+  "domains": [
+    "plex.tv",
+    "plex.direct"
+  ],
   "userDomains": true,
-  "capabilities": ["search", "feed", "creator", "detail", "streams"],
+  "capabilities": [
+    "search",
+    "feed",
+    "creator",
+    "detail",
+    "streams"
+  ],
   "settings": [
     {
       "key": "token",
@@ -19,5 +28,6 @@
       "title": "Server address",
       "hint": "Optional. A direct address such as http://192.168.1.10:32400. Leave empty to find your server through plex.tv."
     }
-  ]
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABrklEQVR4nO2boU7FMBSG+wIFAgFCCEwiEFyJYw57USiSSZ6AIAkKxUUi63gB/OUBSK5GXVW9RyhpsiZkjKxZ6P6znrPk9///re3puh6lIh5rdGmNXlijl9bo2hrtiKpuPHqvZUy2vuCVNXpNINhQee/VkOAza/SKQID/ks8yiw0/Jz7Mh8pnmseERxtNrW4IzbDP8c13jYTf0yGzOd+nVTt8RcDU2Kp+AphyqRuqdQhfEjCDUqmaXRPaCEoL1Wwd0UZQWiompe8v1YqACagEANoAWgIAbQCt5ABuLg/c58smPCgMQFEU7vTk2D3f7sLDwgAEXV0cuo+nLXhoGICgx2oPHhwKwOv87Mi9P2zzBRB0d73vvl43+AIIi+Tb/Q5fAEGIkkkKAKJkkgMwdskkC2CskkkeQOqSOQkAKUvmpACkKJkCYEoA2E4B1osg2zLIdiPEeivM9mOI9ecw2wMR1kdibA9F2R6Ls/4xwv7XGHUJALQBtAQA2gBack1OLkrKVVnml6XZX5eXhglpmZGmKWmb64CQ40job5xsTYec1oT41tkWCJ7N0x0gsm2f/wbVoSD9xrdhcQAAAABJRU5ErkJggg=="
 }

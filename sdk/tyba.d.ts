@@ -1,8 +1,8 @@
-// shortcut: hand-written mirror of tyba :extension-api 1.30.0; replace with the npm SDK generated from it (ADR 0002) once that exists
+// shortcut: hand-written mirror of tyba :extension-api 1.34.0; replace with the npm SDK generated from it (ADR 0002) once that exists
 
 declare global {
-  /** API 1.26.0: "comic" is a work made of page images (manga, manhwa, webtoons, comics). */
-  type ContentType = "video" | "live" | "podcast" | "music" | "comic";
+  /** API 1.26.0: "comic" is a work made of page images (manga, manhwa, webtoons, comics). API 1.34.0: "book" is a work of reflowable text. */
+  type ContentType = "video" | "live" | "podcast" | "music" | "comic" | "book";
   type CreatorTab = "videos" | "shorts" | "live" | "playlists" | "community";
   type StreamKind = "progressive" | "hls" | "dash" | "video-only" | "audio-only";
 
@@ -74,6 +74,8 @@ declare global {
   interface PageImage { url: string; width?: number | null; height?: number | null }
   /** API 1.26.0: what pages(itemId) returns; headers are sent with every image request of the chapter. */
   interface Pages { images: PageImage[]; headers?: Record<string, string> }
+  /** API 1.34.0: what book(itemId) returns, exactly one of epub (an http(s) URL of an EPUB holding the whole entry) or html (the entry's text, links and images resolved against baseUrl); headers go with the EPUB and every image request. */
+  interface BookContent { epub?: string | null; html?: string | null; baseUrl?: string | null; headers?: Record<string, string> }
   interface Creator {
     id: string;
     name: string;
@@ -137,6 +139,7 @@ declare global {
   /** A browsable feed (API 1.5.0); its id comes back as feed()'s section. */
   interface FeedSection { id: string; title: string }
 
+  // manifest.json "types" (API 1.31.0): the content types the extension offers; naming "book" needs minApi 1.34.0
   // manifest.json "sources" (API 1.14.0): [{id, name, icon?, capabilities?}], id [a-z][a-z0-9-]{0,31}. The host appends the source id as one extra last argument to every call (the first source when it has no context).
   type CommentPosition = "scroll" | "top" | "bottom";
   interface TimedComment { id: string; text: string; atSeconds: number; color?: string | null; author?: string | null; position?: CommentPosition }
@@ -176,6 +179,8 @@ declare global {
     section?(seriesId: string, sectionId: string, cursor: string | null, source?: string | null): Promise<Page<Item>>;
     /** API 1.26.0, no capability: the host checks it exists. A comic chapter's page images in reading order. */
     pages?(itemId: string, source?: string | null): Promise<Pages>;
+    /** API 1.34.0, no capability: called only when the manifest's minApi is 1.34.0 or later. A book entry's text. */
+    book?(itemId: string, source?: string | null): Promise<BookContent>;
   }
 
   /** Live chat (API 1.9.0, manifest capability "chat", minApi 1.9.0): the host opens `url` (wss, host in `domains`), sends `send`, and feeds received text frames to chatParse. */
@@ -200,6 +205,7 @@ declare global {
   const html: { select(source: string, css: string): HtmlNode[] };
   const store: { get(key: string): string | null; set(key: string, value: string | null): void };
   const grants: { readonly domains: readonly string[] };
+  // manifest.json "settings" (API 1.33.0 adds the types "server" (an http(s) URL; saving it grants its host), "text" and "secret")
   // API 1.11.0: the user's pick for a key the manifest's settings declare, null when unset; undefined on older hosts
   const settings: { get(key: string): string | null };
   // API 1.23.0: the language for titles and descriptions, "original" or a BCP 47 tag; undefined on older hosts
