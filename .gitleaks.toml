@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "recorded public HTTP exchanges"
+paths = ['''extensions/[^/]+/tests/.*\.json''']
