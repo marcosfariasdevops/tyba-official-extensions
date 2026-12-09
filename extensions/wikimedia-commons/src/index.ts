@@ -22,7 +22,8 @@ const plain = (html: string): string => decode(html.replace(/<br\s*\/?>/gi, "\n"
 /** Whether a Commons LicenseShortName is one this extension serves: public domain, CC0, CC BY or CC BY-SA (never NC, ND or GFDL-only). */
 export function openLicense(name: string | undefined | null): boolean {
   if (!name) return false;
-  return /^(public domain|pd(?:[- ].*)?|cc0(?:[- ].*)?|cc[- ]by(?:-sa)?[- ]\d.*)$/i.test(name.trim());
+  // why: a dual-licensed file ("GFDL, CC BY-SA 3.0") may be used under any one of its licences, so one allowed name is enough
+  return name.split(/\s*(?:,|;|\/|\bor\b|\band\b)\s*/i).some((n) => /^(public domain|pd(?:[- ].*)?|cc0(?:[- ].*)?|cc[- ]by(?:-sa)?[- ]\d.*)$/i.test(n.trim()));
 }
 
 interface Meta { value?: string | number }
@@ -44,9 +45,12 @@ interface ApiReply {
   query?: { pages?: ApiPage[] };
 }
 
+// Retry-After is seconds or an HTTP-date; anything else waits 30 s
 function waitSeconds(header: string | undefined): number {
   const n = Number(header);
-  return Number.isFinite(n) && n > 0 ? Math.min(Math.ceil(n), 3600) : 30;
+  if (header && Number.isFinite(n) && n > 0) return Math.min(Math.ceil(n), 3600);
+  const at = header ? Date.parse(header) : NaN;
+  return Number.isFinite(at) && at > Date.now() ? Math.min(Math.ceil((at - Date.now()) / 1000), 3600) : 30;
 }
 
 // why: Wikimedia asks for requests in series and a pause after 429/503 or a maxlag refusal, so every call is one request, and after a refusal none is made until Retry-After has passed
@@ -128,7 +132,7 @@ function checkName(name: string): boolean {
 
 async function load(id: string): Promise<{ page: ApiPage; info: Info }> {
   if (!checkName(id)) throw new Error(`Wikimedia Commons: bad id ${id}`);
-  const reply = await api(`action=query&titles=${encodeURIComponent("File:" + id)}&${INFO}`);
+  const reply = await api(`action=query&titles=${encodeURIComponent("File:" + id)}&redirects=1&${INFO}`);
   const page = reply.query?.pages?.[0];
   const info = page && infoOf(page);
   if (!page || !info || info.url === undefined) throw new Error("Wikimedia Commons: not found");
@@ -138,19 +142,37 @@ async function load(id: string): Promise<{ page: ApiPage; info: Info }> {
   return { page, info };
 }
 
+const langOf = (tag: string): string => tag.toLowerCase().split("-")[0];
+
+/** The description text: when Commons holds one block per language, the block in the user's reading language, else English, else the first. */
+function describe(info: Info): string {
+  const raw = String(info.extmetadata?.ImageDescription?.value ?? "");
+  const blocks = [...raw.matchAll(/<div\s[^>]*\blang="([^"]+)"[^>]*>([\s\S]*?)<\/div>/gi)].map((m) => ({ lang: langOf(m[1]), text: plain(m[2]) })).filter((b) => b.text);
+  if (blocks.length < 2) return plain(raw);
+  let wanted: readonly string[] = [];
+  try {
+    if (typeof readingLanguages !== "undefined" && readingLanguages) wanted = readingLanguages.map(langOf);
+  } catch {
+    // why: an older host has no readingLanguages; English covers it
+  }
+  const pick = [...wanted, "en"].map((l) => blocks.find((b) => b.lang === l)).find((b) => b);
+  return (pick ?? blocks[0]).text;
+}
+
 /** The credit line a licence asks for: author, licence, source. */
 export function attribution(info: Info): string {
   const artist = meta(info, "Artist");
   const licence = meta(info, "LicenseShortName");
   const url = meta(info, "LicenseUrl");
-  const credit = meta(info, "Credit");
+  // why: CC BY asks for a link to the source; when the file has no credit line, its Commons page is the source
+  const credit = meta(info, "Credit") || (info.descriptionurl ?? "");
   return [artist && `By ${artist}`, licence && `Licence: ${licence}${url ? ` (${url})` : ""}`, credit && `Source: ${credit}`].filter(Boolean).join("\n");
 }
 
 async function detail(id: string): Promise<Detail> {
   const { page, info } = await load(id);
   const item = toItem(page)!;
-  const text = meta(info, "ImageDescription");
+  const text = describe(info);
   return { item, description: [text, attribution(info)].filter(Boolean).join("\n\n"), category: null };
 }
 
@@ -186,6 +208,7 @@ export function linkedFile(url: string): string | null {
 
 const extension: Extension = {
   async search(query, cursor) {
+    // why: the query is passed to CirrusSearch as typed, not escaped: the licence filter runs on the results, so a search operator cannot let a non-free file through
     const q = query.trim();
     return q ? find(`${q} filetype:audio|video`, cursor) : { items: [], nextCursor: null };
   },

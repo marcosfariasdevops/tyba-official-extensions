@@ -2,7 +2,7 @@
 
 Code: [`extensions/wikimedia-commons`](../../extensions/wikimedia-commons).
 
-Free video and audio from [Wikimedia Commons](https://commons.wikimedia.org), the media library of the Wikimedia projects. Needs tyba with books (API 1.34.0).
+Free video and audio from [Wikimedia Commons](https://commons.wikimedia.org), the media library of the Wikimedia projects. Needs tyba API 1.31.0, the first with the manifest `types` field (it offers video and music, not books).
 
 - Search across audio and video files, plus two Browse feeds: New videos and New audio. A pasted `commons.wikimedia.org/wiki/File:...` link opens the file. Videos are items of type video, audio files of type music.
 - Each file plays from the transcodes Commons makes (WebM, MP4, MP3, best height first), with the original file as the last choice.

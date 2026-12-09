@@ -6,29 +6,29 @@
     "exchanges": [
         {
             "request": {
-                "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3ASolar%20Blast.ogv&prop=videoinfo&viprop=url|mediatype|mime|size|extmetadata|derivatives&viurlwidth=320&format=json&formatversion=2&maxlag=5",
+                "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3ASolar%20Blast.ogv&redirects=1&prop=videoinfo&viprop=url|mediatype|mime|size|extmetadata|derivatives&viurlwidth=320&format=json&formatversion=2&maxlag=5",
                 "headers": {
                     "user-agent": "tyba-official-extensions/1.0.0 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },
             "response": {
-                "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3ASolar%20Blast.ogv&prop=videoinfo&viprop=url|mediatype|mime|size|extmetadata|derivatives&viurlwidth=320&format=json&formatversion=2&maxlag=5",
+                "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3ASolar%20Blast.ogv&redirects=1&prop=videoinfo&viprop=url|mediatype|mime|size|extmetadata|derivatives&viurlwidth=320&format=json&formatversion=2&maxlag=5",
                 "status": 200,
                 "headers": {
                     "accept-ranges": "bytes",
-                    "age": "5",
+                    "age": "3",
                     "cache-control": "max-age=3600, s-maxage=3600, public",
                     "content-disposition": "inline; filename=api-result.json",
                     "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
                     "content-type": "application/json; charset=utf-8",
-                    "date": "Wed, 09 Dec 2026 16:42:40 GMT",
-                    "expires": "Wed, 09 Dec 2026 17:42:40 GMT",
+                    "date": "Wed, 09 Dec 2026 16:44:54 GMT",
+                    "expires": "Wed, 09 Dec 2026 17:44:54 GMT",
                     "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
                     "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
-                    "server": "mw-api-ext.eqiad.migration-6f9b89c969-24fxk",
-                    "server-timing": "cache;desc=\"hit-front\", host;desc=\"cp7011\",co_id;desc=\"81E552A6EFA4D38EC0671A6A83F71F27C7C33619\"",
-                    "set-cookie": "WMF-Last-Access=09-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 10 Jan 2027 12:00:00 GMT, GeoIP=BR:SP:S__o_Paulo:-23.55:-46.64:v4; Path=/; secure; Domain=.wikimedia.org, NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600, WMF-Uniq=5AtWdxL3uAmjIj-z8B-5ZwQxAAAAAFvd0lrNmz91JjQSmXuvxWNgpiA08mTcwe__;Domain=commons.wikimedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu, 09 Dec 2027 00:00:00 GMT",
+                    "server": "mw-api-ext.eqiad.main-fbc98fcbf-rqllj",
+                    "server-timing": "cache;desc=\"hit-front\", host;desc=\"cp7011\",co_id;desc=\"F22281EE70B82D910ED114A2A8C0A7FD73F4CF15\"",
+                    "set-cookie": "WMF-Last-Access=09-Dec-2026;Path=/;HttpOnly;secure;Expires=Sun, 10 Jan 2027 12:00:00 GMT, GeoIP=BR:SP:S__o_Paulo:-23.55:-46.64:v4; Path=/; secure; Domain=.wikimedia.org, NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600, WMF-Uniq=YHnqwaLvTb3vB03bnVt0MgQxAAAAAFvdog8kcDZzMhwwrtG878KBVLCrwpYlL740;Domain=commons.wikimedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Thu, 09 Dec 2027 00:00:00 GMT",
                     "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
                     "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
                     "x-analytics": "",
@@ -37,7 +37,7 @@
                     "x-client-ip": "149.102.251.211",
                     "x-content-type-options": "nosniff",
                     "x-frame-options": "DENY",
-                    "x-request-id": "8a9dbe24-f14d-4d44-9f7f-20ade1bfd871"
+                    "x-request-id": "0a642f9d-320c-4693-a90f-9e955ebc0ecf"
                 },
                 "body": "{\"batchcomplete\":true,\"query\":{\"pages\":[{\"pageid\":15488164,\"ns\":6,\"title\":\"File:Solar Blast.ogv\",\"imagerepository\":\"local\",\"videoinfo\":[{\"size\":540139,\"width\":512,\"height\":512,\"duration\":5.124352200000001,\"thumburl\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Solar_Blast.ogv/330px-Solar_Blast.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo\",\"thumbwidth\":320,\"thumbheight\":320,\"responsiveUrls\":{\"2\":\"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Solar_Blast.ogv/500px-Solar_Blast.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo\"},\"thumbattribs\":[],\"url\":\"https://upload.wikimedia.org/wikipedia/commons/1/13/Solar_Blast.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\",\"descriptionurl\":\"https://commons.wikimedia.org/wiki/File:Solar_Blast.ogv\",\"descriptionshorturl\":\"https://commons.wikimedia.org/wiki/Special:Redirect/page/15488164\",\"extmetadata\":{\"DateTime\":{\"value\":\"2011-06-12 16:48:21\",\"source\":\"mediawiki-metadata\",\"hidden\":\"\"},\"ObjectName\":{\"value\":\"Solar Blast\",\"source\":\"mediawiki-metadata\"},\"CommonsMetadataExtension\":{\"value\":1.2,\"source\":\"extension\",\"hidden\":\"\"},\"Categories\":{\"value\":\"PD NASA|Solar flares|Media of the day|Videos of 2011|NASA videos in 2011|Videos from the Solar Dynamics Observatory|Solar cycle 24|Video display resolution 512 x 512|Videos of solar activity\",\"source\":\"commons-categories\",\"hidden\":\"\"},\"Assessments\":{\"value\":\"\",\"source\":\"commons-categories\",\"hidden\":\"\"},\"ImageDescription\":{\"value\":\"The Sun unleashed an M-2 (medium-sized) <a href=\\\"https://en.wikipedia.org/wiki/en:solar_flare\\\" class=\\\"extiw\\\" title=\\\"w:en:solar flare\\\">solar flare</a> with a spectacular coronal mass ejection (CME) on June 7, 2011. The large cloud of particles mushroomed up and fell back down looking as if it covered an area of almost a quarter of the solar surface. The <a href=\\\"https://en.wikipedia.org/wiki/en:Solar_Dynamics_Observatory\\\" class=\\\"extiw\\\" title=\\\"w:en:Solar Dynamics Observatory\\\">Solar Dynamics Observatory</a> (SDO) observed the flare's peak at 1:41 AM ET. SDO recorded these images in extreme ultraviolet light that show a very large eruption of cool gas.\",\"source\":\"commons-desc-page\"},\"DateTimeOriginal\":{\"value\":\"2011-06-07\",\"source\":\"commons-desc-page\"},\"Credit\":{\"value\":\"<a rel=\\\"nofollow\\\" class=\\\"external free\\\" data-mw-original-href=\\\"http://www.nasa.gov/multimedia/videogallery/index.html?media_id=93779141\\\" href=\\\"https://www.nasa.gov/multimedia/videogallery/index.html?media_id=93779141\\\">http://www.nasa.gov/multimedia/videogallery/index.html?media_id=93779141</a>\",\"source\":\"commons-desc-page\"},\"Artist\":{\"value\":\"NASA\",\"source\":\"commons-desc-page\"},\"Permission\":{\"value\":\"NASA\",\"source\":\"commons-desc-page\",\"hidden\":\"\"},\"LicenseShortName\":{\"value\":\"Public domain\",\"source\":\"commons-desc-page\",\"hidden\":\"\"},\"UsageTerms\":{\"value\":\"Public domain\",\"source\":\"commons-desc-page\"},\"AttributionRequired\":{\"value\":\"false\",\"source\":\"commons-desc-page\",\"hidden\":\"\"},\"Copyrighted\":{\"value\":\"False\",\"source\":\"commons-desc-page\",\"hidden\":\"\"},\"Restrictions\":{\"value\":\"\",\"source\":\"commons-desc-page\",\"hidden\":\"\"},\"License\":{\"value\":\"pd\",\"source\":\"commons-templates\",\"hidden\":\"\"}},\"mime\":\"application/ogg\",\"mediatype\":\"VIDEO\",\"derivatives\":[{\"src\":\"https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Solar_Blast.ogv/Solar_Blast.ogv.240p.vp9.webm\",\"type\":\"video/webm; codecs=\\\"vp9, opus\\\"\",\"transcodekey\":\"240p.vp9.webm\",\"width\":240,\"height\":240,\"bandwidth\":241824},{\"src\":\"https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Solar_Blast.ogv/Solar_Blast.ogv.360p.mpeg4.mov\",\"type\":\"video/quicktime; codecs=\\\"mp4v\\\"\",\"transcodekey\":\"360p.mpeg4.mov\",\"width\":360,\"height\":360,\"bandwidth\":901112},{\"src\":\"https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Solar_Blast.ogv/Solar_Blast.ogv.480p.vp9.webm\",\"type\":\"video/webm; codecs=\\\"vp9, opus\\\"\",\"transcodekey\":\"480p.vp9.webm\",\"width\":480,\"height\":480,\"bandwidth\":774728}]}]}]}}"
             }
