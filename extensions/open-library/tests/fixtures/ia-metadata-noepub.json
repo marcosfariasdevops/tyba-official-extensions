@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "identifier": "aliceinwonderla00carrgoog",
+    "title": "Alice in Wonderland : in five acts",
+    "creator": "Lewis Carroll",
+    "mediatype": "texts",
+    "collection": "americana",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "language": "eng",
+    "year": "1897"
+  },
+  "files": [
+    {
+      "name": "aliceinwonderla00carrgoog.djvu",
+      "format": "DjVu",
+      "source": "derivative",
+      "size": "1207061"
+    },
+    {
+      "name": "aliceinwonderla00carrgoog.gif",
+      "format": "Animated GIF",
+      "source": "derivative",
+      "size": "186486"
+    },
+    {
+      "name": "aliceinwonderla00carrgoog_dc.xml",
+      "format": "Dublin Core",
+      "source": "original",
+      "size": "1346"
+    },
+    {
+      "name": "aliceinwonderla00carrgoog_marc.xml",
+      "format": "MARC",
+      "source": "original",
+      "size": "9800"
+    },
+    {
+      "name": "aliceinwonderla00carrgoog_reviews.xml",
+      "format": "Metadata",
+      "source": "original",
+      "size": "496"
+    }
+  ]
+}

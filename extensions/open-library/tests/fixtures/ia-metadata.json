@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "identifier": "frankensteinorm00shelgoog",
+    "title": "Frankenstein, Or, The Modern Prometheus",
+    "creator": "Mary Wollstonecraft Shelley",
+    "mediatype": "texts",
+    "collection": "americana",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "language": "English",
+    "year": "1869"
+  },
+  "files": [
+    {
+      "name": "frankensteinorm00shelgoog.djvu",
+      "format": "DjVu",
+      "source": "derivative",
+      "size": "3952233"
+    },
+    {
+      "name": "frankensteinorm00shelgoog.epub",
+      "format": "EPUB",
+      "source": "derivative",
+      "size": "910062"
+    },
+    {
+      "name": "frankensteinorm00shelgoog.gif",
+      "format": "Animated GIF",
+      "source": "derivative",
+      "size": "168513"
+    },
+    {
+      "name": "frankensteinorm00shelgoog.pdf",
+      "format": "Image Container PDF",
+      "source": "original",
+      "size": "3512580"
+    }
+  ]
+}

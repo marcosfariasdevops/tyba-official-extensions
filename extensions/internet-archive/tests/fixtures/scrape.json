@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "title": "Alice in Sponsor-land [microform] : a chronicle of the adventures of Alice, the Hatter, the March Hare, and the Dormouse in that twentieth century wonderland on the other side of your radio loud speaker : with a special reference, as they say, to the entertainment offerings of the NBC Red Network",
+   "creator": "National Broadcasting Company",
+   "date": "1941-01-01T00:00:00Z",
+   "language": "eng",
+   "collection": [
+    "last20",
+    "transcluding",
+    "microfilm",
+    "americana"
+   ],
+   "identifier": "aliceinsponsorla00nati"
+  },
+  {
+   "title": "Alice in Wonderland",
+   "creator": [
+    "Carroll, Lewis, 1832-1898",
+    "Gregg, Georgie"
+   ],
+   "date": "1921-01-01T00:00:00Z",
+   "language": "eng",
+   "possible-copyright-status": "NOT_IN_COPYRIGHT",
+   "identifier": "aliceinwonderlan00carriala",
+   "collection": [
+    "cdl",
+    "americana"
+   ]
+  },
+  {
+   "title": "Alice in Wonderland : a play : compiled from Lewis Carroll's stories Alice in Wonderland and Through the looking-glass and what Alice found there",
+   "creator": [
+    "Delafield, Emily Prime",
+    "Carroll, Lewis, 1832-1898"
+   ],
+   "date": "1898-01-01T00:00:00Z",
+   "language": "eng",
+   "collection": [
+    "library_of_congress",
+    "americana"
+   ],
+   "identifier": "aliceinwonderlan00dela",
+   "possible-copyright-status": "The Library of Congress is unaware of any copyright restrictions for this item."
+  },
+  {
+   "title": "Alice in wonderland : a Play; Compiled from Lewis Carroll's [pseud.] stories Alice in wonderland and Through the looking-glass, and what Alice found there",
+   "creator": [
+    "Delafield, Emily Prime",
+    "Merrymount Press. (1898) bkp CU-BANC",
+    "Carroll, Lewis, 1832-1898",
+    "Updike, Daniel Berkeley, 1860-1941"
+   ],
+   "date": "1898-01-01T00:00:00Z",
+   "language": "eng",
+   "possible-copyright-status": "NOT_IN_COPYRIGHT",
+   "identifier": "aliceinwonderlan00delarich",
+   "collection": [
+    "cdl",
+    "americana"
+   ]
+  },
+  {
+   "title": "Alice Licensed By The Uploader",
+   "creator": "Doe, Jane",
+   "date": "2015-01-01T00:00:00Z",
+   "language": "eng",
+   "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+   "identifier": "alicelicensedbyuploader",
+   "collection": [
+    "opensource"
+   ]
+  }
+ ],
+ "count": 5,
+ "total": 28,
+ "cursor": "W3sic29ydCI6IlRFU1RDVVJTT1IifV0="
+}
