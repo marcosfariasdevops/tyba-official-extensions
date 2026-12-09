@@ -1,0 +1,55 @@
+{
+    "call": "detail",
+    "args": [
+        "http://127.0.0.1:15600/opds/v1.2/books/latest#0SFTJ4CKXS79F"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/books/latest",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+                    "accept": "application/atom+xml, application/opds+json;q=0.9, application/xml;q=0.8, */*;q=0.5",
+                    "authorization": "Basic cmVhZGVyOg=="
+                }
+            },
+            "response": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/books/latest",
+                "status": 200,
+                "headers": {
+                    "cache-control": "max-age=0, must-revalidate, private",
+                    "connection": "keep-alive",
+                    "content-length": "3406",
+                    "content-type": "application/atom+xml",
+                    "keep-alive": "timeout=60",
+                    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                },
+                "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>latestBooks</id><title>Latest books</title><updated>2026-12-09T16:47:08.812157113Z</updated><author><name>Komga</name><uri>https://github.com/gotson/komga</uri></author><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"self\" href=\"http://127.0.0.1:15600/opds/v1.2/books/latest\"/><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"start\" href=\"http://127.0.0.1:15600/opds/v1.2/catalog\"/><entry><title>Test Author 2: Second Book</title><updated>2026-12-09T16:42:35.834Z</updated><id>0SFTJ4CKSS94M</id><content>epub - 1.3 KiB&lt;br/>&lt;br/>A blank test book made locally.</content><author><name>Test Author</name></author><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image/thumbnail\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKSS94M/thumbnail/small\"/><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKSS94M/thumbnail\"/><link type=\"application/epub+zip\" rel=\"http://opds-spec.org/acquisition\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKSS94M/file/Second%20Book.epub\"/></entry><entry><title>Test Author 1: Blank Book</title><updated>2026-12-09T16:42:35.837Z</updated><id>0SFTJ4CKXS79F</id><content>epub - 1.3 KiB&lt;br/>&lt;br/>A blank test book made locally.</content><author><name>Test Author</name></author><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image/thumbnail\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79F/thumbnail/small\"/><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79F/thumbnail\"/><link type=\"application/epub+zip\" rel=\"http://opds-spec.org/acquisition\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79F/file/Blank%20Book.epub\"/></entry><entry><title>Test Comic 2: Test Comic 02</title><updated>2026-12-09T16:42:35.839Z</updated><id>0SFTJ4CKXS79H</id><content>cbz - 9.6 KiB</content><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image/thumbnail\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/thumbnail/small\"/><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/thumbnail\"/><link type=\"application/zip\" rel=\"http://opds-spec.org/acquisition\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/file/Test%20Comic%2002.cbz\"/><link href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/pages/{pageNumber}\" xmlns:pse=\"http://vaemendis.net/opds-pse/ns\" pse:count=\"3\" type=\"image/png\" rel=\"http://vaemendis.net/opds-pse/stream\"/></entry><entry><title>Test Comic 1: Test Comic 01</title><updated>2026-12-09T16:42:35.842Z</updated><id>0SFTJ4CM1S345</id><content>cbz - 9.4 KiB</content><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image/thumbnail\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/thumbnail/small\"/><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/thumbnail\"/><link type=\"application/zip\" rel=\"http://opds-spec.org/acquisition\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/file/Test%20Comic%2001.cbz\"/><link href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/pages/{pageNumber}\" xmlns:pse=\"http://vaemendis.net/opds-pse/ns\" pse:count=\"3\" type=\"image/png\" rel=\"http://vaemendis.net/opds-pse/stream\"/></entry></feed>"
+            }
+        }
+    ],
+    "output": {
+        "item": {
+            "id": "http://127.0.0.1:15600/opds/v1.2/books/latest#0SFTJ4CKXS79F",
+            "type": "book",
+            "title": "Test Author 1: Blank Book",
+            "url": "http://127.0.0.1:15600/opds/v1.2/books/latest",
+            "creator": {
+                "id": "Test Author",
+                "name": "Test Author"
+            },
+            "thumbnail": "http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79F/thumbnail/small"
+        },
+        "description": "epub - 1.3 KiB\n\nA blank test book made locally."
+    },
+    "grants": [
+        "127.0.0.1"
+    ],
+    "settings": {
+        "server": "http://127.0.0.1:15600/opds/v1.2/catalog",
+        "username": "reader"
+    }
+}
