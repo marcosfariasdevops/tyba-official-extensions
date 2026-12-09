@@ -1,0 +1,35 @@
+{
+  "id": "opensubsonic",
+  "name": "OpenSubsonic",
+  "version": "1.0.0",
+  "minApi": "1.33.0",
+  "domains": [],
+  "userDomains": true,
+  "capabilities": [
+    "search",
+    "feed",
+    "creator",
+    "detail",
+    "streams"
+  ],
+  "settings": [
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Server address",
+      "hint": "http://192.168.1.10:4533"
+    },
+    {
+      "key": "username",
+      "type": "text",
+      "title": "User name",
+      "hint": "Leave empty when the secret below is an API key"
+    },
+    {
+      "key": "secret",
+      "type": "secret",
+      "title": "Password or API key"
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABsklEQVR4nO2bMUsEMRCF85OuT7Od7RX+gPwASaulrdWh7WGZQkSw0kY4tRYPrhIsrrhCLGQLRbCKBDYg68qGxdybzczA69/7brOTzWWUSihtXaWtm2nrFtq6WlvniapuPAavVUq2vuBGW7cmEGyognczJPhEW7ckEOC/FLJMUsNPiT/mQxUyTVPCo43mVjeE5rEv8ZfvehJ+L4fC1nyflu3whoCpbcv8BDDmVjdU6xi+ImAGpUo1uya0EZRmqtk6oo2gtFBMWt9fqhUBE1AJALQBtAQA2gBa2QHcrzZ+9/ASHhQGINT755c/vniAh4UBiPX4/OrN0RU8NAxArNPrFTw4FECol7cPv3dywxdArLPbJ7+zf84XQHxJHszv+AKIhWiZpAB4QMskByDWtlomWQCxcrdM8gB85pY5CgCxcrTMUQHwGVqmABgTALZLgPVLkG0bZLsRYr0VZvsxxPpzmO2BCOsjMbaHomyPxVn/McL+rzHqEgBoA2gJALQBtOSanFyUlKuyzC9Ls78uLwMTMjIjQ1MyNtcBocQnoX9wsrUcSnonpI/OtkDwHJ7uAFHs+Pw3ALCA0uia6fgAAAAASUVORK5CYII="
+}

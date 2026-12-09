@@ -1,0 +1,59 @@
+{
+ "items": [
+  {
+   "identifier": "OTRR_Gunsmoke_Singles",
+   "title": "Gunsmoke - Single Episodes",
+   "creator": "Old Time Radio Researchers Group",
+   "mediatype": "audio",
+   "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/2.5/",
+   "date": "2020-01-05T00:00:00Z",
+   "collection": [
+    "oldtimeradio"
+   ]
+  },
+  {
+   "identifier": "OTRR_YoursTrulyJohnnyDollar_Singles",
+   "title": "Yours Truly, Johnny Dollar - Single Episodes",
+   "creator": "Old Time Radio Researchers Group",
+   "mediatype": "audio",
+   "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/2.5/",
+   "date": "2020-01-08T00:00:00Z",
+   "collection": [
+    "oldtimeradio"
+   ]
+  },
+  {
+   "identifier": "Dragnet_OTR",
+   "title": "Dragnet the 50's radio show",
+   "mediatype": "audio",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+   "collection": [
+    "oldtimeradio"
+   ]
+  },
+  {
+   "identifier": "OTRR_Dragnet_Singles",
+   "title": "Dragnet - Single Episodes",
+   "creator": "Old Time Radio Researchers Group",
+   "mediatype": "audio",
+   "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+   "date": "2015-09-15T00:00:00Z",
+   "collection": [
+    "oldtimeradio"
+   ]
+  },
+  {
+   "identifier": "OTRR_Richard_Diamond_Private_Detective_Singles",
+   "title": "Richard Diamond, Private Detective - Single Episodes",
+   "creator": "Old Time Radio Researchers Group",
+   "mediatype": "audio",
+   "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/2.5/",
+   "date": "2020-01-01T00:00:00Z",
+   "collection": [
+    "oldtimeradio"
+   ]
+  }
+ ],
+ "cursor": "W3siZG93bmxvYWRzIjoyNjcxMTh9LHsiaWRlbnRpZmllclNvcnRlciI6IlRoZU15c3RlcmlvdXNUcmF2ZWxlciJ9XQ==",
+ "total": 57502
+}

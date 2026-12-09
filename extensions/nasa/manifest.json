@@ -1,0 +1,21 @@
+{
+  "id": "nasa",
+  "name": "NASA Image and Video Library",
+  "version": "1.0.0",
+  "minApi": "1.31.0",
+  "domains": [
+    "images-api.nasa.gov",
+    "images-assets.nasa.gov"
+  ],
+  "types": [
+    "video",
+    "podcast"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail",
+    "streams"
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABtElEQVR4nO2bsU7DMBCGvfsNeASmrgyWMsLWBbGGF2BkYGeujBiYYGNAYuoDVO3ElidAFRJSxxR16WZkKZZQCIoV4f4X35307///Nc45rk+piNLGFtrYmTZ2oY2ttbGOqOrGo/daxGTrC15qY9cEgg2V914OCT7RxlYEAvyXfJZJbPgp8cd8qHymaUx4tNHU6obQPPY5/vJdT8Lv5ZDZmu9T1Q5fEjB1aJU/AYy51Q3VOoQvCJhBqVDNrgltBKWZaraOaCMoLRST1veXakXABFQCAG0ALQGANoBWcgDz1bs7Pn+CB4UB8LXd7d313RIeFgYg1Kr6dCeXz/DQMAChbh/f4MGhAHx9bL7c6dUrXwCh7l8qd3T2wBdAeEle3Mz5AgiFaJmkADhAyyQHINShWiZZAKFSt0zyAFziljkKAKFStMxRAXAJWqYAGBMAtkuA9UuQbRtkuxFivRVm+zHE+nOY7YEI6yMxtoeibI/FWf8xwv6vMeoSAGgDaAkAtAG05JqcXJSUq7LML0uzvy4vAxMyMiNDUzI21wEhxyehf3CytRxyeifEj862QPAcnu4Ake34/Df+sfuTuC3kuQAAAABJRU5ErkJggg=="
+}

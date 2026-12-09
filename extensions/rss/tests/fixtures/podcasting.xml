@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written after the shape of a Podcasting 2.0 feed (itunes and podcast namespaces, chapters, transcript); not a copy of any real show. -->
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md" version="2.0">
+  <channel>
+    <title>Example Podcasting Show</title>
+    <description>A show about podcasting, for the tests.</description>
+    <link>https://shows.example.org/podcasting/</link>
+    <language>en</language>
+    <pubDate>Fri, 04 Dec 2026 20:50:54 +0000</pubDate>
+    <image>
+      <url>https://media.example.org/show.png</url>
+      <title>Example Podcasting Show</title>
+    </image>
+    <itunes:author>Example Author</itunes:author>
+    <itunes:image href="https://media.example.org/show.png"/>
+    <itunes:explicit>no</itunes:explicit>
+    <itunes:category text="News &amp; Politics"/>
+    <itunes:category text="Technology"/>
+    <podcast:medium>podcast</podcast:medium>
+    <item>
+      <title><![CDATA[Episode 3: "Going Modal!"]]></title>
+      <description><![CDATA[<p>Show notes for episode 3.</p>]]></description>
+      <link>https://shows.example.org/podcasting/going-modal-3/</link>
+      <guid isPermaLink="false">EX-3</guid>
+      <pubDate>Fri, 04 Dec 2026 20:45:40 +0000</pubDate>
+      <podcast:chapters url="https://chapters.example.org/EX-3.json" type="application/json"/>
+      <podcast:transcript url="https://media.example.org/EX-3.srt" type="application/srt" rel="captions"/>
+      <itunes:author>Example Author</itunes:author>
+      <itunes:image href="https://media.example.org/show.png"/>
+      <itunes:explicit>No</itunes:explicit>
+      <enclosure url="https://stats.example.org/e/media.example.org/EX-3.mp3" type="audio/mpeg" length="33"/>
+      <itunes:duration>5718</itunes:duration>
+    </item>
+    <item>
+      <title><![CDATA[Episode 2: "Going Modal!"]]></title>
+      <description><![CDATA[<p>Show notes for episode 2.</p>]]></description>
+      <link>https://shows.example.org/podcasting/going-modal-2/</link>
+      <guid isPermaLink="false">EX-2</guid>
+      <pubDate>Fri, 13 Nov 2026 20:45:40 +0000</pubDate>
+      <podcast:chapters url="https://chapters.example.org/EX-2.json" type="application/json"/>
+      <podcast:transcript url="https://media.example.org/EX-2.srt" type="application/srt" rel="captions"/>
+      <itunes:author>Example Author</itunes:author>
+      <itunes:image href="https://media.example.org/show.png"/>
+      <itunes:explicit>No</itunes:explicit>
+      <enclosure url="https://stats.example.org/e/media.example.org/EX-2.mp3" type="audio/mpeg" length="33"/>
+      <itunes:duration>6293</itunes:duration>
+    </item>
+    <item>
+      <title><![CDATA[Episode 1: "Going Modal!"]]></title>
+      <description><![CDATA[<p>Show notes for episode 1.</p>]]></description>
+      <link>https://shows.example.org/podcasting/going-modal-1/</link>
+      <guid isPermaLink="false">EX-1</guid>
+      <pubDate>Fri, 30 Oct 2026 20:45:40 +0000</pubDate>
+      <podcast:chapters url="https://chapters.example.org/EX-1.json" type="application/json"/>
+      <podcast:transcript url="https://media.example.org/EX-1.srt" type="application/srt" rel="captions"/>
+      <itunes:author>Example Author</itunes:author>
+      <itunes:image href="https://media.example.org/show.png"/>
+      <itunes:explicit>No</itunes:explicit>
+      <enclosure url="https://stats.example.org/e/media.example.org/EX-1.mp3" type="audio/mpeg" length="33"/>
+      <itunes:duration>5496</itunes:duration>
+    </item>
+  </channel>
+</rss>
