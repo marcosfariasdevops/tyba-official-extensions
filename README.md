@@ -16,7 +16,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Wikisource](docs/extensions/wikisource.md) | Books | Search in your reading languages, EPUBs from WS Export | 1.34.0 |
 | [Internet Archive](docs/extensions/internet-archive.md) | Books | Open texts with an EPUB: search, Popular and Recently added feeds | 1.34.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 1.34.0 |
-| [NASA Image and Video Library](docs/extensions/nasa.md) | Video, podcasts | NASA videos and audio without third-party credits: search, Recent videos and Recent audio feeds, captions | 1.31.0 |
+| [NASA Image and Video Library](docs/extensions/nasa.md) | Video, podcasts | NASA videos and audio without third-party credits: search, Videos and Audio feeds, captions | 1.31.0 |
 | [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 1.33.0 |
 | [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, search, playback | 1.33.0 |
 

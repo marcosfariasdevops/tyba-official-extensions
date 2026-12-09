@@ -9,7 +9,7 @@ const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.0.0 (nasa)";
+const UA = "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 const API = "https://images-api.nasa.gov";
 const search = (extra, page = 1, types = "video,audio") =>
   API + "/search?" + extra + (extra ? "&" : "") + "media_type=" + encodeURIComponent(types) + "&page_size=50&page=" + page;
@@ -96,23 +96,65 @@ test("NASA's own credits stay; logos and insignia go", async () => {
     { secondary_creator: "n/a" },
     { photographer: "NASA or National Aeronautics and Space Administration" },
     { photographer: "NASA/Lorne Mathre" },
+    { photographer: "Kennedy Space Center" },
+    { description: "Space debris is not subject to copyright; NASA media may be used freely." },
+    { description: "This image is not copyrighted." },
   ];
-  const drop = [{ title: "NASA Insignia animation" }, { photographer: "United Launch Alliance" }, { description: "© 2020 Somebody" }];
+  const drop = [{ title: "NASA Insignia animation" }, { photographer: "United Launch Alliance" }, { description: "© 2020 Somebody" }, { photographer: "Kennedy Studios" }, { secondary_creator: "Glenn Films" }];
   const items = [...keep, ...drop].map((o, i) => mk(i, o));
   const { x } = run({ [search("q=nasa")]: [200, JSON.stringify({ collection: { items, links: [] } })] });
   assert.equal((await x.search("nasa", null)).items.length, keep.length);
 });
 
-test("a feed lists the sections and asks for the newest year, newest first", async () => {
+const yearly = (y, page, types) => search("year_start=" + y + "&year_end=" + y, page, types);
+
+test("feeds are Videos and Audio, one year each, in the API's own order", async () => {
   const year = new Date().getUTCFullYear();
-  const { x, missed } = run({ [search("year_start=" + (year - 1), 1, "video")]: [200, fixture("search.json")] });
-  assert.deepEqual((await x.feeds()).map((f) => f.id), ["recent-video", "recent-audio"]);
-  const page = await x.feed(null, "recent-video");
+  const { x, missed } = run({ [yearly(year, 1, "video")]: [200, fixture("search.json")] });
+  assert.deepEqual((await x.feeds()).map((f) => f.title), ["Videos", "Audio"]);
+  const page = await x.feed(null, "videos");
   assert.deepEqual(missed, []);
-  assert.deepEqual(page.items.map((i) => i.publishedAtMillis), [...page.items.map((i) => i.publishedAtMillis)].sort((a, b) => b - a));
-  const a = run({ [search("year_start=" + (year - 3), 2, "audio")]: [200, fixture("search.json")] });
-  await a.x.feed("2", "recent-audio");
+  // no sorting: the order is the response's, minus the hidden items
+  assert.deepEqual(page.items.map((i) => i.id), ["NDTV000908_Apollo_Digest_Series_Spacecraft for Apollo", "al worden_fixed", "Ep386_Moon_Material_Flammability"]);
+  const a = run({ [yearly(year, 2, "audio")]: [200, fixture("search.json")] });
+  await a.x.feed("2", "audio");
   assert.deepEqual(a.missed, []);
+});
+
+test("a feed falls back to last year when this year has nothing yet", async () => {
+  const year = new Date().getUTCFullYear();
+  const empty = JSON.stringify({ collection: { items: [], metadata: { total_hits: 0 }, links: [] } });
+  const { x, missed } = run({ [yearly(year, 1, "audio")]: [200, empty], [yearly(year - 1, 1, "audio")]: [200, fixture("search.json")] });
+  assert.equal((await x.feed(null, "audio")).items.length, 3);
+  assert.deepEqual(missed, []);
+});
+
+test("a page the filter empties reads on, at most three pages", async () => {
+  const body = JSON.parse(fixture("search.json"));
+  const hidden = body.collection.items.slice(3);
+  const withNext = (items, next) => JSON.stringify({ collection: { items, links: next ? [{ rel: "next" }] : [] } });
+  const shown = { ...run({
+    [search("q=x", 1)]: [200, withNext(hidden, true)],
+    [search("q=x", 2)]: [200, withNext(hidden, true)],
+    [search("q=x", 3)]: [200, withNext(body.collection.items.slice(0, 1), true)],
+  }) };
+  const page = await shown.x.search("x", null);
+  assert.equal(page.items.length, 1);
+  assert.equal(page.nextCursor, "4");
+  const all = run({ [search("q=x", 1)]: [200, withNext(hidden, true)], [search("q=x", 2)]: [200, withNext(hidden, true)], [search("q=x", 3)]: [200, withNext(hidden, true)] });
+  const none = await all.x.search("x", null);
+  assert.deepEqual(none.items, []);
+  assert.equal(none.nextCursor, "4");
+  assert.equal(all.log.length, 3);
+});
+
+test("hrefs that already hold %20 are not encoded twice", async () => {
+  const id = "al worden_fixed";
+  const asset = JSON.stringify({ collection: { items: [{ href: "http://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~large.mp4" }, { href: "http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed.srt" }] } });
+  const { x } = run({ [byId(id)]: [200, fixture("item-video.json")], [API + "/asset/" + encodeURIComponent(id)]: [200, asset] });
+  const s = await x.streams(id);
+  assert.equal(s.streams[0].url, "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~large.mp4");
+  assert.equal(s.subtitles[0].url, "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed.srt");
 });
 
 test("detail reads the item and credits the creator", async () => {

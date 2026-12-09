@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://images-api.nasa.gov/search?nasa_id=al%20worden_fixed",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (nasa)",
+                    "user-agent": "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },
@@ -23,12 +23,12 @@
                     "content-length": "1382",
                     "content-security-policy-report-only": "default-src https:; report-uri /csp-violation-report/",
                     "content-type": "application/json",
-                    "date": "Wed, 09 Dec 2026 16:44:48 GMT",
+                    "date": "Wed, 09 Dec 2026 16:48:25 GMT",
                     "referrer-policy": "same-origin",
                     "server": "nginx/1.31.10",
                     "strict-transport-security": "max-age=31536000",
-                    "via": "1.1 2e2743c261edefdad64f96f3e36bd6c6.cloudfront.net (CloudFront)",
-                    "x-amz-cf-id": "PoRL_VOGhA-0ciQwSP0dINgdjRNO6GFIBQiznZev5MmzmOv0YdkS9w==",
+                    "via": "1.1 27edf3c5e69cfedbd4c40358c258fe32.cloudfront.net (CloudFront)",
+                    "x-amz-cf-id": "gSs_KaswItBo-HBwHRRexHnYTu-ez4SQ-_1Qix7LbXalxvdxI2UPDw==",
                     "x-amz-cf-pop": "GRU1-P9",
                     "x-cache": "Miss from cloudfront",
                     "x-content-type-options": "nosniff",
@@ -42,7 +42,7 @@
             "request": {
                 "url": "https://images-api.nasa.gov/asset/al%20worden_fixed",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (nasa)",
+                    "user-agent": "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },
@@ -57,12 +57,12 @@
                     "content-length": "2981",
                     "content-security-policy-report-only": "default-src https:; report-uri /csp-violation-report/",
                     "content-type": "application/json",
-                    "date": "Wed, 09 Dec 2026 16:44:49 GMT",
+                    "date": "Wed, 09 Dec 2026 16:48:25 GMT",
                     "referrer-policy": "same-origin",
                     "server": "nginx/1.31.10",
                     "strict-transport-security": "max-age=31536000",
-                    "via": "1.1 2e2743c261edefdad64f96f3e36bd6c6.cloudfront.net (CloudFront)",
-                    "x-amz-cf-id": "-aW0pYYu3VfHNPMslrvNKtTpixCTZ1O53f6fxiOAxgDM6ThdSkeylg==",
+                    "via": "1.1 27edf3c5e69cfedbd4c40358c258fe32.cloudfront.net (CloudFront)",
+                    "x-amz-cf-id": "mK1aXOOSerhncvZ_3j_musSWV7M7Mz04D_iKrJtsGs4trX7ApQzs9A==",
                     "x-amz-cf-pop": "GRU1-P9",
                     "x-cache": "Miss from cloudfront",
                     "x-content-type-options": "nosniff",

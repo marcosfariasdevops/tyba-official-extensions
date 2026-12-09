@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://images-api.nasa.gov/search?q=Remembering%20Apollo%2015%20Astronaut%20Al%20Worden&media_type=video%2Caudio&page_size=50&page=1",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (nasa)",
+                    "user-agent": "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },
@@ -23,12 +23,12 @@
                     "content-length": "3791",
                     "content-security-policy-report-only": "default-src https:; report-uri /csp-violation-report/",
                     "content-type": "application/json",
-                    "date": "Wed, 09 Dec 2026 16:45:18 GMT",
+                    "date": "Wed, 09 Dec 2026 16:48:15 GMT",
                     "referrer-policy": "same-origin",
                     "server": "nginx/1.31.10",
                     "strict-transport-security": "max-age=31536000",
-                    "via": "1.1 27edf3c5e69cfedbd4c40358c258fe32.cloudfront.net (CloudFront)",
-                    "x-amz-cf-id": "b__N_IiWz1Ttq23wohga-X8Y3flw1AHgU3YM81o9VPhfe7W1es0KDw==",
+                    "via": "1.1 40b720e56447d2f91b0212015388702c.cloudfront.net (CloudFront)",
+                    "x-amz-cf-id": "8_EdQgBB3IDF63j8XupZZqf9eAETbBmkN6hDoYATHz1J7Fu0RWNkEw==",
                     "x-amz-cf-pop": "GRU1-P9",
                     "x-cache": "Miss from cloudfront",
                     "x-content-type-options": "nosniff",

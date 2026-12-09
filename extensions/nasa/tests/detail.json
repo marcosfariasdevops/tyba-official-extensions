@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://images-api.nasa.gov/search?nasa_id=al%20worden_fixed",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (nasa)",
+                    "user-agent": "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },
@@ -23,12 +23,12 @@
                     "content-length": "1382",
                     "content-security-policy-report-only": "default-src https:; report-uri /csp-violation-report/",
                     "content-type": "application/json",
-                    "date": "Wed, 09 Dec 2026 16:44:43 GMT",
+                    "date": "Wed, 09 Dec 2026 16:48:20 GMT",
                     "referrer-policy": "same-origin",
                     "server": "nginx/1.31.10",
                     "strict-transport-security": "max-age=31536000",
-                    "via": "1.1 2e2743c261edefdad64f96f3e36bd6c6.cloudfront.net (CloudFront)",
-                    "x-amz-cf-id": "28-lsJ80dFR89fK0UlVzkzntmeenyvQLP35MEK5fJiZb_ZEDFrlDnw==",
+                    "via": "1.1 ba3dcffa7c05c460bf6103081963d336.cloudfront.net (CloudFront)",
+                    "x-amz-cf-id": "2eG4IQqSuPHR6qKTk72wS2DekmvdDobFuWoVBTRzX8TYVSAtblOCKQ==",
                     "x-amz-cf-pop": "GRU1-P9",
                     "x-cache": "Miss from cloudfront",
                     "x-content-type-options": "nosniff",

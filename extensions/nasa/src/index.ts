@@ -3,7 +3,7 @@ import manifest from "../manifest.json";
 // why: images-api.nasa.gov needs no key; /search lists items, /asset/{id} lists the files of one item (media and its .srt captions, which /captions/{id} only redirects to)
 const API = "https://images-api.nasa.gov";
 const SITE = "https://images.nasa.gov";
-const UA = `tyba-official-extensions/${manifest.version} (nasa)`;
+const UA = `tyba-official-extensions/${manifest.version} (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)`;
 const PAGE_SIZE = 50;
 
 type Raw = Record<string, any>;
@@ -37,7 +37,10 @@ export function plain(s: string): string {
 const THIRD_PARTY_TEXT = /©|\(c\)\s*\d{4}|copyright|\bcourtesy\b.{0,40}\b(?:of|by)\b|\bcourtesy of\b|with permission|\blicen[sc]ed\b|\bmusic (?:by|from)\b|\bstock (?:footage|photo|music)\b/i;
 const THIRD_PARTY_ORG =
   /\b(?:esa|isro|jaxa|csa|roscosmos|cnes|dlr|university|universit[a-zé]\w*|institute|inc\.?|llc|ltd|corp(?:oration)?|company|records|music|getty|reuters|associated press|spacex|boeing|lockheed|northrop|blue origin|united launch alliance|ula|ussf|space force|firefly|applied physics|apl|princeton|studios?|films?|productions?|press|news)\b/i;
-const NASA_PART = /\b(?:nasa|jpl|caltech|goddard|ames|glenn|langley|marshall|stennis|armstrong|kennedy|johnson space|national aeronautics)\b/i;
+// why: a centre word alone proves nothing ("Kennedy Studios"); only the centre's full name, JPL or NASA itself marks a NASA body
+const NASA_PART = /\bnasa\b|\bjpl\b|\bnational aeronautics\b|\bjet propulsion\b|\b(?:ames|glenn|langley|armstrong)\s+research\b|\b(?:goddard|marshall|kennedy|johnson|stennis)\s+space\b|\bmichoud assembly\b|\bwallops flight\b/i;
+// why: "not subject to copyright" is NASA's own boilerplate, the opposite of a claim
+const NO_CLAIM = /\b(?:not|no)\s+(?:longer\s+)?(?:subject\s+to\s+|under\s+|protected\s+by\s+)?copyright(?:ed)?\b/gi;
 const LOGO = /\b(?:logo|insignia|meatball|worm)\b/i;
 
 const creditParts = (v: unknown): string[] =>
@@ -46,7 +49,7 @@ const creditParts = (v: unknown): string[] =>
 /** Why an item is left out, or null when it may be shown: third-party credit or text, or a logo or insignia. */
 export function excluded(d: Raw): string | null {
   if (LOGO.test(String(d.title ?? ""))) return "it is a NASA logo or insignia";
-  if (THIRD_PARTY_TEXT.test(`${d.title ?? ""}\n${d.description ?? ""}`)) return "its description credits a third party";
+  if (THIRD_PARTY_TEXT.test(`${d.title ?? ""}\n${d.description ?? ""}`.replace(NO_CLAIM, ""))) return "its description credits a third party";
   for (const key of ["secondary_creator", "photographer"]) {
     // why: a credit segment that names an agency, company or school and no NASA body is somebody else's work ("NASA/SpaceX" splits into two segments, so it is dropped too: NASA does not vouch for it)
     if (creditParts(d[key]).some((p) => THIRD_PARTY_ORG.test(p) && !NASA_PART.test(p))) return `the ${key.replace("_", " ")} credit names a third party`;
@@ -79,7 +82,13 @@ export function sanitize(query: string): string {
 
 /** A URL from the API's asset host: https, spaces and other characters escaped. */
 export function assetUrl(href: string): string {
-  return encodeURI(href.replace(/^http:/i, "https:"));
+  const h = href.replace(/^http:/i, "https:");
+  // why: decode first so an href that already holds %20 is not turned into %2520
+  try {
+    return encodeURI(decodeURI(h));
+  } catch {
+    return encodeURI(h);
+  }
 }
 
 const fromMillis = (date: unknown): number | null => {
@@ -111,15 +120,14 @@ function toItem(d: Raw, links?: Raw[]): Item {
 const usable = (d: Raw | undefined): d is Raw =>
   !!d && typeof d.nasa_id === "string" && ID.test(d.nasa_id) && (d.media_type === "video" || d.media_type === "audio") && excluded(d) === null;
 
-/** A search response as a page: the shown items only (so a page may hold fewer than the page size), the next page number as the cursor. When recent is set the page is ordered newest first. */
-export function listing(body: { collection?: { items?: Raw[]; links?: Raw[] } }, page: number, recent = false): Page<Item> {
+/** A search response as a page: the shown items only (so a page may hold fewer than the page size), the next page number as the cursor. */
+export function listing(body: { collection?: { items?: Raw[]; links?: Raw[] } }, page: number): Page<Item> {
   const col = body.collection ?? {};
   const rows: [Raw, Raw[] | undefined][] = [];
   for (const e of col.items ?? []) {
     const d = e.data?.[0];
     if (usable(d)) rows.push([d, e.links]);
   }
-  if (recent) rows.sort((a, b) => (fromMillis(b[0].date_created) ?? 0) - (fromMillis(a[0].date_created) ?? 0));
   const next = (col.links ?? []).some((l: Raw) => l.rel === "next");
   return { items: rows.map(([d, l]) => toItem(d, l)), nextCursor: next ? String(page + 1) : null };
 }
@@ -153,11 +161,23 @@ export function searchUrl(extra: Record<string, string>, page: number, types = "
 }
 
 const thisYear = () => new Date().getUTCFullYear();
-/** The feeds: the newest items by year (the API cannot sort; each page is ordered here). */
-const FEEDS: Record<string, { title: string; types: string; years: number }> = {
-  "recent-video": { title: "Recent videos", types: "video", years: 1 },
-  "recent-audio": { title: "Recent audio", types: "audio", years: 3 },
+// why: the search API has no sort parameter (it answers "Unacceptable search parameter: sort", checked 2026-12-09), so the feeds are not "newest first": they list one year's items in the API's own order
+const FEEDS: Record<string, { title: string; types: string }> = {
+  videos: { title: "Videos", types: "video" },
+  audio: { title: "Audio", types: "audio" },
 };
+const MAX_EMPTY_PAGES = 3;
+
+/** Pages that the filter empties would show nothing; read on (at most MAX_EMPTY_PAGES) until one has items or there is no next page. */
+async function firstShown(url: (page: number) => string, page: number): Promise<Page<Item>> {
+  let out: Page<Item> = { items: [], nextCursor: null };
+  for (let n = 0; n < MAX_EMPTY_PAGES; n++) {
+    out = listing(await get(url(page)), page);
+    if (out.items.length || !out.nextCursor) break;
+    page = Number(out.nextCursor);
+  }
+  return out;
+}
 
 /** The search entry of a nasa_id, or throws when it is unknown or left out. */
 async function itemOf(id: string): Promise<Raw> {
@@ -203,12 +223,19 @@ const extension: Extension = {
   },
   async feed(cursor, section) {
     const page = checkCursor(cursor);
-    const f = FEEDS[section ?? "recent-video"] ?? FEEDS["recent-video"];
-    return listing(await get(searchUrl({ year_start: String(thisYear() - f.years) }, page, f.types)), page, true);
+    const f = FEEDS[section ?? "videos"] ?? FEEDS.videos;
+    const year = thisYear();
+    const of = (y: number) => (p: number) => searchUrl({ year_start: String(y), year_end: String(y) }, p, f.types);
+    // why: early in a year the audio of this year can be missing; then the feed is last year's
+    const probe = await get(of(year)(page));
+    if (probe.collection?.metadata?.total_hits === 0) return firstShown(of(year - 1), page);
+    const out = listing(probe, page);
+    return out.items.length || !out.nextCursor ? out : firstShown(of(year), Number(out.nextCursor));
   },
   async search(query, cursor) {
     const page = checkCursor(cursor);
-    return listing(await get(searchUrl({ q: sanitize(query) }, page)), page);
+    const q = sanitize(query);
+    return firstShown((p) => searchUrl({ q }, p), page);
   },
   async detail(id) {
     const e = await itemOf(id);
