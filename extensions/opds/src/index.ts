@@ -28,7 +28,15 @@ export function decode(s: string): string {
 /** Markup (as escaped text or as XHTML) as plain text: line breaks kept, tags dropped. */
 export function plain(raw: string): string {
   let s = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, t: string) => t);
-  for (let i = 0; i < 2; i++) s = decode(s).replace(/<br\s*\/?>|<\/p>|<\/div>/gi, "\n").replace(/<[^>]*>/g, "");
+  for (let i = 0; i < 2; i++) {
+    s = decode(s).replace(/<br\s*\/?>|<\/p>|<\/div>/gi, "\n");
+    // why: stripping once can leave a tag behind ("<scr<script>ipt>"), so strip until nothing changes, then drop any lone bracket
+    for (let prev = ""; prev !== s; ) {
+      prev = s;
+      s = s.replace(/<[^>]*>/g, "");
+    }
+    s = s.replace(/[<>]/g, "");
+  }
   return s.replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 

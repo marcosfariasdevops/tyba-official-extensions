@@ -230,6 +230,13 @@ test("titles and authors are decoded once and keep text that looks like a tag; d
   assert.equal(e.description, "x bold\ny");
 });
 
+test("plain strips nested tags until none is left, and lone brackets", () => {
+  assert.equal(lib.plain("<scr<script>ipt>alert(1)</scr</script>ipt>"), "alert(1)");
+  assert.equal(lib.plain("&lt;scr&lt;script&gt;ipt&gt;x"), "x");
+  assert.equal(lib.plain("a < b > c"), "a b c");
+  assert.equal(lib.plain("<p>one</p><p>two</p>"), "one\ntwo");
+});
+
 test("the PSE page count is read through whatever prefix the feed binds to the PSE namespace", () => {
   const link = (ns, attr) => '<feed xmlns="http://www.w3.org/2005/Atom"' + ns + '><title>T</title><entry><id>1</id><title>B</title><link rel="http://vaemendis.net/opds-pse/stream" type="image/jpeg" href="/p/{pageNumber}" ' + attr + '/></entry></feed>';
   const count = (xml) => lib.parseAtom(xml, "http://h/f").entries[0].links[0].count;
