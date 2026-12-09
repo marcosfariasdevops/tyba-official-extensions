@@ -162,9 +162,14 @@ export function epubFile(files: Raw[], id: string): string | null {
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 function plain(s: string): string {
-  return s
-    .replace(/<br\s*\/?>|<\/p>/gi, "\n")
-    .replace(/<[^>]*>/g, "")
+  // why: one pass of the tag regex can leave a tag behind ("<scr<script>ipt>"), so strip until the text stops changing, then drop lone angle brackets
+  let text = s.replace(/<br\s*\/?>|<\/p>/gi, "\n");
+  for (let prev = ""; prev !== text; ) {
+    prev = text;
+    text = text.replace(/<[^<>]*>/g, "");
+  }
+  return text
+    .replace(/[<>]/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
       if (e[0] === "#") {
         const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
@@ -183,18 +188,168 @@ function openMeta(m: Meta): Raw {
   return meta;
 }
 
+
+// ---- video and audio from curated open collections ----
+type MediaKey = "prelinger" | "librivox" | "oldtimeradio";
+interface MediaSource { collection: string; mediatype: "movies" | "audio"; type: "video" | "music"; title: string; fields: string; lang: boolean; strict: boolean }
+// why: the scrape API answers a sorted request from a cache keyed on sort, fields and count, not on q (seen 2026-12-09: Popular of one collection came back for another), so every source asks for its own field order
+const MEDIA: Record<MediaKey, MediaSource> = {
+  prelinger: { collection: "prelinger", mediatype: "movies", type: "video", title: "Prelinger Archives films", fields: "identifier,title,creator,date,licenseurl,mediatype,runtime", lang: false, strict: false },
+  librivox: { collection: "librivoxaudio", mediatype: "audio", type: "music", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime", lang: true, strict: false },
+  // why: oldtimeradio is uploaded by anyone, so an item needs an open licenseurl or a rights note saying public domain
+  oldtimeradio: { collection: "oldtimeradio", mediatype: "audio", type: "music", title: "Old Time Radio", fields: "identifier,title,date,creator,rights,licenseurl,mediatype,runtime", lang: false, strict: true },
+};
+const MEDIA_KEYS = Object.keys(MEDIA) as MediaKey[];
+// why: NC and ND licences are left out until the repo decides on them
+const OPEN_LICENCE = /^https?:\/\/creativecommons\.org\/(?:publicdomain\/(?:zero|mark)\/|licenses\/(?:publicdomain|by|by-sa)\/)/i;
+const CLOSED_LICENCE = /-n[cd](?:[-/]|$)/i;
+
+/** Whether a film or recording may be shown, from its licenseurl and rights values (curated sources pass when they declare nothing, oldtimeradio needs an open licence or a public-domain note). */
+export function mediaLicenceOk(src: MediaSource, licenseurl: unknown, rights: unknown): boolean {
+  const urls = list(licenseurl);
+  if (urls.some((u) => CLOSED_LICENCE.test(u))) return false;
+  const good = urls.some((u) => OPEN_LICENCE.test(u)) || list(rights).some((r) => /public domain/i.test(r));
+  return good || (!src.strict && urls.length === 0);
+}
+
+/** "11:03", "1:02:03" or "90" (seconds) as seconds; null when it is none of them. */
+export function runtimeSeconds(v: unknown): number | null {
+  const s = first(v)?.trim() ?? "";
+  if (!/^\d+(?::\d{1,2}){0,2}(?:\.\d+)?$/.test(s)) return null;
+  return Math.round(s.split(":").reduce((acc, p) => acc * 60 + Number(p), 0));
+}
+
+/** The scrape URL of a media source; sort is "downloads desc" or "publicdate desc". */
+export function mediaUrl(key: MediaKey, sort: string, cursor: string | null): string {
+  const src = MEDIA[key];
+  const query = `collection:${src.collection} AND mediatype:${src.mediatype} AND NOT access-restricted-item:true` + (src.lang ? langClause() : "");
+  return `${SCRAPE}?q=${enc(query)}&fields=${src.fields}&count=${COUNT}&sorts=${enc(sort)}` + (cursor ? `&cursor=${enc(cursor)}` : "");
+}
+
+function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
+  const name = first(m.creator);
+  const who = name && !/^unknown$/i.test(name.trim()) ? prettyName(name) : null;
+  return {
+    id,
+    type: src.type,
+    title: first(m.title) ?? id,
+    url: `${SITE}/details/${id}`,
+    thumbnail: `${SITE}/services/img/${id}`,
+    creator: who ? { id: who, name: who } : null,
+    durationSeconds: runtimeSeconds(m.runtime),
+    publishedAtMillis: year(m.date),
+    language: bcp47Of(first(m.language)),
+  };
+}
+
+/** A scrape response of a media source as a page: only items with an open licence. */
+export function mediaListing(key: MediaKey, body: { items?: Raw[]; cursor?: string }): Page<Item> {
+  const src = MEDIA[key];
+  const items: Item[] = [];
+  for (const d of body.items ?? []) {
+    const id = first(d.identifier);
+    if (id && ID.test(id) && first(d.mediatype) === src.mediatype && mediaLicenceOk(src, d.licenseurl, d.rights)) items.push(toMediaItem(id, d, src));
+  }
+  return { items, nextCursor: body.cursor ?? null };
+}
+
+/** The media source an item of the metadata API belongs to, or null (not in a curated collection, restricted, wrong mediatype or licence). */
+export function mediaKeyOf(meta: Raw): MediaKey | null {
+  if (first(meta["access-restricted-item"]) === "true") return null;
+  const collections = list(meta.collection);
+  const key = MEDIA_KEYS.find((k) => collections.includes(MEDIA[k].collection) && first(meta.mediatype) === MEDIA[k].mediatype);
+  return key && mediaLicenceOk(MEDIA[key], meta.licenseurl, meta.rights) ? key : null;
+}
+
+const encPath = (name: string) => name.split("/").map(encodeURIComponent).join("/");
+const downloadUrl = (id: string, name: string) => `${SITE}/download/${id}/${encPath(name)}`;
+const publicFiles = (files: Raw[]) => files.filter((f) => f.private !== "true" && typeof f.name === "string");
+const AUDIO_FORMATS = ["64Kbps MP3", "VBR MP3", "128Kbps MP3", "32Kbps MP3", "24Kbps MP3", "MP3"];
+const VIDEO_FORMATS = ["h.264", "MPEG4", "512Kb MPEG4", "h.264 HD", "Ogg Video"];
+
+/** The MP3 files of an audio item in play order, all of one format (the smallest listed first). */
+export function audioFiles(files: Raw[]): Raw[] {
+  const pub = publicFiles(files);
+  for (const fmt of AUDIO_FORMATS) {
+    const hit = pub.filter((f) => f.format === fmt && /\.mp3$/i.test(f.name as string));
+    if (hit.length) return hit.sort((x, y) => (Number(x.track) || 0) - (Number(y.track) || 0) || (x.name as string).localeCompare(y.name as string, "en", { numeric: true }));
+  }
+  return [];
+}
+
+/** The playable video files of an item as streams, MP4 before OGV, tallest first. */
+export function videoStreams(files: Raw[], id: string): Stream[] {
+  const out: (Stream & { rank: number })[] = [];
+  for (const f of publicFiles(files)) {
+    const name = f.name as string;
+    const ogv = /\.ogv$/i.test(name);
+    if (!VIDEO_FORMATS.includes(String(f.format)) || !(ogv || /\.mp4$/i.test(name))) continue;
+    const h = Number(f.height);
+    out.push({ url: downloadUrl(id, name), kind: "progressive", mimeType: ogv ? "video/ogg" : "video/mp4", height: h > 0 ? h : null, rank: ogv ? 1 : 0 });
+  }
+  return out.sort((x, y) => x.rank - y.rank || (y.height ?? 0) - (x.height ?? 0)).map(({ rank, ...s }) => s);
+}
+
+const AUDIO_FILE = /\.(?:mp3|ogg|oga|m4a)$/i;
+const audioStream = (id: string, name: string): Stream => ({
+  url: downloadUrl(id, name),
+  kind: "audio-only",
+  mimeType: /\.mp3$/i.test(name) ? "audio/mpeg" : /\.m4a$/i.test(name) ? "audio/mp4" : "audio/ogg",
+});
+
+async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> {
+  const meta = m.metadata ?? {};
+  const src = MEDIA[key];
+  const description = list(meta.description).join("\n\n");
+  const detail: Detail = {
+    item: toMediaItem(id, meta, src),
+    description: description ? plain(description) || null : null,
+    category: first(meta.subject) ?? null,
+    views: null,
+  };
+  if (src.type === "music") {
+    const files = audioFiles(m.files ?? []);
+    if (!files.length) throw new Error("Internet Archive: this item has no MP3");
+    // why: a LibriVox book is one file per chapter; until audiobooks exist in tyba (#537) it plays as a list of plain audio parts
+    if (files.length > 1) {
+      detail.parts = files.map((f, i) => ({ id: `${id}/${f.name as string}`, title: first(f.title) ?? `Part ${i + 1}`, durationSeconds: runtimeSeconds(f.length) }));
+      detail.partsKind = "parts";
+    }
+  } else if (!videoStreams(m.files ?? [], id).length) throw new Error("Internet Archive: this item has no MP4 or OGV");
+  return detail;
+}
+
 const ITEM_LINK = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|download|stream|embed)\/([^/?#]+)/i;
+
+const SECTIONS: { id: string; title: string; key: MediaKey | null; sort: string }[] = [
+  { id: "popular", title: "Popular", key: null, sort: SORTS.popular },
+  { id: "recent", title: "Recently added", key: null, sort: SORTS.recent },
+  ...MEDIA_KEYS.flatMap((k) => [
+    { id: k, title: MEDIA[k].title, key: k, sort: SORTS.popular },
+    { id: `${k}-recent`, title: `${MEDIA[k].title} (recently added)`, key: k, sort: SORTS.recent },
+  ]),
+];
+
+/** The media source of an item's metadata (a film or recording), null for a book; throws when the item is neither open book nor open media. */
+function kindOf(m: Meta): MediaKey | null {
+  const meta = m.metadata ?? {};
+  if (first(meta.mediatype) === "texts") {
+    openMeta(m);
+    return null;
+  }
+  const key = mediaKeyOf(meta);
+  if (!key) throw new Error("Internet Archive: this item is not an open book, film or recording (lending, restricted or not in a curated collection)");
+  return key;
+}
 
 const extension: Extension = {
   async feeds() {
-    return [
-      { id: "popular", title: "Popular" },
-      { id: "recent", title: "Recently added" },
-    ];
+    return SECTIONS.map(({ id, title }) => ({ id, title }));
   },
   async feed(cursor, section) {
     const c = checkCursor(cursor);
-    return listing(await get(scrapeUrl(null, SORTS[section ?? "popular"] ?? SORTS.popular, c)));
+    const s = SECTIONS.find((x) => x.id === section) ?? SECTIONS[0];
+    return s.key ? mediaListing(s.key, await get(mediaUrl(s.key, s.sort, c))) : listing(await get(scrapeUrl(null, s.sort, c)));
   },
   async search(query, cursor) {
     const c = checkCursor(cursor);
@@ -202,7 +357,9 @@ const extension: Extension = {
   },
   async detail(id) {
     const m = await itemMeta(id);
-    const meta = openMeta(m);
+    const key = kindOf(m);
+    if (key) return mediaDetail(id, m, key);
+    const meta = m.metadata ?? {};
     if (!epubFile(m.files ?? [], id)) throw new Error("Internet Archive: this item has no EPUB");
     const description = list(meta.description).join("\n\n");
     return {
@@ -211,6 +368,26 @@ const extension: Extension = {
       category: first(meta.subject) ?? null,
       views: null,
     };
+  },
+  // why: a part id is "<item>/<file>" from detail(), so playing a chapter costs no metadata request
+  async streams(id) {
+    const slash = id.indexOf("/");
+    if (slash > 0) {
+      const file = id.slice(slash + 1);
+      if (!AUDIO_FILE.test(file) || file.split("/").some((p) => p === "" || p === "." || p === "..")) throw new Error("Internet Archive: bad part id");
+      return { streams: [audioStream(checkId(id.slice(0, slash)), file)], playerHeaders: { "user-agent": UA } };
+    }
+    const m = await itemMeta(id);
+    const key = kindOf(m);
+    if (!key) throw new Error("Internet Archive: a book has no stream, open it as a book");
+    if (MEDIA[key].type === "video") {
+      const streams = videoStreams(m.files ?? [], id);
+      if (!streams.length) throw new Error("Internet Archive: this item has no MP4 or OGV");
+      return { streams, playerHeaders: { "user-agent": UA } };
+    }
+    const file = audioFiles(m.files ?? [])[0];
+    if (!file) throw new Error("Internet Archive: this item has no MP3");
+    return { streams: [audioStream(id, file.name as string)], playerHeaders: { "user-agent": UA } };
   },
   // why: the EPUB's name is only known from the file list, so a book costs one metadata request
   async book(id) {

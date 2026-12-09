@@ -9,7 +9,7 @@ const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.0.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.1.0 (internet-archive)";
 const OPEN =
   "mediatype:texts AND format:EPUB AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
 const FIELDS = "identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection";
@@ -109,7 +109,7 @@ test("feeds are Popular and Recently added, sorted by downloads and public date"
   const pop = scrape(EN, { sort: "downloads desc" });
   const rec = scrape(EN, { sort: "publicdate desc" });
   const { x, missed } = run({ [pop]: [200, fixture("scrape.json")], [rec]: [200, fixture("scrape.json")] });
-  assert.deepEqual((await x.feeds()).map((f) => f.id), ["popular", "recent"]);
+  assert.deepEqual((await x.feeds()).map((f) => f.id).slice(0, 2), ["popular", "recent"]);
   await x.feed(null, "popular");
   await x.feed(null, "recent");
   await x.feed(null, null);
