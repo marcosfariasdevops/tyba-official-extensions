@@ -1,0 +1,122 @@
+{
+    "call": "streams",
+    "args": [
+        "al worden_fixed"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://images-api.nasa.gov/search?nasa_id=al%20worden_fixed",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (nasa)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://images-api.nasa.gov/search?nasa_id=al%20worden_fixed",
+                "status": 200,
+                "headers": {
+                    "access-control-allow-headers": "Origin,Content-Type,Accept,Authorization,X-Requested-With",
+                    "access-control-allow-methods": "GET",
+                    "access-control-allow-origin": "*",
+                    "cache-control": "public, max-age=300, s-maxage=600",
+                    "content-length": "1382",
+                    "content-security-policy-report-only": "default-src https:; report-uri /csp-violation-report/",
+                    "content-type": "application/json",
+                    "date": "Wed, 09 Dec 2026 16:44:48 GMT",
+                    "referrer-policy": "same-origin",
+                    "server": "nginx/1.31.10",
+                    "strict-transport-security": "max-age=31536000",
+                    "via": "1.1 2e2743c261edefdad64f96f3e36bd6c6.cloudfront.net (CloudFront)",
+                    "x-amz-cf-id": "PoRL_VOGhA-0ciQwSP0dINgdjRNO6GFIBQiznZev5MmzmOv0YdkS9w==",
+                    "x-amz-cf-pop": "GRU1-P9",
+                    "x-cache": "Miss from cloudfront",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "1; mode=block"
+                },
+                "body": "{\"collection\":{\"version\":\"1.1\",\"href\":\"http://images-api.nasa.gov/search?nasa_id=al%20worden_fixed\",\"items\":[{\"href\":\"https://images-assets.nasa.gov/video/al worden_fixed/collection.json\",\"data\":[{\"center\":\"HQ\",\"date_created\":\"2020-03-18T00:00:00Z\",\"description\":\"Remembering Apollo 15 Astronaut Al Worden\",\"description_508\":\"Remembering Apollo 15 Astronaut Al Worden\",\"keywords\":[\"Apollo 15\",\"Al Worden\",\"Alfred Worden\",\"Apollo\",\"lunar landing\",\"Moon\",\"astronaut\",\"Command Module pilot\"],\"media_type\":\"video\",\"nasa_id\":\"al worden_fixed\",\"title\":\"Remembering Apollo 15 Astronaut Al Worden\"}],\"links\":[{\"href\":\"https://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large.jpg\",\"rel\":\"alternate\",\"render\":\"image\",\"width\":800,\"size\":14000,\"height\":450},{\"href\":\"https://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium.jpg\",\"rel\":\"alternate\",\"render\":\"image\",\"width\":400,\"size\":5600,\"height\":225},{\"href\":\"https://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small.jpg\",\"rel\":\"alternate\",\"render\":\"image\",\"width\":200,\"size\":2900,\"height\":112},{\"href\":\"https://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb.jpg\",\"rel\":\"preview\",\"render\":\"image\",\"width\":300,\"size\":3700,\"height\":168},{\"href\":\"https://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed.srt\",\"rel\":\"captions\"}]}],\"metadata\":{\"total_hits\":1}}}"
+            }
+        },
+        {
+            "request": {
+                "url": "https://images-api.nasa.gov/asset/al%20worden_fixed",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (nasa)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://images-api.nasa.gov/asset/al%20worden_fixed",
+                "status": 200,
+                "headers": {
+                    "access-control-allow-headers": "Origin,Content-Type,Accept,Authorization,X-Requested-With",
+                    "access-control-allow-methods": "DELETE,GET,PATCH",
+                    "access-control-allow-origin": "*",
+                    "cache-control": "public, max-age=300, s-maxage=600",
+                    "content-length": "2981",
+                    "content-security-policy-report-only": "default-src https:; report-uri /csp-violation-report/",
+                    "content-type": "application/json",
+                    "date": "Wed, 09 Dec 2026 16:44:49 GMT",
+                    "referrer-policy": "same-origin",
+                    "server": "nginx/1.31.10",
+                    "strict-transport-security": "max-age=31536000",
+                    "via": "1.1 2e2743c261edefdad64f96f3e36bd6c6.cloudfront.net (CloudFront)",
+                    "x-amz-cf-id": "-aW0pYYu3VfHNPMslrvNKtTpixCTZ1O53f6fxiOAxgDM6ThdSkeylg==",
+                    "x-amz-cf-pop": "GRU1-P9",
+                    "x-cache": "Miss from cloudfront",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "1; mode=block"
+                },
+                "body": "{\"collection\":{\"version\":\"1.1\",\"href\":\"http://images-api.nasa.gov/asset/al%20worden_fixed\",\"items\":[{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~orig.mp4\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed.srt\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large.mp4\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium.mp4\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~mobile.mp4\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~preview.mp4\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small.mp4\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/metadata.json\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large_1.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large_2.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large_3.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large_4.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~large_5.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium_1.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium_2.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium_3.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium_4.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~medium_5.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb_1.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb_2.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb_3.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb_4.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~thumb_5.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small_1.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small_2.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small_3.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small_4.jpg\"},{\"href\":\"http://images-assets.nasa.gov/video/al worden_fixed/al worden_fixed~small_5.jpg\"}]}}"
+            }
+        }
+    ],
+    "output": {
+        "streams": [
+            {
+                "url": "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~large.mp4",
+                "kind": "progressive",
+                "mimeType": "video/mp4",
+                "label": "Large"
+            },
+            {
+                "url": "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~medium.mp4",
+                "kind": "progressive",
+                "mimeType": "video/mp4",
+                "label": "Medium"
+            },
+            {
+                "url": "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~small.mp4",
+                "kind": "progressive",
+                "mimeType": "video/mp4",
+                "label": "Small"
+            },
+            {
+                "url": "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~mobile.mp4",
+                "kind": "progressive",
+                "mimeType": "video/mp4",
+                "label": "Mobile"
+            },
+            {
+                "url": "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed~orig.mp4",
+                "kind": "progressive",
+                "mimeType": "video/mp4",
+                "label": "Original"
+            }
+        ],
+        "subtitles": [
+            {
+                "url": "https://images-assets.nasa.gov/video/al%20worden_fixed/al%20worden_fixed.srt",
+                "language": "en",
+                "label": "English",
+                "format": "srt"
+            }
+        ]
+    },
+    "grants": [
+        "images-api.nasa.gov",
+        "images-assets.nasa.gov"
+    ]
+}
