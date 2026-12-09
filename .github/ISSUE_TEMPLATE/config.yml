@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/marcosfariasdevops/tyba-official-extensions/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: A problem with the tyba app
+    url: https://github.com/marcosfariasdevops/tyba/issues
+    about: The reader, the player and how extensions are installed, updated and sandboxed are tyba's; report their problems there.
