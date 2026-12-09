@@ -193,6 +193,15 @@ test("resolveUrl claims only a feed from the settings", async () => {
   assert.equal(await x.resolveUrl("https://example.org/other.xml"), null);
 });
 
+test("nested markup in a description does not survive tag stripping", async () => {
+  const xml = castopod(ep(1, '<enclosure url="https://castopod.example/1.mp3" type="audio/mpeg"/><description><![CDATA[a <scr<script>ipt>alert(1)</scr</script>ipt> b <<b>b>x</b> 1 > 0]]></description>'));
+  const { x } = run({ [CAS]: [200, xml] }, { feed: CAS });
+  const d = await x.detail(ID(CAS, "g-1"));
+  assert.doesNotMatch(d.description, /[<>]/);
+  assert.doesNotMatch(d.description, /script/i);
+  assert.match(d.description, /alert\(1\)/);
+});
+
 test("no feed in the settings, a bad address and a page that is not a feed all say so", async () => {
   await assert.rejects(run({}, {}).x.feed(null, null), /add the address of a podcast feed/);
   await assert.rejects(run({}, { feed: PC20, more: "ftp://x/y" }).x.feed(null, null), /not a feed address/);

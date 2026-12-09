@@ -71,7 +71,13 @@ const url = (s?: string | null) => (s && /^https?:\/\//i.test(s.trim()) ? s.trim
 
 // why: descriptions are HTML in CDATA (or escaped markup); the host shows plain text, so paragraphs and line breaks become newlines and every other tag goes
 function plain(s: string): string {
-  return decode(s.replace(/<(?:br|\/p|\/div|\/li|\/h\d)\b[^>]*>/gi, "\n").replace(/<li\b[^>]*>/gi, "- ").replace(/<[^>]*>/g, ""))
+  let t = s.replace(/<(?:br|\/p|\/div|\/li|\/h\d)\b[^>]*>/gi, "\n").replace(/<li\b[^>]*>/gi, "- ");
+  // why: one pass leaves a tag that the removal itself assembles ("<scr<b>ipt>"); strip until the text stops changing, then drop any lone angle bracket
+  for (let prev = ""; prev !== t; ) {
+    prev = t;
+    t = t.replace(/<[^>]*>/g, "");
+  }
+  return decode(t.replace(/[<>]/g, ""))
     .replace(/[ \t ]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
