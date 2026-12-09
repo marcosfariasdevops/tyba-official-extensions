@@ -1,0 +1,31 @@
+{
+ "metadata": {
+  "mediatype": "movies",
+  "identifier": "AboutBan1935",
+  "creator": "Castle Films",
+  "description": "Complete presentation of the banana industry from the clearing of the jungle and the planting to the shipment of the fruit to the American markets.",
+  "date": "1935",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "collection": "prelinger",
+  "title": "About Bananas",
+  "runtime": "11:03",
+  "subject": "Agriculture: Bananas;Central America"
+ },
+ "files": [
+  {
+   "name": "AboutBan1935.mp4",
+   "format": "h.264",
+   "height": "480"
+  },
+  {
+   "name": "AboutBan1935.ogv",
+   "format": "Ogg Video",
+   "height": "304"
+  },
+  {
+   "name": "AboutBan1935_512kb.mp4",
+   "format": "512Kb MPEG4",
+   "height": "240"
+  }
+ ]
+}

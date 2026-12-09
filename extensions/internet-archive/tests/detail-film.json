@@ -1,0 +1,55 @@
+{
+    "call": "detail",
+    "args": [
+        "AboutBan1935"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://archive.org/metadata/AboutBan1935",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://archive.org/metadata/AboutBan1935",
+                "status": 200,
+                "headers": {
+                    "access-control-allow-origin": "*",
+                    "connection": "keep-alive",
+                    "content-security-policy": "report-uri https://archive.org/services/csp-report; default-src *; img-src * data: blob:; object-src 'none'; media-src * blob:; connect-src * data:; style-src 'unsafe-inline' https://archive.org/ https://archive.org https://esm.archive.org/ https://esm.ext.archive.org/ https://offshoot.prod.archive.org/ https://av.archive.org/css/ https://av.dev.archive.org/css/ https://accounts.google.com/gsi/ https://synerg.adp.com/; script-src 'nonce-0457a27c49a920196f63502c7bd06bbd' https://archive.org/includes/ https://archive.org/includes/ https://archive.org/components/ https://archive.org/components/ https://archive.org/v/ https://archive.org/v/ https://archive.org/upload/app/ https://archive.org/offshoot_assets/ https://archive.org/offshoot_assets/ https://esm.archive.org/ https://esm.ext.archive.org/ https://polyfill.archive.org/v3/polyfill.min.js https://offshoot.prod.archive.org/ https://av.archive.org/ https://av.dev.archive.org/ https://openlibrary.org/query.json https://emularity-engine.ux-b.archive.org/ https://emularity-config.ux-b.archive.org/ https://emularity-bios.ux-b.archive.org/ https://archive.org/services/emularity/ https://archive.org/services/emularity/ 'wasm-unsafe-eval' 'sha256-CoX53XgCdkM1zegYEEpMUeYIZnv663inNm8bQv2VRbM=' https://accounts.google.com/gsi/ https://www.google.com/recaptcha/ https://www.recaptcha.net/recaptcha/ https://www.gstatic.com/recaptcha/ https://workforcenow.adp.com/ https://synerg.adp.com/ https://apollo.archive.org",
+                    "content-type": "application/json",
+                    "date": "Wed, 09 Dec 2026 16:59:00 GMT",
+                    "onion-location": "https://archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion/metadata/AboutBan1935",
+                    "referrer-policy": "no-referrer-when-downgrade",
+                    "server": "nginx/1.26.3",
+                    "strict-transport-security": "max-age=15724800",
+                    "transfer-encoding": "chunked",
+                    "vary": "Accept-Encoding"
+                },
+                "body": "{\"metadata\":{\"mediatype\":\"movies\",\"identifier\":\"AboutBan1935\",\"publicdate\":\"2002-07-16 00:00:00\",\"creator\":\"Castle Films\",\"description\":\"Complete presentation of the banana industry from the clearing of the jungle and the planting to the shipment of the fruit to the American markets.\",\"date\":\"1935\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":\"prelinger\",\"title\":\"About Bananas\",\"runtime\":\"11:03\",\"subject\":\"Agriculture: Bananas;Central America\"},\"files\":[{\"name\":\"AboutBan1935.asr.js\",\"format\":\"Unknown\",\"source\":\"original\"},{\"name\":\"AboutBan1935.asr.srt\",\"format\":\"SubRip\",\"source\":\"original\"},{\"name\":\"AboutBan1935.avi\",\"format\":\"Cinepack\",\"height\":\"240\",\"length\":\"664.29\",\"source\":\"original\"},{\"name\":\"AboutBan1935.gif\",\"format\":\"Animated GIF\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.mp3\",\"format\":\"MP3\",\"height\":\"0\",\"length\":\"11:03\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.mp4\",\"format\":\"h.264\",\"height\":\"480\",\"length\":\"664.03\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.mpeg\",\"format\":\"MPEG2\",\"height\":\"480\",\"length\":\"663.99\",\"source\":\"original\"},{\"name\":\"AboutBan1935.ogv\",\"format\":\"Ogg Video\",\"height\":\"304\",\"length\":\"664.03\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.pack-car.log\",\"format\":\"Content Addressable aRchive Log\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.pack-car.trigger\",\"format\":\"Content Addressable aRchive Trigger\",\"source\":\"original\"},{\"name\":\"AboutBan1935.png\",\"format\":\"PNG\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000001.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000030.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000060.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000090.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000120.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000150.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000180.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000210.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000240.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000270.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000300.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000330.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000360.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000390.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000420.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000450.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000480.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000510.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000540.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000570.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000600.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000630.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.thumbs/AboutBan1935_000660.jpg\",\"format\":\"Thumbnail\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935.transmit-car-boost.log\",\"format\":\"CAR Transmit Log (Boost)\",\"source\":\"original\"},{\"name\":\"AboutBan1935.transmit-car-offline.log\",\"format\":\"CAR Transmit Log (Offline)\",\"source\":\"original\"},{\"name\":\"AboutBan1935.xml\",\"format\":\"Metadata\",\"source\":\"original\"},{\"name\":\"AboutBan1935_256kb.rm\",\"format\":\"256Kb Real Media\",\"height\":\"240\",\"length\":\"665.01\",\"source\":\"original\"},{\"name\":\"AboutBan1935_512kb.mp4\",\"format\":\"512Kb MPEG4\",\"height\":\"240\",\"length\":\"664.03\",\"source\":\"derivative\"},{\"name\":\"AboutBan1935_64kb.rm\",\"format\":\"64Kb Real Media\",\"height\":\"120\",\"length\":\"665.49\",\"source\":\"original\"},{\"name\":\"AboutBan1935_archive.torrent\",\"format\":\"Archive BitTorrent\",\"source\":\"metadata\"},{\"name\":\"AboutBan1935_edit.mp4\",\"format\":\"HiRes MPEG4\",\"height\":\"240\",\"length\":\"663.89\",\"source\":\"original\"},{\"name\":\"AboutBan1935_files.xml\",\"format\":\"Metadata\",\"source\":\"metadata\"},{\"name\":\"AboutBan1935_meta.sqlite\",\"format\":\"Metadata\",\"source\":\"original\"},{\"name\":\"AboutBan1935_meta.xml\",\"format\":\"Metadata\",\"source\":\"metadata\"},{\"name\":\"AboutBan1935_reviews.xml\",\"format\":\"Metadata\",\"source\":\"original\"},{\"name\":\"__ia_thumb.jpg\",\"format\":\"Item Tile\",\"source\":\"original\"}]}"
+            }
+        }
+    ],
+    "output": {
+        "item": {
+            "id": "AboutBan1935",
+            "type": "video",
+            "title": "About Bananas",
+            "url": "https://archive.org/details/AboutBan1935",
+            "creator": {
+                "id": "Castle Films",
+                "name": "Castle Films"
+            },
+            "thumbnail": "https://archive.org/services/img/AboutBan1935",
+            "durationSeconds": 663,
+            "publishedAtMillis": -1104537600000
+        },
+        "description": "Complete presentation of the banana industry from the clearing of the jungle and the planting to the shipment of the fruit to the American markets.",
+        "category": "Agriculture: Bananas;Central America"
+    },
+    "grants": [
+        "archive.org"
+    ]
+}

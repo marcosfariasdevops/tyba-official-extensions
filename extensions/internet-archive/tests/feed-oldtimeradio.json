@@ -1,0 +1,385 @@
+{
+    "call": "feed",
+    "args": [
+        null,
+        "oldtimeradio"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://archive.org/services/search/v1/scrape?q=collection%3Aoldtimeradio%20AND%20mediatype%3Aaudio%20AND%20NOT%20access-restricted-item%3Atrue&fields=identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection&count=100&sorts=downloads%20desc",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://archive.org/services/search/v1/scrape?q=collection%3Aoldtimeradio%20AND%20mediatype%3Aaudio%20AND%20NOT%20access-restricted-item%3Atrue&fields=identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection&count=100&sorts=downloads%20desc",
+                "status": 200,
+                "headers": {
+                    "access-control-allow-headers": "Accept-Encoding,Accept-Language,Authorization,Baggage,Cache-Control,Content-Length,Content-Range,DNT,Pragma,Range,Sentry-Trace,X-Requested-With",
+                    "access-control-allow-origin": "*",
+                    "cache-control": "no-cache",
+                    "connection": "keep-alive",
+                    "content-security-policy": "report-uri https://archive.org/services/csp-report; default-src *; img-src * data: blob:; object-src 'none'; media-src * blob:; connect-src * data:; style-src 'unsafe-inline' https://archive.org/ https://archive.org https://esm.archive.org/ https://esm.ext.archive.org/ https://offshoot.prod.archive.org/ https://av.archive.org/css/ https://av.dev.archive.org/css/ https://accounts.google.com/gsi/ https://synerg.adp.com/; script-src 'nonce-7b433a19269a113f3ec64de44bb72ca9' https://archive.org/includes/ https://archive.org/includes/ https://archive.org/components/ https://archive.org/components/ https://archive.org/v/ https://archive.org/v/ https://archive.org/upload/app/ https://archive.org/offshoot_assets/ https://archive.org/offshoot_assets/ https://esm.archive.org/ https://esm.ext.archive.org/ https://polyfill.archive.org/v3/polyfill.min.js https://offshoot.prod.archive.org/ https://av.archive.org/ https://av.dev.archive.org/ https://openlibrary.org/query.json https://emularity-engine.ux-b.archive.org/ https://emularity-config.ux-b.archive.org/ https://emularity-bios.ux-b.archive.org/ https://archive.org/services/emularity/ https://archive.org/services/emularity/ 'wasm-unsafe-eval' 'sha256-CoX53XgCdkM1zegYEEpMUeYIZnv663inNm8bQv2VRbM=' https://accounts.google.com/gsi/ https://www.google.com/recaptcha/ https://www.recaptcha.net/recaptcha/ https://www.gstatic.com/recaptcha/ https://workforcenow.adp.com/ https://synerg.adp.com/ https://apollo.archive.org",
+                    "content-type": "application/json; charset=UTF-8",
+                    "date": "Wed, 09 Dec 2026 16:59:12 GMT",
+                    "onion-location": "https://archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion/services/search/v1/scrape?q=collection%3Aoldtimeradio%20AND%20mediatype%3Aaudio%20AND%20NOT%20access-restricted-item%3Atrue&fields=identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection&count=100&sorts=downloads%20desc",
+                    "referrer-policy": "no-referrer-when-downgrade",
+                    "server": "nginx/1.26.3",
+                    "strict-transport-security": "max-age=15724800",
+                    "transfer-encoding": "chunked"
+                },
+                "body": "{\"items\":[{\"identifier\":\"OTRR_Gunsmoke_Singles\",\"title\":\"Gunsmoke - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"jackbennyradio\",\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2020-01-05T00:00:00Z\"},{\"identifier\":\"OTRR_YoursTrulyJohnnyDollar_Singles\",\"title\":\"Yours Truly, Johnny Dollar - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"ytjdradio\",\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2020-01-08T00:00:00Z\"},{\"identifier\":\"Dragnet_OTR\",\"title\":\"Dragnet the 50's radio show\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"OTRR_Dragnet_Singles\",\"title\":\"Dragnet - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-sa/3.0/us/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2015-09-15T00:00:00Z\"},{\"identifier\":\"OTRR_Richard_Diamond_Private_Detective_Singles\",\"title\":\"Richard Diamond, Private Detective - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2020-01-01T00:00:00Z\"},{\"identifier\":\"OTRR_Suspense_Singles\",\"title\":\"Suspense - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\",\"collection\":[\"suspenseradio\",\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-11T00:00:00Z\"},{\"identifier\":\"OTRR_Philip_Marlowe_Singles\",\"title\":\"Adventures of Philip Marlowe - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-sa/3.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2007-09-02T00:00:00Z\"},{\"identifier\":\"OTRR_X_Minus_One_Singles\",\"title\":\"X Minus One - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2011-05-14T00:00:00Z\"},{\"mediatype\":\"audio\",\"title\":\"The Whistler - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\",\"identifier\":\"OTRR_Whistler_Singles\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2012-05-01T00:00:00Z\"},{\"identifier\":\"OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey_2\",\"mediatype\":\"audio\",\"title\":\"Yours Truly, Johnny Dollar - Single Episodes - Bob Bailey 30 Minute Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"ytjdradio\",\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-09T00:00:00Z\"},{\"identifier\":\"Old_Radio_Adverts_01\",\"title\":\"Old Time Radio Advertisements\",\"creator\":\"Mr. F. Le Mur Collector\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"runtime\":\"Most are 30 seconds or 1 minute\"},{\"identifier\":\"OTRR_Theater_Five_Singles\",\"title\":\"Theater Five - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2007-01-15T00:00:00Z\"},{\"identifier\":\"TalesOfTheTexasRangers\",\"title\":\"Tales Of The Texas Rangers\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"OTRR_Boston_Blackie_Singles\",\"title\":\"Boston Blackie - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-sa/3.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"date\":\"2012-05-26T00:00:00Z\"},{\"identifier\":\"OTRR_Dimension_X_Singles\",\"title\":\"Dimension X - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"jackbennyradio\",\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"date\":\"2006-11-28T00:00:00Z\"},{\"identifier\":\"OTRR_Let_George_Do_It_Singles\",\"title\":\"Let George Do It - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"date\":\"2020-01-04T00:00:00Z\"},{\"identifier\":\"Our_Miss_Brooks_190_Episodes\",\"title\":\"Our Miss Brooks - 190 Episodes\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"]},{\"identifier\":\"cbsrmt-74-02-08-33-conspiracy-to-defraud\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"title\":\"CBS Radio Mystery Theater - The Complete Series (1399 episodes)\"},{\"identifier\":\"otr_cbsradiomysterytheater\",\"title\":\"CBS Radio Mystery Theater\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_The_Six_Shooter_Singles\",\"title\":\"The Six Shooter - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2020-01-09T00:00:00Z\"},{\"identifier\":\"OTRR_Ranger_Bill_Singles\",\"title\":\"Ranger Bill - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2011-12-23T00:00:00Z\"},{\"identifier\":\"SUSPENSE\",\"title\":\"Suspense 01\",\"creator\":\"Suspense\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"suspenseradio\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"The_Whistler_508_Episodes\",\"title\":\"The Whistler - 508 Episodes\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"Winston_Churchill\",\"title\":\"Winston Churchill Speeches and Radio Broadcasts\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"OTRR_New_Adventures_of_Nero_Wolfe_Singles\",\"title\":\"New Adventures of Nero Wolfe - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"date\":\"2011-10-23T00:00:00Z\"},{\"identifier\":\"RadioCommercialsShows\",\"title\":\"Radio Commercials Shows\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"OTRR_Lux_Radio_Theater_Singles\",\"mediatype\":\"audio\",\"creator\":\"Old Time Radio Researchers Group\",\"title\":\"Lux Radio Theater - Single Episodes\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2015-08-13T00:00:00Z\"},{\"identifier\":\"APPBLY_radioMysteryTheater_0001\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\",\"title\":\"CBS-Radio-Mystery-Theater_0001\"},{\"identifier\":\"OTRR_Broadway_Is_My_Beat_Singles\",\"title\":\"Broadway is My Beat - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-07T00:00:00Z\"},{\"identifier\":\"OTRR_Escape_Singles\",\"title\":\"Escape - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2012-02-14T00:00:00Z\"},{\"identifier\":\"OTRR_Inner_Sanctum_Mysteries_Singles\",\"title\":\"Inner Sanctum Mysteries - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"date\":\"2020-01-03T00:00:00Z\"},{\"identifier\":\"JackBenny1\",\"title\":\"Jack Benny 143 Eps\",\"mediatype\":\"audio\",\"collection\":[\"jackbennyradio\",\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\"},{\"identifier\":\"Otrr_The_Great_Gildersleeve_Singles\",\"mediatype\":\"audio\",\"title\":\"The Great Gildersleeve - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-02T00:00:00Z\"},{\"identifier\":\"HaveGunWillTravel_543\",\"title\":\"Have Gun Will Travel 106 Eps\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\"},{\"identifier\":\"OTRR_Box_13_Singles\",\"title\":\"Box 13 - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2020-01-01T00:00:00Z\"},{\"identifier\":\"TheSaintVincentPriceOTR\",\"title\":\"The Saint with Vincent Price\",\"creator\":\"NBC Radio\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"YTJD_B\",\"title\":\"Yours Truly Johnny Dollar 2\",\"creator\":\"Johnny Dollar\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"ytjdradio\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_This_Is_Your_FBI_Singles\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"creator\":\"Old Time Radio Researchers Group\",\"title\":\"This is Your FBI - Single Episodes\",\"date\":\"2020-01-01T00:00:00Z\"},{\"identifier\":\"LightsOutoldTimeRadio\",\"title\":\"Lights Out (Old Time Radio)\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_Challenge_of_the_Yukon_Singles\",\"title\":\"Challenge of the Yukon - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"date\":\"2020-01-10T00:00:00Z\"},{\"identifier\":\"XMinus1_A\",\"title\":\"X Minus 1\",\"creator\":\"X Minus 1\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-sa/2.5/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"OTRR_Philo_Vance_Singles\",\"title\":\"Philo Vance - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2007-05-24T00:00:00Z\"},{\"identifier\":\"OTRR_Barrie_Craig_Singles\",\"title\":\"Barrie Craig, Confidential Investigator - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/us/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"date\":\"2020-01-04T00:00:00Z\"},{\"identifier\":\"OTRR_Dark_Fantasy_Singles\",\"title\":\"Dark Fantasy - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2020-01-07T00:00:00Z\"},{\"identifier\":\"classicmlbbaseballradio\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"title\":\"Classic Baseball Radio Broadcasts MLB\"},{\"identifier\":\"RockyJordan\",\"title\":\"Rocky Jordan\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"owota2\",\"title\":\"Orson Welles: On The Air 2\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_Black_Museum_Singles\",\"title\":\"The Black Museum - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2006-07-24T00:00:00Z\"},{\"identifier\":\"gunsmoke_radio_show_1952-1961_improved_audio_no_commercials\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"creator\":\"Old Radio Shows\",\"date\":\"1952-04-26T00:00:00Z\",\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\",\"title\":\"Gunsmoke Radio Show (1952-1961) Improved Audio, No Commercials\"},{\"identifier\":\"the-shadow-1938-10-09-141-death-stalks-the-shadow\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"title\":\"The Shadow - 239 Episodes of the Old Time Radio Drama\"},{\"identifier\":\"HQSherlockRathboneTCS\",\"title\":\"Sherlock Holmes Basil Rathbone\",\"creator\":\"TCS\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"FatherKnowsBest45Episodes\",\"title\":\"Father Knows Best 111 Eps\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\"},{\"identifier\":\"ScreenGuildTheater\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"title\":\"Screen Guild Theater\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"sherlockholmes_otr\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"date\":\"2014-01-09T00:00:00Z\",\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\",\"title\":\"Sherlock Holmes OTR - Basil Rathbone and Nigel Bruce\"},{\"identifier\":\"otr_bobandray\",\"title\":\"Bob and Ray\",\"mediatype\":\"audio\",\"collection\":[\"bobandraytoaster\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"SUSPENSE2\",\"title\":\"Suspense page 2\",\"creator\":\"Suspense\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"suspenseradio\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_Sam_Spade_Singles\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"creator\":\"Old Time Radio Researchers Group\",\"title\":\"The Adventures of Sam Spade - Single Episodes\",\"date\":\"2018-12-31T00:00:00Z\"},{\"identifier\":\"OTRR_Crime_Classics_Singles\",\"title\":\"Crime Classics - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2019-12-22T00:00:00Z\"},{\"identifier\":\"OurMissBrooks\",\"title\":\"Our Miss Brooks 178 Eps + 2 Auditions\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\"},{\"identifier\":\"OTRR_Mr_Keen_Tracer_Of_Lost_Persons_Singles\",\"title\":\"Mr. Keen, Tracer of Lost Persons - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2011-02-25T00:00:00Z\"},{\"identifier\":\"SUSPENSE3\",\"title\":\"Suspense 3\",\"creator\":\"Suspense\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"suspenseradio\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_21st_Precinct_Singles\",\"title\":\"21st Precinct - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-07T00:00:00Z\"},{\"identifier\":\"dragnet\",\"title\":\"Dragnet\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"Speed_Gibson_Of_The_International_Secret_Police\",\"title\":\"Speed Gibson Of The International Secret Police\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"OTRR_LoneRanger_Singles\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"creator\":\"Old Time Radio Researchers Group\",\"date\":\"2018-12-26T00:00:00Z\",\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\",\"title\":\"The Lone Ranger - Single Episodes\"},{\"identifier\":\"OTRR_Nick_Carter_Master_Detective_Singles\",\"mediatype\":\"audio\",\"title\":\"Nick Carter Master Detective - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-03T00:00:00Z\"},{\"mediatype\":\"audio\",\"title\":\"Calling All Cars - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"identifier\":\"OTRR_Calling_All_Cars_Singles\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2013-09-28T00:00:00Z\"},{\"identifier\":\"CaseClosed3\",\"title\":\"CaseClosed3\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey\",\"mediatype\":\"audio\",\"title\":\"Yours Truly, Johnny Dollar - Single Episodes - Bob Bailey 15 Minute Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"ytjdradio\",\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2020-01-09T00:00:00Z\"},{\"identifier\":\"nick-carter\",\"title\":\"Nick Carter, Master Detective\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"OTRR_Fort_Laramie_Singles\",\"title\":\"Fort Laramie - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2012-07-22T00:00:00Z\"},{\"identifier\":\"500OTRChristmasShows\",\"creator\":\"WA4CZD\",\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\",\"mediatype\":\"audio\",\"title\":\"500 OTR Christmas Shows\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"TheLivesOfHarryLime\",\"title\":\"The Lives Of Harry Lime (1951 -1952)\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"YTJD_D\",\"title\":\"Yours Truly Johnny Dollar 4\",\"creator\":\"Johnny Dollar\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"ytjdradio\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"RRSciFi2\",\"title\":\"RRSciFi2\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"news01\",\"title\":\"News reports 01\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"OTRR_Secrets_Of_Scotland_Yard_Singles\",\"title\":\"Secrets of Scotland Yard - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2007-01-09T00:00:00Z\"},{\"identifier\":\"fibber-mc-gee-and-molly\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"fibbermcgee\",\"radioprograms\",\"theoldtimeradio\"],\"title\":\"Fibber McGee and Molly - 1254 Episodes of the Exceptional Old Time Radio Comedy\"},{\"identifier\":\"HaveGunWillTravel_OldTimeRadio\",\"title\":\"Have Gun Will Travel\",\"creator\":\"Calfkiller Old Time Radio\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"The_Lone_Ranger_Page_01\",\"title\":\"The_Lone_Ranger_Page_01\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"Otrr_Dangerous_Assignment_Singles\",\"mediatype\":\"audio\",\"creator\":\"Old Time Radio Researchers Group\",\"title\":\"Dangerous Assignment - Single Episodes\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2015-08-04T00:00:00Z\"},{\"identifier\":\"jbintro\",\"title\":\"jbintro\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"CommandPerformance\",\"title\":\"Command Performance\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"GUNSMOKE04\",\"title\":\"Gunsmoke 04\",\"creator\":\"Gunsmoke\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"amosandy1\",\"title\":\"Amos and Andy\",\"creator\":\"Amos And Andy\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"l-a-1953-11-20-xx-thanksgiving-in-pine-ridge\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\",\"theoldtimeradio\"],\"title\":\"Lum and Abner - 1646 episodes of the classic Old Time Radio Show\"},{\"identifier\":\"OTRR_Magic_Island_Singles\",\"title\":\"Magic Island - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2006-11-30T00:00:00Z\"},{\"identifier\":\"XMinus1B\",\"title\":\"X Minus 1 page 2\",\"creator\":\"X Minus 1\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"MyFavoriteHusband\",\"title\":\"My Favorite Husband\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"GUNSMOKE01\",\"title\":\"Gunsmoke 1\",\"creator\":\"GunSmoke\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\"]},{\"identifier\":\"SUSPENSE4\",\"title\":\"Suspense 04\",\"creator\":\"Suspense\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\",\"collection\":[\"suspenseradio\",\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_Mr_District_Attorney_Singles\",\"mediatype\":\"audio\",\"title\":\"Mr District Attorney - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/4.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2015-08-03T00:00:00Z\"},{\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"title\":\"The Green Hornet\",\"licenseurl\":\"http://creativecommons.org/publicdomain/zero/1.0/\",\"identifier\":\"TheGreenHornet\"},{\"identifier\":\"superman_otr\",\"title\":\"The Adventures of Superman\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"Great_Gildersleeve\",\"title\":\"The Great Gildersleeves\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"]},{\"identifier\":\"OTRR_An_Evening_With_Groucho_Singles\",\"title\":\"An Evening With Groucho - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/2.5/\",\"date\":\"2006-07-24T00:00:00Z\"},{\"identifier\":\"PatNovakForHire\",\"title\":\"Pat Novak for Hire\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"OTRR_Cavalcade_of_America_Singles\",\"title\":\"Cavalcade of America - Single Episodes\",\"creator\":\"Old Time Radio Researchers Group\",\"mediatype\":\"audio\",\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\",\"collection\":[\"oldtimeradio\",\"lumedwards\",\"radioprograms\",\"theoldtimeradio\"],\"date\":\"2010-07-30T00:00:00Z\"},{\"identifier\":\"NightBeat\",\"title\":\"Night Beat\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/publicdomain/\"},{\"identifier\":\"TheMysteriousTraveler\",\"title\":\"The Mysterious Traveler - single episodes\",\"creator\":\"Robert Arthur, David Kogan\",\"mediatype\":\"audio\",\"collection\":[\"oldtimeradio\",\"radioprograms\"],\"licenseurl\":\"http://creativecommons.org/licenses/by-nc-nd/3.0/\"}],\"count\":100,\"cursor\":\"W3siZG93bmxvYWRzIjoyNjcxMTh9LHsiaWRlbnRpZmllclNvcnRlciI6IlRoZU15c3RlcmlvdXNUcmF2ZWxlciJ9XQ==\",\"total\":57502}"
+            }
+        }
+    ],
+    "output": {
+        "items": [
+            {
+                "id": "Dragnet_OTR",
+                "type": "music",
+                "title": "Dragnet the 50's radio show",
+                "url": "https://archive.org/details/Dragnet_OTR",
+                "thumbnail": "https://archive.org/services/img/Dragnet_OTR"
+            },
+            {
+                "id": "Old_Radio_Adverts_01",
+                "type": "music",
+                "title": "Old Time Radio Advertisements",
+                "url": "https://archive.org/details/Old_Radio_Adverts_01",
+                "creator": {
+                    "id": "Mr. F. Le Mur Collector",
+                    "name": "Mr. F. Le Mur Collector"
+                },
+                "thumbnail": "https://archive.org/services/img/Old_Radio_Adverts_01"
+            },
+            {
+                "id": "TalesOfTheTexasRangers",
+                "type": "music",
+                "title": "Tales Of The Texas Rangers",
+                "url": "https://archive.org/details/TalesOfTheTexasRangers",
+                "thumbnail": "https://archive.org/services/img/TalesOfTheTexasRangers"
+            },
+            {
+                "id": "SUSPENSE",
+                "type": "music",
+                "title": "Suspense 01",
+                "url": "https://archive.org/details/SUSPENSE",
+                "creator": {
+                    "id": "Suspense",
+                    "name": "Suspense"
+                },
+                "thumbnail": "https://archive.org/services/img/SUSPENSE"
+            },
+            {
+                "id": "Winston_Churchill",
+                "type": "music",
+                "title": "Winston Churchill Speeches and Radio Broadcasts",
+                "url": "https://archive.org/details/Winston_Churchill",
+                "thumbnail": "https://archive.org/services/img/Winston_Churchill"
+            },
+            {
+                "id": "RadioCommercialsShows",
+                "type": "music",
+                "title": "Radio Commercials Shows",
+                "url": "https://archive.org/details/RadioCommercialsShows",
+                "thumbnail": "https://archive.org/services/img/RadioCommercialsShows"
+            },
+            {
+                "id": "APPBLY_radioMysteryTheater_0001",
+                "type": "music",
+                "title": "CBS-Radio-Mystery-Theater_0001",
+                "url": "https://archive.org/details/APPBLY_radioMysteryTheater_0001",
+                "thumbnail": "https://archive.org/services/img/APPBLY_radioMysteryTheater_0001"
+            },
+            {
+                "id": "JackBenny1",
+                "type": "music",
+                "title": "Jack Benny 143 Eps",
+                "url": "https://archive.org/details/JackBenny1",
+                "thumbnail": "https://archive.org/services/img/JackBenny1"
+            },
+            {
+                "id": "HaveGunWillTravel_543",
+                "type": "music",
+                "title": "Have Gun Will Travel 106 Eps",
+                "url": "https://archive.org/details/HaveGunWillTravel_543",
+                "thumbnail": "https://archive.org/services/img/HaveGunWillTravel_543"
+            },
+            {
+                "id": "TheSaintVincentPriceOTR",
+                "type": "music",
+                "title": "The Saint with Vincent Price",
+                "url": "https://archive.org/details/TheSaintVincentPriceOTR",
+                "creator": {
+                    "id": "NBC Radio",
+                    "name": "NBC Radio"
+                },
+                "thumbnail": "https://archive.org/services/img/TheSaintVincentPriceOTR"
+            },
+            {
+                "id": "YTJD_B",
+                "type": "music",
+                "title": "Yours Truly Johnny Dollar 2",
+                "url": "https://archive.org/details/YTJD_B",
+                "creator": {
+                    "id": "Johnny Dollar",
+                    "name": "Johnny Dollar"
+                },
+                "thumbnail": "https://archive.org/services/img/YTJD_B"
+            },
+            {
+                "id": "RockyJordan",
+                "type": "music",
+                "title": "Rocky Jordan",
+                "url": "https://archive.org/details/RockyJordan",
+                "thumbnail": "https://archive.org/services/img/RockyJordan"
+            },
+            {
+                "id": "gunsmoke_radio_show_1952-1961_improved_audio_no_commercials",
+                "type": "music",
+                "title": "Gunsmoke Radio Show (1952-1961) Improved Audio, No Commercials",
+                "url": "https://archive.org/details/gunsmoke_radio_show_1952-1961_improved_audio_no_commercials",
+                "creator": {
+                    "id": "Old Radio Shows",
+                    "name": "Old Radio Shows"
+                },
+                "thumbnail": "https://archive.org/services/img/gunsmoke_radio_show_1952-1961_improved_audio_no_commercials",
+                "publishedAtMillis": -568080000000
+            },
+            {
+                "id": "FatherKnowsBest45Episodes",
+                "type": "music",
+                "title": "Father Knows Best 111 Eps",
+                "url": "https://archive.org/details/FatherKnowsBest45Episodes",
+                "thumbnail": "https://archive.org/services/img/FatherKnowsBest45Episodes"
+            },
+            {
+                "id": "ScreenGuildTheater",
+                "type": "music",
+                "title": "Screen Guild Theater",
+                "url": "https://archive.org/details/ScreenGuildTheater",
+                "thumbnail": "https://archive.org/services/img/ScreenGuildTheater"
+            },
+            {
+                "id": "sherlockholmes_otr",
+                "type": "music",
+                "title": "Sherlock Holmes OTR - Basil Rathbone and Nigel Bruce",
+                "url": "https://archive.org/details/sherlockholmes_otr",
+                "thumbnail": "https://archive.org/services/img/sherlockholmes_otr",
+                "publishedAtMillis": 1388534400000
+            },
+            {
+                "id": "SUSPENSE2",
+                "type": "music",
+                "title": "Suspense page 2",
+                "url": "https://archive.org/details/SUSPENSE2",
+                "creator": {
+                    "id": "Suspense",
+                    "name": "Suspense"
+                },
+                "thumbnail": "https://archive.org/services/img/SUSPENSE2"
+            },
+            {
+                "id": "OurMissBrooks",
+                "type": "music",
+                "title": "Our Miss Brooks 178 Eps + 2 Auditions",
+                "url": "https://archive.org/details/OurMissBrooks",
+                "thumbnail": "https://archive.org/services/img/OurMissBrooks"
+            },
+            {
+                "id": "SUSPENSE3",
+                "type": "music",
+                "title": "Suspense 3",
+                "url": "https://archive.org/details/SUSPENSE3",
+                "creator": {
+                    "id": "Suspense",
+                    "name": "Suspense"
+                },
+                "thumbnail": "https://archive.org/services/img/SUSPENSE3"
+            },
+            {
+                "id": "Speed_Gibson_Of_The_International_Secret_Police",
+                "type": "music",
+                "title": "Speed Gibson Of The International Secret Police",
+                "url": "https://archive.org/details/Speed_Gibson_Of_The_International_Secret_Police",
+                "thumbnail": "https://archive.org/services/img/Speed_Gibson_Of_The_International_Secret_Police"
+            },
+            {
+                "id": "OTRR_LoneRanger_Singles",
+                "type": "music",
+                "title": "The Lone Ranger - Single Episodes",
+                "url": "https://archive.org/details/OTRR_LoneRanger_Singles",
+                "creator": {
+                    "id": "Old Time Radio Researchers Group",
+                    "name": "Old Time Radio Researchers Group"
+                },
+                "thumbnail": "https://archive.org/services/img/OTRR_LoneRanger_Singles",
+                "publishedAtMillis": 1514764800000
+            },
+            {
+                "id": "nick-carter",
+                "type": "music",
+                "title": "Nick Carter, Master Detective",
+                "url": "https://archive.org/details/nick-carter",
+                "thumbnail": "https://archive.org/services/img/nick-carter"
+            },
+            {
+                "id": "500OTRChristmasShows",
+                "type": "music",
+                "title": "500 OTR Christmas Shows",
+                "url": "https://archive.org/details/500OTRChristmasShows",
+                "creator": {
+                    "id": "WA4CZD",
+                    "name": "WA4CZD"
+                },
+                "thumbnail": "https://archive.org/services/img/500OTRChristmasShows"
+            },
+            {
+                "id": "TheLivesOfHarryLime",
+                "type": "music",
+                "title": "The Lives Of Harry Lime (1951 -1952)",
+                "url": "https://archive.org/details/TheLivesOfHarryLime",
+                "thumbnail": "https://archive.org/services/img/TheLivesOfHarryLime"
+            },
+            {
+                "id": "YTJD_D",
+                "type": "music",
+                "title": "Yours Truly Johnny Dollar 4",
+                "url": "https://archive.org/details/YTJD_D",
+                "creator": {
+                    "id": "Johnny Dollar",
+                    "name": "Johnny Dollar"
+                },
+                "thumbnail": "https://archive.org/services/img/YTJD_D"
+            },
+            {
+                "id": "news01",
+                "type": "music",
+                "title": "News reports 01",
+                "url": "https://archive.org/details/news01",
+                "thumbnail": "https://archive.org/services/img/news01"
+            },
+            {
+                "id": "HaveGunWillTravel_OldTimeRadio",
+                "type": "music",
+                "title": "Have Gun Will Travel",
+                "url": "https://archive.org/details/HaveGunWillTravel_OldTimeRadio",
+                "creator": {
+                    "id": "Calfkiller Old Time Radio",
+                    "name": "Calfkiller Old Time Radio"
+                },
+                "thumbnail": "https://archive.org/services/img/HaveGunWillTravel_OldTimeRadio"
+            },
+            {
+                "id": "The_Lone_Ranger_Page_01",
+                "type": "music",
+                "title": "The_Lone_Ranger_Page_01",
+                "url": "https://archive.org/details/The_Lone_Ranger_Page_01",
+                "thumbnail": "https://archive.org/services/img/The_Lone_Ranger_Page_01"
+            },
+            {
+                "id": "jbintro",
+                "type": "music",
+                "title": "jbintro",
+                "url": "https://archive.org/details/jbintro",
+                "thumbnail": "https://archive.org/services/img/jbintro"
+            },
+            {
+                "id": "CommandPerformance",
+                "type": "music",
+                "title": "Command Performance",
+                "url": "https://archive.org/details/CommandPerformance",
+                "thumbnail": "https://archive.org/services/img/CommandPerformance"
+            },
+            {
+                "id": "GUNSMOKE04",
+                "type": "music",
+                "title": "Gunsmoke 04",
+                "url": "https://archive.org/details/GUNSMOKE04",
+                "creator": {
+                    "id": "Gunsmoke",
+                    "name": "Gunsmoke"
+                },
+                "thumbnail": "https://archive.org/services/img/GUNSMOKE04"
+            },
+            {
+                "id": "amosandy1",
+                "type": "music",
+                "title": "Amos and Andy",
+                "url": "https://archive.org/details/amosandy1",
+                "creator": {
+                    "id": "Amos And Andy",
+                    "name": "Amos And Andy"
+                },
+                "thumbnail": "https://archive.org/services/img/amosandy1"
+            },
+            {
+                "id": "XMinus1B",
+                "type": "music",
+                "title": "X Minus 1 page 2",
+                "url": "https://archive.org/details/XMinus1B",
+                "creator": {
+                    "id": "X Minus 1",
+                    "name": "X Minus 1"
+                },
+                "thumbnail": "https://archive.org/services/img/XMinus1B"
+            },
+            {
+                "id": "MyFavoriteHusband",
+                "type": "music",
+                "title": "My Favorite Husband",
+                "url": "https://archive.org/details/MyFavoriteHusband",
+                "thumbnail": "https://archive.org/services/img/MyFavoriteHusband"
+            },
+            {
+                "id": "GUNSMOKE01",
+                "type": "music",
+                "title": "Gunsmoke 1",
+                "url": "https://archive.org/details/GUNSMOKE01",
+                "creator": {
+                    "id": "GunSmoke",
+                    "name": "GunSmoke"
+                },
+                "thumbnail": "https://archive.org/services/img/GUNSMOKE01"
+            },
+            {
+                "id": "SUSPENSE4",
+                "type": "music",
+                "title": "Suspense 04",
+                "url": "https://archive.org/details/SUSPENSE4",
+                "creator": {
+                    "id": "Suspense",
+                    "name": "Suspense"
+                },
+                "thumbnail": "https://archive.org/services/img/SUSPENSE4"
+            },
+            {
+                "id": "TheGreenHornet",
+                "type": "music",
+                "title": "The Green Hornet",
+                "url": "https://archive.org/details/TheGreenHornet",
+                "thumbnail": "https://archive.org/services/img/TheGreenHornet"
+            },
+            {
+                "id": "PatNovakForHire",
+                "type": "music",
+                "title": "Pat Novak for Hire",
+                "url": "https://archive.org/details/PatNovakForHire",
+                "thumbnail": "https://archive.org/services/img/PatNovakForHire"
+            },
+            {
+                "id": "NightBeat",
+                "type": "music",
+                "title": "Night Beat",
+                "url": "https://archive.org/details/NightBeat",
+                "thumbnail": "https://archive.org/services/img/NightBeat"
+            }
+        ],
+        "nextCursor": "W3siZG93bmxvYWRzIjoyNjcxMTh9LHsiaWRlbnRpZmllclNvcnRlciI6IlRoZU15c3RlcmlvdXNUcmF2ZWxlciJ9XQ=="
+    },
+    "grants": [
+        "archive.org"
+    ]
+}
