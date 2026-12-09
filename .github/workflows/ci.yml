@@ -1,19 +1,28 @@
 name: ci
 
-# The gate on every pull request and on pushes to dev and master: typecheck, node tests and a secret scan.
-# why: the harness replay in scripts/check.sh needs a tyba build, which the runners do not have, so it runs locally.
+# The whole gate on every pull request and on pushes to dev and master: scripts/check.sh (typecheck, node tests, bundle, replay)
+# and a secret scan.
 on:
   pull_request:
   push:
     branches: [master, dev]
 
+# why: a newer push to a pull request makes its running check moot; pushes to dev and master each keep their own run
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
+
+env:
+  # why: the harness the recordings replay against, built from the tyba branch this repo tracks, as a local check against a tyba checkout on dev does
+  TYBA_REF: dev
 
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -22,11 +31,37 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          cache: npm
       - run: npm ci
-      - name: ts-check
-        run: npx tsc
-      - name: js-test
-        run: node --test --test-reporter=dot "extensions/*/tests/*.test.mjs"
+      - name: tyba commit
+        id: tyba
+        run: echo "sha=$(git ls-remote https://github.com/marcosfariasdevops/tyba "refs/heads/$TYBA_REF" | cut -f1)" >> "$GITHUB_OUTPUT"
+      # why: building the harness takes minutes; keyed on the tyba commit, it is built once per tyba change and restored after that
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: harness
+        with:
+          path: ${{ runner.temp }}/tyba-harness
+          key: tyba-harness-${{ steps.tyba.outputs.sha }}
+      - if: steps.harness.outputs.cache-hit != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marcosfariasdevops/tyba
+          ref: ${{ steps.tyba.outputs.sha }}
+          path: tyba
+          persist-credentials: false
+      - if: steps.harness.outputs.cache-hit != 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - if: steps.harness.outputs.cache-hit != 'true'
+        name: build harness
+        working-directory: tyba
+        run: |
+          ./gradlew --no-daemon -q :harness:installDist
+          cp -r harness/build/install/tyba-harness "$RUNNER_TEMP/tyba-harness"
+      - name: gate
+        run: TYBA_HARNESS="$RUNNER_TEMP/tyba-harness/bin/tyba-harness" sh scripts/check.sh
       - name: secrets
         env:
           EVENT: ${{ github.event_name }}

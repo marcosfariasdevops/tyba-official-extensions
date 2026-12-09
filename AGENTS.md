@@ -6,7 +6,7 @@ Read `README.md` first: its "What belongs here" rule decides whether an extensio
 
 - Setup: Node 22, `npm ci`, the tyba harness (`./gradlew :harness:installDist` in tyba beside this checkout, then `./gradlew --stop`; or set `TYBA_HARNESS`), and the hooks: `git config core.hooksPath scripts/hooks`.
 - Hooks: commit-msg holds the header to Conventional Commits and adds `Refs #n` from a `<type>/<n>-<slug>` branch; pre-commit scans the staged change with gitleaks.
-- CI (`.github/workflows/ci.yml`) runs the typecheck, the node tests and gitleaks on every pull request. Before pushing a change to an extension, run `sh scripts/check.sh` (typecheck, node tests, bundle, replay): CI cannot replay recordings, because it has no tyba harness.
+- CI (`.github/workflows/ci.yml`) runs the whole gate, `sh scripts/check.sh` (typecheck, node tests, bundle, replay), and gitleaks on every pull request. It builds the harness from tyba `dev` and caches it by tyba commit, so the first run after a tyba change takes a few minutes longer. Run `sh scripts/check.sh` locally before pushing a change to an extension to catch failures sooner.
 - Re-record a case live: `tyba-harness record --grant=<host> extensions/<name> <call> <case>`. Record against your own server or a throwaway one (Jellyfin runs in podman), never someone else's, and strip tokens and user names from the recording.
 
 ## Workflow
