@@ -17,6 +17,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Internet Archive](docs/extensions/internet-archive.md) | Books | Open texts with an EPUB: search, Popular and Recently added feeds | 1.34.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 1.34.0 |
 | [PeerTube](docs/extensions/peertube.md) | Video, live | One PeerTube instance you enter: CC BY, CC BY-SA and public-domain videos only, search, feeds, channels, HLS | 1.33.0 |
+| [Podcast feeds](docs/extensions/rss.md) | Podcasts | Feeds you add by address: episodes as audio or video, chapters and transcripts where the feed has them | 1.33.0 |
 | [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 1.33.0 |
 | [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, search, playback | 1.33.0 |
 
@@ -24,10 +25,11 @@ Each extension's page says what it serves, how it filters and why it belongs her
 
 ## What belongs here
 
-Only two kinds of source:
+Only three kinds of source:
 
 1. **Servers you run with your own content**: Jellyfin, Plex, Subsonic-family music servers, Audiobookshelf, OPDS catalogs (Calibre-Web, Komga, Kavita) and the like. The extension holds no content and points at no host of its own; you add your server.
 2. **Public-domain or openly licensed media** from the publisher's own API or feed: Project Gutenberg, LibriVox, the public-domain collections of the Internet Archive and so on. When a source mixes licences, the extension filters to the open ones and its page says how.
+3. **Public feeds the publisher offers for any podcast app, added by the user**: the RSS feed of a Castopod show or of any publisher. The extension holds no list of shows and no directory; it reads only the feed addresses the user adds, and its page gives the reasoning.
 
 No extension scrapes a commercial site, works around a paywall, DRM or sign-in, or ignores a source's terms for automated clients. [`docs/research/sources.md`](docs/research/sources.md) surveys the candidates and their terms.
 
