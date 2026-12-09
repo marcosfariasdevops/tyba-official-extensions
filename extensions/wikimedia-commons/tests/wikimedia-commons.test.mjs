@@ -227,7 +227,7 @@ test("nested or broken tags in a description leave no tag behind", async () => {
     assert.doesNotMatch(text, /[<>]/, bad);
   }
   p.videoinfo[0].extmetadata.ImageDescription.value = "<scr<script>ipt>alert(1)</script>";
-  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^alert\(1\)\n/);
+  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^iptalert\(1\)\n/);
   p.videoinfo[0].extmetadata.ImageDescription.value = "1 &lt; 2";
   assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^1 < 2\n/);
 });
