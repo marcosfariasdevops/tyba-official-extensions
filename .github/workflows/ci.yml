@@ -1,6 +1,7 @@
 name: ci
 
-# The gate on every pull request and on pushes to dev and master: mstack check, with the checks the stage of each changed file asks for.
+# The gate on every pull request and on pushes to dev and master: the checks of the alpha stage in mstack.toml (ts-check, js-test,
+# secrets). why: mstack's source is private, so GitHub's runners cannot build it; the git hooks still run mstack check locally.
 on:
   pull_request:
   push:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,33 +22,21 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      # why: building mstack takes minutes; the cache keeps one build per m-stack commit
-      - name: mstack-rev
-        id: mstack
-        run: echo "rev=$(git ls-remote https://gitlab.com/project-mstack/m-stack.git HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.mstack-ci
-          key: mstack-${{ steps.mstack.outputs.rev }}-gitleaks-8.30.1
-      - name: tools
-        env:
-          REV: ${{ steps.mstack.outputs.rev }}
-        run: |
-          tools="$HOME/.mstack-ci"
-          mkdir -p "$tools/bin"
-          echo "$tools/bin" >> "$GITHUB_PATH"
-          [ -x "$tools/bin/gitleaks" ] || curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz -C "$tools/bin" gitleaks
-          [ -x "$tools/bin/mstack" ] || cargo install --locked --git https://gitlab.com/project-mstack/m-stack.git --rev "$REV" mstack --root "$tools"
       - run: npm ci
-      - name: check
+      - name: ts-check
+        run: npx tsc
+      - name: js-test
+        run: node --test --test-reporter=dot "extensions/*/tests/*.test.mjs"
+      - name: secrets
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.base_ref }}
         run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz -C "$RUNNER_TEMP" gitleaks
           if [ "$EVENT" = pull_request ]; then
-            mstack check --base "origin/$BASE"
+            "$RUNNER_TEMP/gitleaks" git --no-banner --log-opts="origin/$BASE..HEAD" .
           else
-            mstack check --all
+            "$RUNNER_TEMP/gitleaks" git --no-banner .
           fi
 
   plans:
