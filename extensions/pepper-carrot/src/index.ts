@@ -75,6 +75,9 @@ async function episodes(): Promise<Episode[]> {
   return list.filter((e) => parseDir(e.name) !== null);
 }
 
+// why: the site serves every episode page under the path of each language the index lists for it (checked live for fr, at, cn, kr, tp)
+const webUrl = (code: string, dir: string): string => `${SITE}/${code}/webcomic/${dir}.html`;
+
 const itemId = (dir: string, code: string): string => `${dir}:${code}`;
 
 function parseId(id: string): { dir: string; code: string; number: number; title: string } {
@@ -92,8 +95,7 @@ export function episodeItem(e: Episode, tags: readonly string[]): Item {
     id: itemId(e.name, code),
     type: "comic",
     title: `Episode ${p.number}: ${p.title}`,
-    // why: the site shows every episode in English at this URL; other languages are a path segment the site may not offer for every code
-    url: `${SITE}/en/webcomic/${e.name}.html`,
+    url: webUrl(code, e.name),
     creator: CREATOR,
     thumbnail: cover(e.name, e.translated_languages.includes(code) ? code : "en", p.number),
     language: ISO.get(e.translated_languages.includes(code) ? code : "en") ?? "en",
@@ -141,14 +143,14 @@ const extension: Extension = {
     const list = await episodes();
     const q = query.trim().toLowerCase();
     const tags = readingTags();
-    const seriesHit = !q || "pepper&carrot".includes(q) || "pepper and carrot".includes(q) || q === "pepper" || q === "carrot";
+    // why: a short query matches the series only as the start of one of its words ("pe" yes, "e" no); three characters or more may match inside the name
+    const words = ["pepper", "carrot"];
+    const seriesHit = !q || words.some((w) => w.startsWith(q)) || (q.length >= 3 && ("pepper&carrot".includes(q) || "pepper and carrot".includes(q)));
     const hits = list.filter((e) => {
       const p = parseDir(e.name)!;
       return q !== "" && (p.title.toLowerCase().includes(q) || `episode ${p.number}` === q || String(p.number) === q);
     });
-    if (cursor) return paged(hits.map((e) => episodeItem(e, tags)), cursor);
-    const items = hits.map((e) => episodeItem(e, tags));
-    return { items: seriesHit ? [seriesCard(list), ...items].slice(0, PAGE_SIZE) : items.slice(0, PAGE_SIZE), nextCursor: items.length > PAGE_SIZE - (seriesHit ? 1 : 0) ? String(PAGE_SIZE) : null };
+    return paged([...(seriesHit ? [seriesCard(list)] : []), ...hits.map((e) => episodeItem(e, tags))], cursor);
   },
   async series(id) {
     if (id !== SERIES) throw new Error(`Pepper&Carrot: bad series ${id}`);
@@ -184,7 +186,7 @@ const extension: Extension = {
         id,
         type: "comic",
         title: `Episode ${number}: ${title}`,
-        url: `${SITE}/en/webcomic/${dir}.html`,
+        url: webUrl(code, dir),
         creator: CREATOR,
         thumbnail: cover(dir, code, number),
         language: ISO.get(code) ?? "en",
