@@ -24,7 +24,7 @@ sh scripts/check.sh    # typecheck, node tests, bundle, replay every recording o
 sh scripts/build.sh    # bundle every extension
 ```
 
-Releases are built on GitHub Actions: a `v*` tag runs `.github/workflows/release.yml`, which signs the repo with the `EXT_REPO_KEY` secret and attaches `tyba-official-extensions-<version>.zip` (the signed repo) and one zip per extension to its GitHub release.
+Releases are built on GitHub Actions: a `v*` tag runs `.github/workflows/release.yml`, which signs the repo with the `EXT_REPO_KEY` secret and attaches `tyba-official-extensions-<version>.zip` (the signed repo) and one zip per extension to its GitHub release. The same job publishes the signed repo to GitHub Pages, so the app reads `https://marcosfariasdevops.github.io/tyba-official-extensions/index.json`.
 
 ## Extensions
 
