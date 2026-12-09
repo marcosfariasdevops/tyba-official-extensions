@@ -4,12 +4,5 @@ Each extension is a sandboxed TypeScript bundle that tyba loads as a plain scrip
 
 - `extensions/<name>/`: `manifest.json`, `src/index.ts` bundled by esbuild into `dist/index.js`, `tests/*.json` (recorded HTTP plus expected output) and optional `tests/*.test.mjs` node tests.
 - `sdk/tyba.d.ts`: the globals and models an extension sees; it mirrors tyba's extension API.
-- `scripts/build.sh` bundles every extension; `scripts/check.sh` is the gate; `scripts/sign.mjs` signs the index; `scripts/package.sh` builds the release zips; `scripts/icon.mjs` draws manifest icons.
-
-## Module dependencies
-
-<!-- mstack:begin dependencies -->
-| module | stage | imports |
-|---|---|---|
-| `**` | alpha | - |
-<!-- mstack:end dependencies -->
+- `scripts/build.sh` bundles every extension; `scripts/check.sh` is the gate; `scripts/sign.mjs` signs the index; `scripts/package.sh` builds the release zips; `scripts/icon.mjs` draws manifest icons; `scripts/hooks/` holds the git hooks.
+- `docs/extensions/`: one page per extension (what it serves, how it filters, why it belongs here); `docs/research/`: the source surveys.

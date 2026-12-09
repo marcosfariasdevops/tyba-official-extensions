@@ -1,0 +1,8 @@
+# Open Library
+
+Code: [`extensions/open-library`](../../extensions/open-library). Needs tyba API 1.34.0 or later.
+
+Search and a Popular feed of public editions, details, and EPUBs of their Internet Archive scans, filtered to the user's reading languages.
+
+- **How it filters:** only editions that Open Library marks `ebook_access: public` (free to read without borrowing); lending and print-disabled scans never show. Public means the Internet Archive offers the scan openly, which for some scans rests on the law of the country where it was made; check the law where you are. The extension does not judge where the user is: every public edition is shown and opened.
+- **Why it belongs here:** it uses Open Library's own search and books APIs, and archive.org's metadata API and downloads, with a descriptive User-Agent, `Retry-After` honoured, and one or two requests per user action.
