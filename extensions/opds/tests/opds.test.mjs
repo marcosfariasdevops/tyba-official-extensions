@@ -1,4 +1,4 @@
-// Runs the bundled extension against feeds and answers from a throwaway Komga (trimmed, host renamed) and a Calibre-Web style feed written after its code.
+// Runs the bundled extension against feeds and answers from a throwaway Komga and a throwaway Calibre-Web (linuxserver image), all trimmed, hosts renamed.
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -192,6 +192,57 @@ test("errors name the problem: no address, a refused login, not a catalog", asyn
   await assert.rejects(() => run({}, { server: "ftp://x" }).x.feeds(), /http:\/\//);
   await assert.rejects(() => run({ [CAT]: [401, ""] }).x.feeds(), /user name or password/);
   await assert.rejects(() => run({ [CAT]: [200, "<html></html>"] }).x.feeds(), /OPDS catalog/);
-  await assert.rejects(() => run(komga).x.detail("nohash"), /bad id/);
+  await assert.rejects(() => run(komga).x.detail("nohash"), /bad item id/);
   await assert.rejects(() => run(komga).x.detail(LATEST + "gone"), /no longer in its feed/);
+});
+
+test("a search template is kept per catalog: another address in the settings fetches its own", async () => {
+  const CW = "http://cw.test:8083";
+  const table = { ...komga, [CW + "/opds"]: [200, fixture("calibre-web-root.xml")], [CW + "/opds/search/x"]: [200, fixture("calibre-web-search.xml")] };
+  const { x, log } = run(table);
+  await x.search("Test", null);
+  globalThis.settings = { get: (k) => ({ server: CW + "/opds" })[k] ?? null };
+  await x.search("x", null);
+  assert.ok(log.some((l) => l.url === CW + "/opds/search/x"));
+  assert.ok(log.every((l) => !l.url.startsWith(CW) || l.headers.authorization === undefined), "no credentials to the second catalog");
+});
+
+test("pageUrl fills the page number and drops {maxWidth} wherever it sits in the query", () => {
+  assert.equal(lib.pageUrl("http://h/p/{pageNumber}?maxWidth={maxWidth}", 2), "http://h/p/2");
+  assert.equal(lib.pageUrl("http://h/p/{pageNumber}?maxWidth={maxWidth}&zero_based=true", 0), "http://h/p/0?zero_based=true");
+  assert.equal(lib.pageUrl("http://h/p?page={pageNumber}&maxWidth={maxWidth}&k=1", 5), "http://h/p?page=5&k=1");
+  assert.equal(lib.pageUrl("http://h/p?k=1&maxWidth={maxWidth}", 1), "http://h/p?k=1");
+});
+
+test("errors never print the catalog address, which may hold a Kavita key", async () => {
+  const KEY = "http://kavita.test:5000/api/opds/SECRETKEY";
+  const { x } = run({ [KEY]: [200, fixture("komga-root.xml")] }, { server: KEY });
+  await assert.rejects(() => x.feed("http://evil.test/SECRETKEY/x", null), (e) => !/SECRETKEY/.test(e.message) && /evil\.test/.test(e.message));
+  await assert.rejects(() => x.detail("SECRETKEY"), (e) => !/SECRETKEY/.test(e.message));
+});
+
+test("titles and authors are decoded once and keep text that looks like a tag; descriptions lose their markup", () => {
+  const xml = '<feed xmlns="http://www.w3.org/2005/Atom"><title>T</title><entry><id>1</id><title>I &lt;3 Cats &amp;amp; Dogs</title><author><name>A &lt;b&gt;</name></author>' +
+    '<summary>x &lt;b&gt;bold&lt;/b&gt;&lt;br/&gt;y</summary><link rel="http://opds-spec.org/acquisition" href="/a.epub" type="application/epub+zip"/></entry></feed>';
+  const e = lib.parseAtom(xml, "http://h/f").entries[0];
+  assert.equal(e.title, "I <3 Cats &amp; Dogs");
+  assert.deepEqual(e.authors, ["A <b>"]);
+  assert.equal(e.description, "x bold\ny");
+});
+
+test("the PSE page count is read through whatever prefix the feed binds to the PSE namespace", () => {
+  const link = (ns, attr) => '<feed xmlns="http://www.w3.org/2005/Atom"' + ns + '><title>T</title><entry><id>1</id><title>B</title><link rel="http://vaemendis.net/opds-pse/stream" type="image/jpeg" href="/p/{pageNumber}" ' + attr + '/></entry></feed>';
+  const count = (xml) => lib.parseAtom(xml, "http://h/f").entries[0].links[0].count;
+  assert.equal(count(link(' xmlns:p="http://vaemendis.net/opds-pse/ns"', 'p:count="7"')), 7);
+  assert.equal(count(link("", 'xmlns:x="http://vaemendis.net/opds-pse/ns" x:count="4"')), 4);
+  assert.equal(count(link(' xmlns:pse="urn:other"', 'pse:count="9"')), null, "a prefix bound to another namespace is not PSE");
+});
+
+test("series cards are comics in a feed of comics only, books otherwise", async () => {
+  const { x } = run(komga);
+  assert.equal((await x.feed(null, K + "/opds/v1.2/series")).items[0].type, "book");
+  const comics = fixture("komga-comic-series.xml").replace("</feed>", '<entry><title>Sub</title><id>s</id><link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/opds/v1.2/series/x"/></entry></feed>');
+  const r = run({ ...komga, [K + "/opds/v1.2/series/0SFTJ4CKXS79G"]: [200, comics] });
+  const items = (await r.x.feed(null, K + "/opds/v1.2/series/0SFTJ4CKXS79G")).items;
+  assert.deepEqual(items.map((i) => i.type), ["comic", "comic", "comic"]);
 });

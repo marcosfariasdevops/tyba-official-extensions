@@ -60,14 +60,26 @@ function normalize(path: string): string {
 export const originOf = (url: string): string | null => /^(https?:\/\/[^/?#]+)/i.exec(url)?.[1].toLowerCase() ?? null;
 
 const attr = (tag: string, name: string): string => decode(new RegExp("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')").exec(tag)?.slice(1).find((v) => v !== undefined) ?? "");
-const text = (xml: string, tag: string): string => {
-  const m = new RegExp("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tag + ">").exec(xml);
-  return m ? plain(m[1]) : "";
-};
+const inner = (xml: string, tag: string): string | undefined => new RegExp("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tag + ">").exec(xml)?.[1];
+// why: titles, ids, authors and dates are plain text; they are decoded once and never stripped of anything that looks like a tag (a title may read "<3")
+const text = (xml: string, tag: string): string => decode((inner(xml, tag) ?? "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;"))).trim();
+const rich = (xml: string, tag: string): string => plain(inner(xml, tag) ?? "");
 
-function atomLinks(xml: string, base: string): Link[] {
+const PSE_NS = "http://vaemendis.net/opds-pse/ns";
+
+// why: the page count is an attribute in the PSE namespace, and the prefix bound to it is the feed's choice (Komga declares "pse" on each link, others on the feed)
+function pseCount(doc: string, tag: string): number {
+  const prefixes = new Set([...doc.matchAll(/xmlns:([A-Za-z_][\w.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].filter((m) => (m[2] ?? m[3]) === PSE_NS).map((m) => m[1]));
+  for (const p of prefixes) {
+    const n = Number(attr(tag, p + ":count"));
+    if (Number.isInteger(n) && n > 0) return n;
+  }
+  return 0;
+}
+
+function atomLinks(xml: string, base: string, doc: string): Link[] {
   return [...xml.matchAll(/<link\s[^>]*>/g)].map((m) => {
-    const count = Number(attr(m[0], "pse:count"));
+    const count = pseCount(doc + m[0], m[0]);
     return {
       rel: attr(m[0], "rel"), href: attr(m[0], "href") ? resolve(base, attr(m[0], "href")) : "", type: attr(m[0], "type"), title: attr(m[0], "title"),
       count: Number.isInteger(count) && count > 0 ? count : null, templated: /\{[^}]*\}/.test(attr(m[0], "href")),
@@ -85,13 +97,13 @@ export function parseAtom(xml: string, url: string): Feed {
   const entries: Entry[] = [];
   for (const m of xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/g)) {
     const body = m[1];
-    const { links, images } = splitImages(atomLinks(body, url));
+    const { links, images } = splitImages(atomLinks(body, url, xml));
     const content = /<content(?:\s[^>]*)?>([\s\S]*?)<\/content>/.exec(body)?.[1];
     entries.push({
       key: text(body, "id") || links[0]?.href || "",
       title: text(body, "title"),
       authors: [...body.matchAll(/<author>([\s\S]*?)<\/author>/g)].map((a) => text(a[1], "name")).filter(Boolean),
-      description: content !== undefined ? plain(content) : text(body, "summary"),
+      description: content !== undefined ? plain(content) : rich(body, "summary"),
       published: text(body, "published") || text(body, "dcterms:issued") || text(body, "dc:date"),
       language: text(body, "dc:language") || text(body, "dcterms:language"),
       category: attr(/<category\s[^>]*>/.exec(body)?.[0] ?? "", "label") || attr(/<category\s[^>]*>/.exec(body)?.[0] ?? "", "term"),
@@ -99,7 +111,7 @@ export function parseAtom(xml: string, url: string): Feed {
     });
   }
   const head = xml.replace(/<entry(?:\s[^>]*)?>[\s\S]*?<\/entry>/g, "");
-  const hl = atomLinks(head, url);
+  const hl = atomLinks(head, url, xml);
   const searches = hl.filter((l) => l.rel === "search");
   return {
     title: text(head, "title"), url, entries,
@@ -193,7 +205,7 @@ export function kindOf(e: Entry): "book" | "comic" | "nav" | null {
 
 /** An OPDS-PSE template filled for one page (zero-based, as the specification says); a width placeholder is dropped. */
 export function pageUrl(template: string, n: number): string {
-  return template.replace(/[?&][^?&=]+=\{maxWidth\}/g, "").replace("{pageNumber}", String(n)).replace(/\{[^}]*\}/g, "");
+  return template.replace(/\?[^?&=#]+=\{maxWidth\}&/g, "?").replace(/[?&][^?&=#]+=\{maxWidth\}/g, "").replace("{pageNumber}", String(n)).replace(/\{[^}]*\}/g, "");
 }
 
 interface Config { catalog: string; origin: string; username: string; password: string }
@@ -238,7 +250,7 @@ function headers(c: Config, accept?: string): Record<string, string> {
 }
 
 function own(c: Config, url: string): string {
-  if (originOf(url) !== c.origin) throw new Error("OPDS: " + url.slice(0, 80) + " is not on the catalog's server; it was not requested");
+  if (originOf(url) !== c.origin) throw new Error("OPDS: a link to " + (originOf(url) ?? "another address") + " is not on the catalog's server; it was not requested");
   return url;
 }
 
@@ -256,22 +268,24 @@ async function load(c: Config, url: string): Promise<Feed> {
   return parseFeed(await fetchBody(c, url, ACCEPT_FEED), url);
 }
 
-let searchTemplate: string | null = null;
+// why: kept per catalog address, so changing the setting in a running session does not search the old server's template
+let searchCache: { catalog: string; template: string } | null = null;
 async function searchUrl(c: Config, terms: string): Promise<string> {
-  if (searchTemplate === null) {
+  if (searchCache?.catalog !== c.catalog) {
     const link = (await load(c, c.catalog)).search;
     if (!link) throw new Error("OPDS: this catalog offers no search");
-    searchTemplate = link.templated || !/opensearchdescription/.test(link.type) ? link.href : openSearchTemplate(await fetchBody(c, link.href, "application/opensearchdescription+xml, */*")) ?? "";
-    if (!searchTemplate) throw new Error("OPDS: this catalog offers no search");
+    const template = link.templated || !/opensearchdescription/.test(link.type) ? link.href : openSearchTemplate(await fetchBody(c, link.href, "application/opensearchdescription+xml, */*")) ?? "";
+    if (!template) throw new Error("OPDS: this catalog offers no search");
+    searchCache = { catalog: c.catalog, template };
   }
-  return own(c, resolve(c.catalog, expand(searchTemplate, terms)));
+  return own(c, resolve(c.catalog, expand(searchCache!.template, terms)));
 }
 
 // why: the id of a book is the feed it was listed in plus the entry's own id, because a feed entry has no address of its own that every server serves; "#" never occurs in a feed address
 const idOf = (feed: string, key: string) => feed.split("#")[0] + "#" + key;
 function splitId(id: string): { feed: string; key: string } {
   const i = id.indexOf("#");
-  if (i < 1) throw new Error("OPDS: bad id " + id);
+  if (i < 1) throw new Error("OPDS: bad item id");
   return { feed: id.slice(0, i), key: id.slice(i + 1) };
 }
 
@@ -288,16 +302,19 @@ function bookItem(feed: Feed, e: Entry, kind: "book" | "comic"): Item {
   };
 }
 
-function cardItem(e: Entry, nav: Link): Item {
-  return { id: nav.href.split("#")[0], type: "book", kind: "series", title: e.title || nav.title, url: nav.href, thumbnail: e.images[0]?.href ?? null };
+function cardItem(e: Entry, nav: Link, type: "book" | "comic"): Item {
+  return { id: nav.href.split("#")[0], type, kind: "series", title: e.title || nav.title, url: nav.href, thumbnail: e.images[0]?.href ?? null };
 }
 
 /** A feed as a page of items: books and comics as items, links into other feeds as series cards. */
 export function listing(feed: Feed, entry?: { seriesId: string; seriesTitle: string; sectionId: string }): Page<Item> {
   const items: Item[] = [];
+  // why: a series list has no hint of what its series hold, so a card is a comic when the feed it sits in holds comics and no books (a series of Komga's "Latest" feed, a library's issue list), else a book
+  const kinds = feed.entries.map(kindOf);
+  const cardType = kinds.includes("comic") && !kinds.includes("book") ? "comic" : "book";
   for (const e of feed.entries) {
     const kind = kindOf(e);
-    if (kind === "nav") items.push(cardItem(e, navLink(e)!));
+    if (kind === "nav") items.push(cardItem(e, navLink(e)!, cardType));
     else if (kind) {
       const it = bookItem(feed, e, kind);
       if (entry) it.entry = { seriesId: entry.seriesId, seriesTitle: entry.seriesTitle, sectionId: entry.sectionId };
