@@ -1,5 +1,5 @@
 #!/bin/sh
-# why: the release files the Forgejo release job uploads: one zip per extension for Settings > Extensions > Install from files,
+# why: the release files the GitHub release job uploads: one zip per extension for Settings > Extensions > Install from files,
 # and the signed repo (serve it and add <url>/index.json in the app) as one zip that also carries those zips under zips/.
 # sh scripts/package.sh <key-file> <version> [out-dir, default release]
 set -eu
