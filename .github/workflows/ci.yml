@@ -49,8 +49,8 @@ jobs:
           ref: ${{ steps.tyba.outputs.sha }}
           path: tyba
           persist-credentials: false
-      - if: steps.harness.outputs.cache-hit != 'true'
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      # why: the harness runs on Java 25 too, not only builds on it; the runner's default java is older
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '25'
