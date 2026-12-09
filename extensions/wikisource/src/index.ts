@@ -1,7 +1,7 @@
 import manifest from "../manifest.json";
 
 // why: Wikimedia's User-Agent policy asks every client for a name, a version and a way to reach its maintainer
-const UA = `tyba-official-extensions/${manifest.version} (wikisource; +https://gitlab.com/marcosFariasDev/tyba-official-extensions)`;
+const UA = `tyba-official-extensions/${manifest.version} (wikisource; +https://github.com/marcosfariasdevops/tyba-official-extensions)`;
 const HEADERS = { "user-agent": UA, accept: "application/json" };
 const EXPORT = "https://ws-export.wmcloud.org/";
 

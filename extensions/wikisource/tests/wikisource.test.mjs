@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
-const UA = "tyba-official-extensions/1.0.0 (wikisource; +https://gitlab.com/marcosFariasDev/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.0.0 (wikisource; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 
 /** Answers http through `answer(url)` -> [status, body, headers?]; `langs` becomes readingLanguages (undefined deletes it). */
 function run(answer = () => [404, ""], langs = undefined) {
@@ -202,5 +202,5 @@ test("every request carries the User-Agent with its contact URL", async () => {
   await r.x.detail("en:Alice's Adventures in Wonderland (1866)");
   assert.equal(r.log.length, 2);
   for (const l of r.log) assert.equal(l.headers["user-agent"], UA);
-  assert.match(UA, /\+https:\/\/gitlab\.com\/marcosFariasDev\/tyba-official-extensions\)$/);
+  assert.match(UA, /\+https:\/\/github\.com\/marcosfariasdevops\/tyba-official-extensions\)$/);
 });

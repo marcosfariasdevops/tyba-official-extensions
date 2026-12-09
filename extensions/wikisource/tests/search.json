@@ -9,7 +9,7 @@
             "request": {
                 "url": "https://en.wikisource.org/w/api.php?action=query&generator=search&gsrsearch=alice%20wonderland&gsrnamespace=0&gsrlimit=20&gsroffset=0&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=320&ppprop=disambiguation&format=json&formatversion=2",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (wikisource; +https://gitlab.com/marcosFariasDev/tyba-official-extensions)",
+                    "user-agent": "tyba-official-extensions/1.0.0 (wikisource; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },

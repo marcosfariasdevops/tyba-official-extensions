@@ -44,7 +44,7 @@ Out of scope:
      `ar as az ban bcl be bg bn br bs ca cs cy da de el en eo es et eu fa fi fo fr gl gu he hi hr hu hy id is it ja jv ka kn ko la li lij lt mad min mk ml mr ms my nan nap nl no or pa pl pms pt ro ru sa sah sk sl sr su sv ta tcy te th tl tr uk ur vec vi wa yi zh`
    - In the manifest `languages`, write `no` as `nb`; every other code is already a valid BCP 47 tag.
 3. **Constants and the language mapping.**
-   - `UA = \`tyba-official-extensions/${manifest.version} (wikisource; +https://gitlab.com/marcosFariasDev/tyba-official-extensions)\``. Wikimedia's User-Agent policy asks for contact information, hence the repo URL after the Gutenberg pattern.
+   - `UA = \`tyba-official-extensions/${manifest.version} (wikisource; +https://github.com/marcosfariasdevops/tyba-official-extensions)\``. Wikimedia's User-Agent policy asks for contact information, hence the repo URL after the Gutenberg pattern.
    - `wikiOf(tag)`: lowercase, `_` → `-`, take the primary subtag; map `nb`/`nn` → `no`. Return it if it is in `WIKIS`, else null.
    - `wikis()`: `readingLanguages` (guard `typeof readingLanguages === "undefined"` in try/catch, as MangaDex does) mapped through `wikiOf`, de-duplicated, in the user's order. When the result is empty, use `["en"]`.
    - `bcp47(wiki)`: `no` → `nb`, else unchanged.

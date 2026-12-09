@@ -7,7 +7,7 @@
     "output": {
         "epub": "https://ws-export.wmcloud.org/?lang=en&page=Alice's%20Adventures%20in%20Wonderland%20(1866)&format=epub",
         "headers": {
-            "user-agent": "tyba-official-extensions/1.0.0 (wikisource; +https://gitlab.com/marcosFariasDev/tyba-official-extensions)"
+            "user-agent": "tyba-official-extensions/1.0.0 (wikisource; +https://github.com/marcosfariasdevops/tyba-official-extensions)"
         }
     }
 }
