@@ -205,6 +205,7 @@ declare global {
   const html: { select(source: string, css: string): HtmlNode[] };
   const store: { get(key: string): string | null; set(key: string, value: string | null): void };
   const grants: { readonly domains: readonly string[] };
+  // manifest.json "settings" (API 1.33.0 adds the types "server" (an http(s) URL; saving it grants its host), "text" and "secret")
   // API 1.11.0: the user's pick for a key the manifest's settings declare, null when unset; undefined on older hosts
   const settings: { get(key: string): string | null };
   // API 1.23.0: the language for titles and descriptions, "original" or a BCP 47 tag; undefined on older hosts
