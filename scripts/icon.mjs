@@ -7,6 +7,7 @@ import { deflateSync } from "node:zlib";
 const S = 64, SS = 4;
 const ICONS = {
   gutenberg: { bg: [0x2b, 0x2b, 0x2b], fg: [0xff, 0xff, 0xff] },
+  jellyfin: { bg: [0x00, 0xa4, 0xdc], fg: [0xff, 0xff, 0xff] },
   plex: { bg: [0xe5, 0xa0, 0x0d], fg: [0x1f, 0x1f, 0x1f] },
 };
 // why: no extension in this repo has per-source icons yet; the loop below still reads this table for the day one does

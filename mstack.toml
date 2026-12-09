@@ -1,7 +1,7 @@
 [project]
 default_branch = "master"
 integration_branch = "dev"
-forge = "gitlab"
+forge = "github"
 stale_after_days = 30
 
 [checks]
@@ -40,7 +40,7 @@ agents = ["Explore", "test-writer", "implementer", "reviewer"]
 [review]
 required = "always"
 auto_merge = "low"
-sensitive = ["mstack.toml", ".forgejo/**", "scripts/**", "sdk/**", "package.json", "package-lock.json"]
+sensitive = ["mstack.toml", ".github/**", "scripts/**", "sdk/**", "package.json", "package-lock.json"]
 max_lines = 400
 
 [comments]

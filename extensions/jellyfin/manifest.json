@@ -1,0 +1,35 @@
+{
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "version": "1.0.0",
+  "minApi": "1.33.0",
+  "domains": [],
+  "userDomains": true,
+  "capabilities": [
+    "search",
+    "feed",
+    "creator",
+    "detail",
+    "streams",
+    "live"
+  ],
+  "settings": [
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Server address",
+      "hint": "http://192.168.1.10:8096"
+    },
+    {
+      "key": "username",
+      "type": "text",
+      "title": "User name"
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "title": "Password"
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABs0lEQVR4nO1bQUrDQBT9R/AIHqFHyBF6hBzBI3iDXGJWbrpy5SIeQAi4cTMYoUgFwemiCCIy0pgBa1uMsdP3kzcP3jrvvczMn0zmi3SBsZkYW4ixpRjrxFivlK7VWDSa/w1jczG2VmCsL+vGQw/jEzG2UmDgUKwaTx3NT5UP8750jbcO5tFCY3NPCF/DfoxvftdI2DEdxjXnf2P103yuQNSxmX8PYMilri/rYD5TIAbFTNpdE1oIioW0W0e0EBRLISl9++hEgQgs4QLQhAtAEy4ATbgANGM/YDZf+dPZA94oKoA13NuHP7t5xptFBRBQPr36yeUcbxoVQMD57QveODKANerVu8+uHnkDCCjulv7k4p43gLBITq8XvAEEQEqmpgA8omRqCyDgaCVTawAB0Uum9gB87JI5hAACopTMIQXgY5TMFMCAAqCdAtSLIG0ZpN0IUW+FaT+GqD+HaQ9EqI/EaA9FaY/FqX+M0P8aU0+4ADThAtCEC0ATLgDNdE0uXZRMV2XJL0vTX5dPDROpZSY1TaW2ue0QxjgSOjRObk6HMa0Jf2id3QyCtHl6O4jRts9/AlEcSivIaX7wAAAAAElFTkSuQmCC"
+}
