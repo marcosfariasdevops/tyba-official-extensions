@@ -1,0 +1,25 @@
+{
+  "id": "owncast",
+  "name": "Owncast",
+  "version": "1.0.0",
+  "minApi": "1.33.0",
+  "domains": [],
+  "userDomains": true,
+  "capabilities": [
+    "feed",
+    "creator",
+    "detail",
+    "streams",
+    "live",
+    "chat"
+  ],
+  "settings": [
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Server address",
+      "hint": "https://live.example.org"
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABs0lEQVR4nO2bMUsEMRCF80fyC9Jcqd1WZ3sgWKewC3bWYqeVZ2MhWFnbCjbnlcI1h63NFWIpixa2kcAGZF3ZsJh7s5kZeP173212srmMUglltKuMdnOj3dJoVxvtPFHVjcfgtUrJ1hfcGu02BIINVfBuhwSfGO3WBAL8l0KWSWr4GfHHfKhCpllKeLTR3OqG0Dz2Jf7yXU/C7+VQ2Jrv07od3hIwtW3ZnwDG3OqGahPDVwTMoFSpZteENoLSXDVbR7QRlJaKSev7S7UiYAIqAYA2gJYAQBtAKzuAxcOzn+6ewIPCAIT6/Pjy56d38LAwALFWTy9+f+8MHhoGINbVxT08OBRAqLfXd28PLvkCiHV78+h3zDFfAPEleXR4zRdALETLJAXAA1omOQCxttUyyQKIlbtlkgfgM7fMUQCIlaNljgqAz9AyBcCYALBdAqxfgmzbINuNEOutMNuPIdafw2wPRFgfibE9FGV7LM76jxH2f41RlwBAG0BLAKANoCXX5OSipFyVZX5Zmv11eRmYkJEZGZqSsbkOCCU+Cf2Dk63lUNI7IX10tgWC5/B0B4hix+e/ARFP3XEdZoMJAAAAAElFTkSuQmCC"
+}
