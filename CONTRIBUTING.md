@@ -19,7 +19,7 @@ git config core.hooksPath scripts/hooks   # Conventional Commits header and a gi
 sh scripts/check.sh                       # typecheck, node tests, bundle, replay every recording offline
 ```
 
-CI runs the typecheck, the node tests and gitleaks, but it cannot replay recordings (it has no tyba harness), so run `sh scripts/check.sh` yourself before pushing a change to an extension.
+CI runs the whole gate, `sh scripts/check.sh` (typecheck, node tests, bundle, replay), and gitleaks on every pull request. Run `sh scripts/check.sh` yourself before pushing a change to an extension to catch failures sooner.
 
 ## Recordings
 
