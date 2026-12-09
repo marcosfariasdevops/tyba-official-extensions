@@ -1,0 +1,52 @@
+name: ci
+
+# The gate on every pull request and on pushes to dev and master: the checks of the alpha stage in mstack.toml (ts-check, js-test,
+# secrets). why: mstack's source is private, so GitHub's runners cannot build it; the git hooks still run mstack check locally.
+on:
+  pull_request:
+  push:
+    branches: [master, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: ts-check
+        run: npx tsc
+      - name: js-test
+        run: node --test --test-reporter=dot "extensions/*/tests/*.test.mjs"
+      - name: secrets
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz -C "$RUNNER_TEMP" gitleaks
+          if [ "$EVENT" = pull_request ]; then
+            "$RUNNER_TEMP/gitleaks" git --no-banner --log-opts="origin/$BASE..HEAD" .
+          else
+            "$RUNNER_TEMP/gitleaks" git --no-banner .
+          fi
+
+  plans:
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: plans
+        run: |
+          test -z "$(git ls-files .mstack/plans)" || (git ls-files .mstack/plans; echo "run mstack pr finish to archive plans before merging"; exit 1)

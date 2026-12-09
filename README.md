@@ -1,6 +1,6 @@
 # tyba-official-extensions
 
-Official extensions for [tyba](https://gitlab.com/marcosFariasDev/tyba): sandboxed TypeScript bundles, signed with this repo's Ed25519 key and published as `index.json` (tyba ADR 0002 and 0003). tyba ships this repo pre-added (tyba ADR 0107). License: Apache-2.0.
+Official extensions for [tyba](https://github.com/marcosfariasdevops/tyba): sandboxed TypeScript bundles, signed with this repo's Ed25519 key and published as `index.json` (tyba ADR 0002 and 0003). tyba ships this repo pre-added (tyba ADR 0107). License: Apache-2.0.
 
 ## What belongs here
 
@@ -24,7 +24,7 @@ sh scripts/check.sh    # typecheck, node tests, bundle, replay every recording o
 sh scripts/build.sh    # bundle every extension
 ```
 
-Releases are built on Forgejo: a `v*` tag runs `.forgejo/workflows/release.yml`, which signs the repo with the `EXT_REPO_KEY` secret and attaches `tyba-official-extensions-<version>.zip` (the signed repo) and one zip per extension.
+Releases are built on GitHub Actions: a `v*` tag runs `.github/workflows/release.yml`, which signs the repo with the `EXT_REPO_KEY` secret and attaches `tyba-official-extensions-<version>.zip` (the signed repo) and one zip per extension to its GitHub release.
 
 ## Extensions
 
