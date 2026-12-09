@@ -1,0 +1,40 @@
+{
+  "appearanceVariables": {},
+  "name": "Throwaway Owncast",
+  "customStyles": "",
+  "pluginStyles": "",
+  "streamTitle": "Test pattern: 440 Hz tone",
+  "offlineMessage": "",
+  "logo": "/logo",
+  "version": "Owncast v0.3.0-linux-64bit (4b09a1b11693977400fb6f6cb06a7b9891bdca6d)",
+  "extraPageContent": "<h1>Welcome to Owncast!</h1>",
+  "summary": "A local test server streaming a generated test pattern.",
+  "tags": [
+    "test",
+    "generated"
+  ],
+  "socialHandles": [
+    {
+      "platform": "github",
+      "url": "https://github.com/owncast/owncast",
+      "icon": "/img/platformlogos/github.svg"
+    }
+  ],
+  "externalActions": [],
+  "pluginTabs": [],
+  "notifications": {},
+  "federation": {
+    "enabled": false,
+    "hideFollowersTab": false
+  },
+  "maxSocketPayloadSize": 2048,
+  "hideViewerCount": false,
+  "chatDisabled": true,
+  "chatSpamProtectionDisabled": true,
+  "chatRequireAuthentication": false,
+  "nsfw": false,
+  "autoplay": "off",
+  "authentication": {
+    "indieAuthEnabled": false
+  }
+}
