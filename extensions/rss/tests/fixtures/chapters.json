@@ -1,0 +1,27 @@
+{
+  "version": "1.2.0",
+  "title": "Example Podcasting Show: Episode 3",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Welcome"
+    },
+    {
+      "startTime": 95,
+      "title": "First topic",
+      "url": "https://shows.example.org/first"
+    },
+    {
+      "startTime": 156,
+      "title": "Second topic"
+    },
+    {
+      "startTime": 228,
+      "title": "Listener mail"
+    },
+    {
+      "startTime": 275,
+      "title": "Wrap up"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [NASA Image and Video Library](docs/extensions/nasa.md) | Video, podcasts | NASA videos and audio without third-party credits: search, Videos and Audio feeds, captions | 1.31.0 |
 | [Wikimedia Commons](docs/extensions/wikimedia-commons.md) | Video, audio | Free files only (public domain, CC0, CC BY, CC BY-SA): search, New videos and New audio feeds, attribution | 1.31.0 |
 | [PeerTube](docs/extensions/peertube.md) | Video, live | One PeerTube instance you enter: CC BY, CC BY-SA and public-domain videos only, search, feeds, channels, HLS | 1.33.0 |
+| [Podcast feeds](docs/extensions/rss.md) | Podcasts | Feeds you add by address: episodes as audio or video, chapters and transcripts where the feed has them | 1.33.0 |
 | [Owncast](docs/extensions/owncast.md) | Live | Your own Owncast server, or a streamer's that publishes openly: its live stream (HLS) and chat; nsfw servers are not served | 1.33.0 |
 | [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 1.33.0 |
 | [OpenSubsonic](docs/extensions/opensubsonic.md) | Music | Your own Navidrome, gonic, Ampache or LMS: newest, recent, random and starred albums, search, artists, playback | 1.33.0 |
@@ -29,10 +30,11 @@ Each extension's page says what it serves, how it filters and why it belongs her
 
 ## What belongs here
 
-Only two kinds of source:
+Only three kinds of source:
 
 1. **Servers you run with your own content**: Jellyfin, Plex, Subsonic-family music servers, Audiobookshelf, OPDS catalogs (Calibre-Web, Komga, Kavita) and the like. The extension holds no content and points at no host of its own; you add your server.
 2. **Public-domain or openly licensed media** from the publisher's own API or feed: Project Gutenberg, LibriVox, the public-domain collections of the Internet Archive and so on. When a source mixes licences, the extension filters to the open ones and its page says how.
+3. **Public feeds the publisher offers for any podcast app, added by the user**: the RSS feed of a Castopod show or of any publisher. The extension holds no list of shows and no directory; it reads only the feed addresses the user adds, plus the chapters file an episode names on a host the user granted. There is no licence filter, because the user picks the feed and the publisher offers it to any podcast app; the publisher's terms apply. The extension's page gives the reasoning.
 
 No extension scrapes a commercial site, works around a paywall, DRM or sign-in, or ignores a source's terms for automated clients. [`docs/research/sources.md`](docs/research/sources.md) surveys the candidates and their terms.
 

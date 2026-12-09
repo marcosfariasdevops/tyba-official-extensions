@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written after the shape of a publisher's public feed (CDATA HTML, entity-escaped query strings in URLs, media namespace); not a copy of any real show. -->
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
+  <channel>
+    <title>Example News Hour</title>
+    <link>https://news.example.org/podcasts/hour</link>
+    <description><![CDATA[Every day, one story &amp; the numbers behind it. <em>Support public media.</em>]]></description>
+    <language>en</language>
+    <itunes:author>Example Radio</itunes:author>
+    <itunes:category text="Business"/>
+    <itunes:category text="News"/>
+    <media:thumbnail url="https://images.example.org/hour-wide.jpg?s=5938&amp;c=66&amp;f=jpg" height="3340" width="5938"/>
+    <itunes:image href="https://images.example.org/hour-sq.jpg?s=1400&amp;c=66&amp;f=jpg"/>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Example headline 3</title>
+      <description><![CDATA[Short description 3.]]></description>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+      <guid isPermaLink="false">a72c922e-c027-44a2-8109-11a0ae7e5ad9</guid>
+      <link>https://news.example.org/2026/12/3/story</link>
+      <itunes:image href="https://images.example.org/ep3.jpg?s=1400&amp;c=66&amp;f=jpg"/>
+      <itunes:duration>1297</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <content:encoded><![CDATA[Today we look at a number &amp; why it matters. <br/><br/>More on the show: <br>Our newsletter: <a href="https://news.example.org/newsletter"target="_blank"   >Sign up</a> <br/><br/><em>Follow: </em><br><a href="https://social.example.org/news"target="_blank"   >Social</a>]]></content:encoded>
+      <enclosure length="20758427" type="audio/mpeg" url="https://tracking.example.org/track/abc/play.example.org/news/episodes/a72c922e-c027-44a2-8109-11a0ae7e5ad9/audio/128/default.mp3?awEpisodeId=a72c922e-c027-44a2-8109-11a0ae7e5ad9&amp;feed=xyz&amp;t=podcast&amp;size=20758427"/>
+    </item>
+    <item>
+      <title>Example headline 2</title>
+      <description><![CDATA[Short description 2.]]></description>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+      <guid isPermaLink="false">1c2d3e4f-0000-4000-8000-000000000002</guid>
+      <link>https://news.example.org/2026/12/2/story</link>
+      <itunes:image href="https://images.example.org/ep2.jpg?s=1400&amp;c=66&amp;f=jpg"/>
+      <itunes:duration>1268</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <content:encoded><![CDATA[Today we look at a number &amp; why it matters. <br/><br/>More on the show: <br>Our newsletter: <a href="https://news.example.org/newsletter"target="_blank"   >Sign up</a> <br/><br/><em>Follow: </em><br><a href="https://social.example.org/news"target="_blank"   >Social</a>]]></content:encoded>
+      <enclosure length="20758427" type="audio/mpeg" url="https://tracking.example.org/track/abc/play.example.org/news/episodes/1c2d3e4f-0000-4000-8000-000000000002/audio/128/default.mp3?awEpisodeId=1c2d3e4f-0000-4000-8000-000000000002&amp;feed=xyz&amp;t=podcast&amp;size=20758427"/>
+    </item>
+    <item>
+      <title>Example headline 1</title>
+      <description><![CDATA[Short description 1.]]></description>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <guid isPermaLink="false">1c2d3e4f-0000-4000-8000-000000000001</guid>
+      <link>https://news.example.org/2026/12/1/story</link>
+      <itunes:image href="https://images.example.org/ep1.jpg?s=1400&amp;c=66&amp;f=jpg"/>
+      <itunes:duration>12:34</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <content:encoded><![CDATA[Today we look at a number &amp; why it matters. <br/><br/>More on the show: <br>Our newsletter: <a href="https://news.example.org/newsletter"target="_blank"   >Sign up</a> <br/><br/><em>Follow: </em><br><a href="https://social.example.org/news"target="_blank"   >Social</a>]]></content:encoded>
+      <enclosure length="20758427" type="audio/mpeg" url="https://tracking.example.org/track/abc/play.example.org/news/episodes/1c2d3e4f-0000-4000-8000-000000000001/audio/128/default.mp3?awEpisodeId=1c2d3e4f-0000-4000-8000-000000000001&amp;feed=xyz&amp;t=podcast&amp;size=20758427"/>
+    </item>
+  </channel>
+</rss>
