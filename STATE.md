@@ -12,6 +12,7 @@
 - Standard Ebooks, Wikisource, Internet Archive and Open Library have harness recordings (search or feed, detail, book; recorded 2026-11-30 with a 1.34.0 harness). The harness beside the main checkout must be built from a tyba with API 1.34.0 for `sh scripts/check.sh` to replay them (or set `TYBA_HARNESS`). Standard Ebooks' patron calls are not recorded.
 - Jellyfin extension (#3): feeds, search, series, detail, streams, subtitles, live TV channels, resolveUrl; 21 node tests on recordings from Jellyfin 12.4.0. Needs API 1.33.0 (tyba ADR 0121).
 - Plex (`extensions/plex`, #4): libraries, continue watching, search, series (seasons, albums), detail, direct and HLS streams, sidecar subtitles. Tested offline against answers recorded from a real unclaimed Plex Media Server; plex.tv discovery is tested with hand-written answers. Needs tyba API 1.33.0 (settings `server`, `secret`, ADR 0121).
+- OpenSubsonic (`extensions/opensubsonic`, #32): newest, recent, random and starred feeds, search, albums, artists, original and MP3 streams, password (salted token) or API key login. 24 node tests on answers recorded from Navidrome 0.65.0; gonic, Ampache and LMS are untested, the API key login was only checked for the refusal (Navidrome offers no way to make a key over its API), and it is not yet run in the app. No harness recording (replay cannot pass settings).
 - `docs/research/sources.md`: the survey of self-hosted servers and public-domain sources, with a roadmap.
 
 ## Not yet

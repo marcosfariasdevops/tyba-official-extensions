@@ -17,6 +17,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Internet Archive](docs/extensions/internet-archive.md) | Books | Open texts with an EPUB: search, Popular and Recently added feeds | 1.34.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 1.34.0 |
 | [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 1.33.0 |
+| [OpenSubsonic](docs/extensions/opensubsonic.md) | Music | Your own Navidrome, gonic, Ampache or LMS: newest, recent, random and starred albums, search, artists, playback | 1.33.0 |
 | [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, search, playback | 1.33.0 |
 
 Each extension's page says what it serves, how it filters and why it belongs here. [`STATE.md`](STATE.md) lists what works today and what is missing.
