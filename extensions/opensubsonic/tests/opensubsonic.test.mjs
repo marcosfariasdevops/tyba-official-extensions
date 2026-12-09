@@ -212,7 +212,8 @@ test("an artist is a creator whose albums are listed as uploads", async () => {
   assert.deepEqual(missed, []);
   assert.equal(c.name, "Test Artist");
   assert.equal(c.description, null);
-  assert.ok(c.avatar.includes("/share/img/"));
+  assert.equal(new URL(c.avatar).pathname, "/rest/getCoverArt");
+  assert.equal(new URL(c.avatar).searchParams.get("id"), "ar-" + ID.artist);
   const p = await x.uploads(id(ID.artist), null);
   assert.deepEqual(p.items.map((i) => [i.title, i.kind]), [["Test Album", "series"]]);
   assert.equal(p.nextCursor, null);
