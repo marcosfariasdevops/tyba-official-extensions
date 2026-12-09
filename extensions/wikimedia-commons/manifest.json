@@ -1,0 +1,20 @@
+{
+  "id": "wikimedia-commons",
+  "name": "Wikimedia Commons",
+  "version": "1.0.0",
+  "minApi": "1.31.0",
+  "domains": [
+    "wikimedia.org"
+  ],
+  "types": [
+    "video",
+    "music"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail",
+    "streams"
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABtElEQVR4nO1bsUrEQBR8n+An+An3CfmE+4RUW19rJ9gK6YSt7ARBsLhKENJZCQE7q+2uEgKChdXKxSx43h3G6N687OzA1JmZ7O7bbPaJDIGxhRhbibG1GNuKsV4p215j1Wn+M4wtxVinwNhYus7DCOMzMbZRYOC/2HSeBpqfKx/mY9l23gaYRwuNzT0hfA77FN/8rpGwYzqkNed/YvPdfKlA1KFZfg1gyqVuLF0wXygQg2Ih/a4JLQTFSvqtI1oIirWQlL59bEWBCCzhAtCEC0ATLgBNuAA0Yz/gtnH++OQKbxQVwBrt27tfXD/gzaICCKifV352doM3jQog4HT5iDeODGAN9/Lqi/MlbwAB1f2TP1pc8gYQFsn5xR1vAAGQkqkpAI8omdoCCDhYydQaQED0kqk9AB+7ZE4hgIAoJXNKAfgYJTMHMKEAaKcA9SJIWwZpN0LUW2HajyHqz2HaAxHqIzHaQ1HaY3HqHyP0v8bUEy4ATbgANOEC0IQLQDNfk8sXJfNVWfLL0vTX5XPDRG6ZyU1TuW1uO4QUR8KAxsnN6ZDSmvCL1tnNIEibp7eDSLZ9/gNDKxnA1XyYjgAAAABJRU5ErkJggg=="
+}
