@@ -1,0 +1,76 @@
+[
+ {
+  "name": "Someone Else's Box",
+  "product": "Plex Media Server",
+  "provides": "server",
+  "owned": false,
+  "accessToken": "FAKE-OTHER-TOKEN",
+  "clientIdentifier": "1111",
+  "connections": [
+   {
+    "protocol": "https",
+    "address": "10-0-0-9.ffff.plex.direct",
+    "port": 32400,
+    "uri": "https://10-0-0-9.ffff.plex.direct:32400",
+    "local": true,
+    "relay": false,
+    "IPv6": false
+   }
+  ]
+ },
+ {
+  "name": "Phone",
+  "product": "Plex for Android",
+  "provides": "client,player",
+  "owned": true,
+  "accessToken": "FAKE-PHONE",
+  "clientIdentifier": "2222",
+  "connections": []
+ },
+ {
+  "name": "Home",
+  "product": "Plex Media Server",
+  "provides": "server",
+  "owned": true,
+  "accessToken": "FAKE-SERVER-TOKEN",
+  "clientIdentifier": "0000000000000000000000000000000000000000",
+  "connections": [
+   {
+    "protocol": "https",
+    "address": "203-0-113-5.abcdef0123456789.plex.direct",
+    "port": 32400,
+    "uri": "https://203-0-113-5.abcdef0123456789.plex.direct:32400",
+    "local": false,
+    "relay": false,
+    "IPv6": false
+   },
+   {
+    "protocol": "https",
+    "address": "172-16-0-1.abcdef0123456789.plex.direct",
+    "port": 8443,
+    "uri": "https://172-16-0-1.abcdef0123456789.plex.direct:8443",
+    "local": false,
+    "relay": true,
+    "IPv6": false
+   },
+   {
+    "protocol": "http",
+    "address": "192.168.1.10",
+    "port": 32400,
+    "uri": "http://192.168.1.10:32400",
+    "local": true,
+    "relay": false,
+    "IPv6": false
+   },
+   {
+    "protocol": "https",
+    "address": "192-168-1-10.abcdef0123456789.plex.direct",
+    "port": 32400,
+    "uri": "https://192-168-1-10.abcdef0123456789.plex.direct:32400",
+    "local": true,
+    "relay": false,
+    "IPv6": false
+   }
+  ]
+ }
+]

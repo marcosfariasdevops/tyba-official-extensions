@@ -8,7 +8,11 @@ harness=${TYBA_HARNESS:-$main/../tyba/harness/build/install/tyba-harness/bin/tyb
 [ -x "$harness" ] || { echo "no harness at $harness: run ./gradlew :harness:installDist in tyba, or set TYBA_HARNESS" >&2; exit 1; }
 npx tsc
 node --test "extensions/*/tests/*.test.mjs"
-set -- extensions/*/
-[ -d "$1" ] || { echo "no extensions yet"; exit 0; }
 sh scripts/build.sh
+# why: jellyfin and plex send a device id made at random on first run and kept in store; replay starts with an empty store, so it cannot match their requests and their node tests cover them instead
+set --
+for dir in extensions/*/; do
+  for rec in "$dir"tests/*.json; do [ -f "$rec" ] && { set -- "$@" "$dir"; break; }; done
+done
+[ $# -eq 0 ] && { echo "no recordings to replay"; exit 0; }
 "$harness" replay "$@"
