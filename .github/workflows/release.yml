@@ -1,0 +1,48 @@
+name: release
+
+# A v* tag builds the release files (scripts/package.sh), signs the repo with the EXT_REPO_KEY secret and attaches them to the tag's
+# GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+# why: one run per tag; a second one waits rather than racing the first's uploads
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: package
+        env:
+          EXT_REPO_KEY: ${{ secrets.EXT_REPO_KEY }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          test -n "$EXT_REPO_KEY" || { echo "set the EXT_REPO_KEY secret (the repo signing key file's contents)"; exit 1; }
+          npm ci
+          key=$(mktemp)
+          printf '%s\n' "$EXT_REPO_KEY" > "$key"
+          sh scripts/package.sh "$key" "${TAG#v}"
+          rm -f "$key"
+      - name: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --notes "Release $TAG"
+          gh release upload "$TAG" release/* --clobber

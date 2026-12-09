@@ -1,0 +1,53 @@
+{
+  "title": "Frankenstein, Or, The Modern Prometheus",
+  "authors": [
+    {
+      "key": "/authors/OL25342A"
+    }
+  ],
+  "publish_date": "1869",
+  "publishers": [
+    "Sever, Francis, & Co."
+  ],
+  "covers": [
+    6085279
+  ],
+  "type": {
+    "key": "/type/edition"
+  },
+  "key": "/books/OL20510238M",
+  "works": [
+    {
+      "key": "/works/OL450063W"
+    }
+  ],
+  "identifiers": {},
+  "classifications": {},
+  "publish_places": [
+    "Boston, MA, USA",
+    "and Cambridge, MA, USA"
+  ],
+  "languages": [
+    {
+      "key": "/languages/eng"
+    }
+  ],
+  "number_of_pages": 177,
+  "ocaid": "frankensteinorm00shelgoog",
+  "oclc_numbers": [
+    "1051623253"
+  ],
+  "source_records": [
+    "marc:marc_columbia/Columbia-extract-20221130-032.mrc:201479773:1285"
+  ],
+  "latest_revision": 11,
+  "revision": 11,
+  "created": {
+    "type": "/type/datetime",
+    "value": "2008-10-27T05:50:38.445299"
+  },
+  "last_modified": {
+    "type": "/type/datetime",
+    "value": "2022-12-12T13:31:14.820816"
+  }
+}

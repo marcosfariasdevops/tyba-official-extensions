@@ -1,0 +1,495 @@
+[
+  {
+    "method": "POST",
+    "url": "http://jellyfin.test:8096/Users/AuthenticateByName",
+    "status": 200,
+    "body": {
+      "User": {
+        "Name": "tyba",
+        "ServerId": "00000000000000000000000000000000",
+        "Id": "a2e87b79f1a6428bb1c376ed4e0d04a6",
+        "HasPassword": true,
+        "HasConfiguredPassword": true,
+        "HasConfiguredEasyPassword": false,
+        "EnableAutoLogin": false,
+        "LastLoginDate": "2026-11-27T23:31:18.6360651Z",
+        "LastActivityDate": "2026-11-27T23:31:18.6360651Z",
+        "Configuration": {
+          "PlayDefaultAudioTrack": true,
+          "SubtitleLanguagePreference": "",
+          "DisplayMissingEpisodes": false,
+          "GroupedFolders": [],
+          "SubtitleMode": "Default",
+          "DisplayCollectionsView": false,
+          "EnableLocalPassword": false,
+          "OrderedViews": [],
+          "LatestItemsExcludes": [],
+          "MyMediaExcludes": [],
+          "HidePlayedInLatest": true,
+          "RememberAudioSelections": true,
+          "RememberSubtitleSelections": true,
+          "EnableNextEpisodeAutoPlay": true,
+          "CastReceiverId": "F007D354"
+        },
+        "Policy": {
+          "IsAdministrator": true,
+          "IsHidden": true,
+          "EnableCollectionManagement": false,
+          "EnableSubtitleManagement": false,
+          "EnableLyricManagement": false,
+          "IsDisabled": false,
+          "BlockedTags": [],
+          "AllowedTags": [],
+          "EnableUserPreferenceAccess": true,
+          "AccessSchedules": [],
+          "BlockUnratedItems": [],
+          "EnableRemoteControlOfOtherUsers": true,
+          "EnableSharedDeviceControl": true,
+          "EnableRemoteAccess": true,
+          "EnableLiveTvManagement": false,
+          "EnableLiveTvAccess": true,
+          "EnableMediaPlayback": true,
+          "EnableAudioPlaybackTranscoding": true,
+          "EnableVideoPlaybackTranscoding": true,
+          "EnablePlaybackRemuxing": true,
+          "ForceRemoteSourceTranscoding": false,
+          "EnableContentDeletion": true,
+          "EnableContentDeletionFromFolders": [],
+          "EnableContentDownloading": true,
+          "EnableSyncTranscoding": true,
+          "EnableMediaConversion": true,
+          "EnabledDevices": [],
+          "EnableAllDevices": true,
+          "EnabledChannels": [],
+          "EnableAllChannels": true,
+          "EnabledFolders": [],
+          "EnableAllFolders": true,
+          "InvalidLoginAttemptCount": 0,
+          "LoginAttemptsBeforeLockout": -1,
+          "MaxActiveSessions": 0,
+          "EnablePublicSharing": true,
+          "BlockedMediaFolders": [],
+          "BlockedChannels": [],
+          "RemoteClientBitrateLimit": 0,
+          "AuthenticationProviderId": "Jellyfin.Server.Implementations.Users.DefaultAuthenticationProvider",
+          "PasswordResetProviderId": "Jellyfin.Server.Implementations.Users.DefaultPasswordResetProvider",
+          "SyncPlayAccess": "CreateAndJoinGroups"
+        }
+      },
+      "SessionInfo": {
+        "PlayState": {
+          "CanSeek": false,
+          "IsPaused": false,
+          "IsMuted": false,
+          "RepeatMode": "RepeatNone",
+          "PlaybackOrder": "Default"
+        },
+        "AdditionalUsers": [],
+        "Capabilities": {
+          "PlayableMediaTypes": [],
+          "SupportedCommands": [],
+          "SupportsMediaControl": false,
+          "SupportsPersistentIdentifier": true
+        },
+        "RemoteEndPoint": "127.0.0.1",
+        "PlayableMediaTypes": [],
+        "Id": "9ead4ca6d4d79bf52e5800176772f0f2",
+        "UserId": "a2e87b79f1a6428bb1c376ed4e0d04a6",
+        "UserName": "tyba",
+        "Client": "tyba",
+        "LastActivityDate": "2026-11-27T23:31:18.6381599Z",
+        "LastPlaybackCheckIn": "0001-01-01T00:00:00.0000000Z",
+        "DeviceName": "tyba",
+        "DeviceId": "tyba-test-device",
+        "ApplicationVersion": "1.0.0",
+        "IsActive": true,
+        "SupportsMediaControl": false,
+        "SupportsRemoteControl": false,
+        "NowPlayingQueue": [],
+        "HasCustomDeviceName": false,
+        "ServerId": "00000000000000000000000000000000",
+        "SupportedCommands": []
+      },
+      "AccessToken": "TESTTOKEN",
+      "ServerId": "00000000000000000000000000000000"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://jellyfin.test:8096/Items/129db440ee6554a42e5d8f1350516bab?userId=a2e87b79f1a6428bb1c376ed4e0d04a6",
+    "status": 200,
+    "body": {
+      "Name": "Dette er en test show",
+      "OriginalTitle": "Dette er en test show",
+      "ServerId": "00000000000000000000000000000000",
+      "Id": "129db440ee6554a42e5d8f1350516bab",
+      "Etag": "5d352abd930c572d3d6bad557e019931",
+      "DateCreated": "2026-11-27T23:27:04.209795Z",
+      "DateLastMediaAdded": "2026-11-27T23:26:59.1520049Z",
+      "CanDelete": true,
+      "CanDownload": false,
+      "SortName": "dette er en test show",
+      "PremiereDate": "2024-12-30T00:00:00.0000000Z",
+      "ExternalUrls": [
+        {
+          "Name": "TMDB",
+          "Url": "https://www.themoviedb.org/tv/280993"
+        }
+      ],
+      "Path": "/media/Shows/Test Show",
+      "EnableMediaSourceDisplay": true,
+      "ChannelId": null,
+      "Taglines": [],
+      "Genres": [],
+      "CumulativeRunTimeTicks": 0,
+      "RunTimeTicks": 0,
+      "PlayAccess": "Full",
+      "ProductionYear": 2024,
+      "RemoteTrailers": [],
+      "ProviderIds": {
+        "Tmdb": "280993"
+      },
+      "IsFolder": true,
+      "ParentId": "74bd751c7ef3115682e1889039d35e20",
+      "Type": "Series",
+      "People": [],
+      "Studios": [],
+      "GenreItems": [],
+      "LocalTrailerCount": 0,
+      "UserData": {
+        "PlayedPercentage": 0,
+        "UnplayedItemCount": 2,
+        "PlaybackPositionTicks": 0,
+        "PlayCount": 0,
+        "IsFavorite": false,
+        "Played": false,
+        "Key": "129db440-ee65-54a4-2e5d-8f1350516bab",
+        "ItemId": "129db440ee6554a42e5d8f1350516bab"
+      },
+      "RecursiveItemCount": 2,
+      "ChildCount": 1,
+      "SpecialFeatureCount": 0,
+      "DisplayPreferencesId": "f63033ff6886ecc7083a696cbeced1b0",
+      "Status": "Continuing",
+      "AirDays": [],
+      "Tags": [],
+      "ImageTags": {},
+      "BackdropImageTags": [],
+      "ImageBlurHashes": {},
+      "Chapters": [],
+      "LocationType": "FileSystem",
+      "MediaType": "Unknown",
+      "EndDate": "2024-12-30T00:00:00.0000000Z",
+      "LockedFields": [],
+      "LockData": false,
+      "OriginalLanguage": "da"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://jellyfin.test:8096/Shows/129db440ee6554a42e5d8f1350516bab/Seasons?userId=a2e87b79f1a6428bb1c376ed4e0d04a6",
+    "status": 200,
+    "body": {
+      "Items": [
+        {
+          "Name": "Season 1",
+          "ServerId": "00000000000000000000000000000000",
+          "Id": "7e3598ab8b7af1873d679a7431cf36de",
+          "PremiereDate": "2024-12-30T00:00:00.0000000Z",
+          "ChannelId": null,
+          "ProductionYear": 2024,
+          "IndexNumber": 1,
+          "IsFolder": true,
+          "Type": "Season",
+          "UserData": {
+            "PlayedPercentage": 0,
+            "UnplayedItemCount": 2,
+            "PlaybackPositionTicks": 0,
+            "PlayCount": 0,
+            "IsFavorite": false,
+            "Played": false,
+            "Key": "129db440-ee65-54a4-2e5d-8f1350516bab001",
+            "ItemId": "7e3598ab8b7af1873d679a7431cf36de"
+          },
+          "SeriesName": "Dette er en test show",
+          "SeriesId": "129db440ee6554a42e5d8f1350516bab",
+          "ImageTags": {},
+          "BackdropImageTags": [],
+          "ImageBlurHashes": {},
+          "LocationType": "FileSystem",
+          "MediaType": "Unknown"
+        }
+      ],
+      "TotalRecordCount": 1,
+      "StartIndex": 0
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://jellyfin.test:8096/Shows/129db440ee6554a42e5d8f1350516bab/Episodes?userId=a2e87b79f1a6428bb1c376ed4e0d04a6&seasonId=7e3598ab8b7af1873d679a7431cf36de&startIndex=0&limit=30",
+    "status": 200,
+    "body": {
+      "Items": [
+        {
+          "Name": "Episode 1",
+          "ServerId": "00000000000000000000000000000000",
+          "Id": "58309db5f73a8c25e9ffe534f56e5071",
+          "Container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "PremiereDate": "2024-12-30T00:00:00.0000000Z",
+          "ChannelId": null,
+          "RunTimeTicks": 200000000,
+          "ProductionYear": 2024,
+          "IndexNumber": 1,
+          "ParentIndexNumber": 1,
+          "IsFolder": false,
+          "Type": "Episode",
+          "UserData": {
+            "PlaybackPositionTicks": 0,
+            "PlayCount": 0,
+            "IsFavorite": false,
+            "Played": false,
+            "Key": "129db440-ee65-54a4-2e5d-8f1350516bab001001",
+            "ItemId": "58309db5f73a8c25e9ffe534f56e5071"
+          },
+          "SeriesName": "Dette er en test show",
+          "SeriesId": "129db440ee6554a42e5d8f1350516bab",
+          "SeasonId": "7e3598ab8b7af1873d679a7431cf36de",
+          "SeasonName": "Season 1",
+          "VideoType": "VideoFile",
+          "ImageTags": {
+            "Primary": "a8b58a6967a622fde1ae6926a1c17ba5"
+          },
+          "BackdropImageTags": [],
+          "ImageBlurHashes": {
+            "Primary": {
+              "a8b58a6967a622fde1ae6926a1c17ba5": "W~K-,#xOXL*Zi%|rt7W-WVj0WCn%X8W-WqWYW.j[XSjFX7WUa}bF"
+            }
+          },
+          "LocationType": "FileSystem",
+          "MediaType": "Video"
+        },
+        {
+          "Name": "Test Show S01E02",
+          "ServerId": "00000000000000000000000000000000",
+          "Id": "93d248adc26d0230ab4cd581f805a8cf",
+          "Container": "mov,mp4,m4a,3gp,3g2,mj2",
+          "ChannelId": null,
+          "RunTimeTicks": 200000000,
+          "IndexNumber": 2,
+          "ParentIndexNumber": 1,
+          "IsFolder": false,
+          "Type": "Episode",
+          "UserData": {
+            "PlaybackPositionTicks": 0,
+            "PlayCount": 0,
+            "IsFavorite": false,
+            "Played": false,
+            "Key": "129db440-ee65-54a4-2e5d-8f1350516bab001002",
+            "ItemId": "93d248adc26d0230ab4cd581f805a8cf"
+          },
+          "SeriesName": "Dette er en test show",
+          "SeriesId": "129db440ee6554a42e5d8f1350516bab",
+          "SeasonId": "7e3598ab8b7af1873d679a7431cf36de",
+          "SeasonName": "Season 1",
+          "VideoType": "VideoFile",
+          "ImageTags": {
+            "Primary": "aa6014ae65f5cff2ee671205639a7a59"
+          },
+          "BackdropImageTags": [],
+          "ImageBlurHashes": {
+            "Primary": {
+              "aa6014ae65f5cff2ee671205639a7a59": "W~K-,#xOXL*Zi%|rt7W-WVj0WCn%X8W-WqWYW.j[XSjFX7WUa}bF"
+            }
+          },
+          "LocationType": "FileSystem",
+          "MediaType": "Video"
+        }
+      ],
+      "TotalRecordCount": 2,
+      "StartIndex": 0
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://jellyfin.test:8096/Items/87e96d2eda2afd1cbd2728bf44de2244?userId=a2e87b79f1a6428bb1c376ed4e0d04a6",
+    "status": 200,
+    "body": {
+      "Name": "Sine Album",
+      "ServerId": "00000000000000000000000000000000",
+      "Id": "87e96d2eda2afd1cbd2728bf44de2244",
+      "Etag": "f965502e8d94165fd0d4522a2ea34241",
+      "DateCreated": "2026-11-27T23:27:04.2966209Z",
+      "DateLastMediaAdded": "0001-01-01T00:00:00.0000000Z",
+      "CanDelete": true,
+      "CanDownload": false,
+      "SortName": "sine album",
+      "ExternalUrls": [],
+      "Path": "/media/Music/Tyba Tones/Sine Album",
+      "EnableMediaSourceDisplay": true,
+      "ChannelId": null,
+      "Taglines": [],
+      "Genres": [],
+      "CumulativeRunTimeTicks": 200000000,
+      "RunTimeTicks": 200000000,
+      "PlayAccess": "Full",
+      "RemoteTrailers": [],
+      "ProviderIds": {},
+      "IsFolder": true,
+      "ParentId": "ec1a194194e4f43bf5aedff73c3efab0",
+      "Type": "MusicAlbum",
+      "People": [
+        {
+          "Name": "Tyba Tones",
+          "Id": "6137cbf67d35356e82cc36d73822a789",
+          "Role": "",
+          "Type": "AlbumArtist"
+        },
+        {
+          "Name": "Tyba Tones",
+          "Id": "6137cbf67d35356e82cc36d73822a789",
+          "Role": "",
+          "Type": "Artist"
+        }
+      ],
+      "Studios": [],
+      "GenreItems": [],
+      "LocalTrailerCount": 0,
+      "UserData": {
+        "PlaybackPositionTicks": 0,
+        "PlayCount": 0,
+        "IsFavorite": false,
+        "Played": false,
+        "Key": "Tyba Tones-Sine Album",
+        "ItemId": "87e96d2eda2afd1cbd2728bf44de2244"
+      },
+      "RecursiveItemCount": 2,
+      "ChildCount": 2,
+      "SpecialFeatureCount": 0,
+      "DisplayPreferencesId": "f13d7f51d4f1f8b6fcd620855eb88c1e",
+      "Tags": [],
+      "Artists": [
+        "Tyba Tones"
+      ],
+      "ArtistItems": [
+        {
+          "Name": "Tyba Tones",
+          "Id": "ec1a194194e4f43bf5aedff73c3efab0"
+        }
+      ],
+      "AlbumArtist": "Tyba Tones",
+      "AlbumArtists": [
+        {
+          "Name": "Tyba Tones",
+          "Id": "ec1a194194e4f43bf5aedff73c3efab0"
+        }
+      ],
+      "ImageTags": {},
+      "BackdropImageTags": [],
+      "ImageBlurHashes": {},
+      "Chapters": [],
+      "LocationType": "FileSystem",
+      "MediaType": "Unknown",
+      "LockedFields": [],
+      "LockData": false
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://jellyfin.test:8096/Items?userId=a2e87b79f1a6428bb1c376ed4e0d04a6&parentId=87e96d2eda2afd1cbd2728bf44de2244&includeItemTypes=Audio&sortBy=ParentIndexNumber,IndexNumber,SortName&startIndex=0&limit=30",
+    "status": 200,
+    "body": {
+      "Items": [
+        {
+          "Name": "Tone 1",
+          "ServerId": "00000000000000000000000000000000",
+          "Id": "10691a3532e20eed42dc9cbb2eb7dc48",
+          "HasLyrics": false,
+          "Container": "mp3",
+          "PremiereDate": "0001-01-01T00:00:00.0000000Z",
+          "ChannelId": null,
+          "RunTimeTicks": 100000000,
+          "IndexNumber": 1,
+          "IsFolder": false,
+          "Type": "Audio",
+          "UserData": {
+            "PlaybackPositionTicks": 0,
+            "PlayCount": 0,
+            "IsFavorite": false,
+            "Played": false,
+            "Key": "Tyba Tones-Sine Album-0001Tone 1",
+            "ItemId": "10691a3532e20eed42dc9cbb2eb7dc48"
+          },
+          "Artists": [
+            "Tyba Tones"
+          ],
+          "ArtistItems": [
+            {
+              "Name": "Tyba Tones",
+              "Id": "ec1a194194e4f43bf5aedff73c3efab0"
+            }
+          ],
+          "Album": "Sine Album",
+          "AlbumId": "87e96d2eda2afd1cbd2728bf44de2244",
+          "AlbumArtist": "Tyba Tones",
+          "AlbumArtists": [
+            {
+              "Name": "Tyba Tones",
+              "Id": "ec1a194194e4f43bf5aedff73c3efab0"
+            }
+          ],
+          "ImageTags": {},
+          "BackdropImageTags": [],
+          "ImageBlurHashes": {},
+          "LocationType": "FileSystem",
+          "MediaType": "Audio"
+        },
+        {
+          "Name": "Tone 2",
+          "ServerId": "00000000000000000000000000000000",
+          "Id": "79c2eff20acbd5da4a66bc334ae1d7d7",
+          "HasLyrics": false,
+          "Container": "mp3",
+          "PremiereDate": "0001-01-01T00:00:00.0000000Z",
+          "ChannelId": null,
+          "RunTimeTicks": 100000000,
+          "IndexNumber": 2,
+          "IsFolder": false,
+          "Type": "Audio",
+          "UserData": {
+            "PlaybackPositionTicks": 0,
+            "PlayCount": 0,
+            "IsFavorite": false,
+            "Played": false,
+            "Key": "Tyba Tones-Sine Album-0002Tone 2",
+            "ItemId": "79c2eff20acbd5da4a66bc334ae1d7d7"
+          },
+          "Artists": [
+            "Tyba Tones"
+          ],
+          "ArtistItems": [
+            {
+              "Name": "Tyba Tones",
+              "Id": "ec1a194194e4f43bf5aedff73c3efab0"
+            }
+          ],
+          "Album": "Sine Album",
+          "AlbumId": "87e96d2eda2afd1cbd2728bf44de2244",
+          "AlbumArtist": "Tyba Tones",
+          "AlbumArtists": [
+            {
+              "Name": "Tyba Tones",
+              "Id": "ec1a194194e4f43bf5aedff73c3efab0"
+            }
+          ],
+          "ImageTags": {},
+          "BackdropImageTags": [],
+          "ImageBlurHashes": {},
+          "LocationType": "FileSystem",
+          "MediaType": "Audio"
+        }
+      ],
+      "TotalRecordCount": 2,
+      "StartIndex": 0
+    }
+  }
+]

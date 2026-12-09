@@ -1,0 +1,7 @@
+{
+  "movie": "http://jellyfin.test:8096/111ccf368c1c6f689eaa69f71e10c72e",
+  "album": "http://jellyfin.test:8096/87e96d2eda2afd1cbd2728bf44de2244",
+  "show": "http://jellyfin.test:8096/129db440ee6554a42e5d8f1350516bab",
+  "episode": "http://jellyfin.test:8096/58309db5f73a8c25e9ffe534f56e5071",
+  "track": "http://jellyfin.test:8096/10691a3532e20eed42dc9cbb2eb7dc48"
+}

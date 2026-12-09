@@ -1,0 +1,19 @@
+{
+  "id": "open-library",
+  "name": "Open Library",
+  "version": "1.0.0",
+  "minApi": "1.34.0",
+  "domains": [
+    "openlibrary.org",
+    "archive.org"
+  ],
+  "types": [
+    "book"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail"
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABtElEQVR4nO2bsUsDMRTG85/kLxC6u9zqEroVtxt0do5bBxeXg67FycFdXAShi6BbB3G1g5OLR6HgGAlcQM6TC4fp9y7vPfj27/v1ci+X5ikVUdrYQhtbaWNX2thaG+uIqm48eq9FTLa+4KU2dkMg2FB57+WQ4BNt7JpAgP+SzzKJDT8l/pgPlc80jQmPNppa3RCaxz7HX77rSfi9HDJb831at8OXBEztW+VPAGNudUO1CeELAmZQKlSza0IbQalSzdYRbQSllWLS+v5SrQiYgEoAoA2gJQDQBtBKDuD++dUdnlzCg8IA+Nruvtx8eQcPCwMQ6unlzR2dLeChYQBCVTcP8OBQAL7ePz7d7HzJF0Coq9tHd3A85wsgvCRPL675AgiFaJmkADhAyyQHINS+WiZZAKFSt0zyAFziljkKAKFStMxRAXAJWqYAGBMAtkuA9UuQbRtkuxFivRVm+zHE+nOY7YEI6yMxtoeibI/FWf8xwv6vMeoSAGgDaAkAtAG05JqcXJSUq7LML0uzvy4vAxMyMiNDUzI21wEhxyehf3CytRxyeifEj862QPAcnu4Ake34/DfwLLUI9ObxBwAAAABJRU5ErkJggg=="
+}

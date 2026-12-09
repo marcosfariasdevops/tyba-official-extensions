@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+  <id>https://www.gutenberg.org/ebooks/search.opds/?query=austen</id>
+  <updated>2026-11-30T12:00:00Z</updated>
+  <title>Project Gutenberg | Books: austen</title>
+  <subtitle>Free eBooks since 1971.</subtitle>
+  <author><name>Project Gutenberg</name><uri>https://www.gutenberg.org</uri></author>
+  <link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml" />
+  <link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/search.opds/?query=austen" />
+  <link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/" />
+  <link rel="next" title="Next Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/search.opds/?query=austen&amp;start_index=26" />
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:startIndex>1</opensearch:startIndex>
+  <entry>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <id>https://www.gutenberg.org/ebooks/search.opds/?query=austen&amp;sort_order=title</id>
+    <title>Sort Alphabetically by Title</title>
+    <link type="application/atom+xml;profile=opds-catalog" rel="subsection" href="/ebooks/search.opds/?query=austen&amp;sort_order=title" />
+  </entry>
+  <entry>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <id>https://www.gutenberg.org/ebooks/1342.opds</id>
+    <title>Pride and Prejudice</title>
+    <content type="text">Jane Austen</content>
+    <link type="application/atom+xml;profile=opds-catalog" rel="subsection" href="/ebooks/1342.opds" />
+  </entry>
+  <entry>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <id>https://www.gutenberg.org/ebooks/17797.opds</id>
+    <title>Orgueil et Pr&#233;vention (French)</title>
+    <content type="text">Jane Austen &amp; others</content>
+    <link type="application/atom+xml;profile=opds-catalog" rel="subsection" href="/ebooks/17797.opds" />
+  </entry>
+  <entry>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <id>https://www.gutenberg.org/ebooks/author/68</id>
+    <title>Austen, Jane, 1775-1817</title>
+    <link type="application/atom+xml;profile=opds-catalog" rel="subsection" href="/ebooks/author/68.opds" />
+  </entry>
+</feed>

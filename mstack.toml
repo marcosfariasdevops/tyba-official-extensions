@@ -1,0 +1,47 @@
+[project]
+default_branch = "master"
+integration_branch = "dev"
+forge = "github"
+stale_after_days = 30
+
+[checks]
+ts-check = "npx tsc"
+js-test = "node --test --test-reporter=dot \"extensions/*/tests/*.test.mjs\""
+gate = "sh scripts/check.sh"
+
+[stages.alpha]
+checks = ["ts-check", "js-test", "docs", "secrets"]
+process = { issue = "umbrella", pr = false }
+
+[stages.beta]
+checks = ["ts-check", "js-test", "gate", "imports", "no-mocks", "comments", "flags", "docs", "secrets"]
+coverage = 50.0
+process = { issue = "required", pr = true }
+
+[stages.stable]
+checks = ["ts-check", "js-test", "gate", "imports", "no-mocks", "comments", "flags", "docs", "secrets"]
+coverage = 85.0
+demote_hint = 0.4
+process = { issue = "required", pr = true, review = true }
+
+[entrypoints]
+paths = []
+
+[[module]]
+path = "**"
+stage = "alpha"
+since = "2026-11-27"
+
+[agent]
+marketplaces = { m-stack = "https://gitlab.com/project-mstack/m-stack.git", caveman = "JuliusBrussee/caveman", ponytail = "DietrichGebert/ponytail" }
+plugins = ["mstack@m-stack", "mattpocock-skills@claude-plugins-official", "caveman@caveman", "ponytail@ponytail"]
+agents = ["Explore", "test-writer", "implementer", "reviewer"]
+
+[review]
+required = "always"
+auto_merge = "low"
+sensitive = ["mstack.toml", ".github/**", "scripts/**", "sdk/**", "package.json", "package-lock.json"]
+max_lines = 400
+
+[comments]
+marker = "why:"

@@ -1,0 +1,16 @@
+{
+ "parse": {
+  "title": "Alice's Adventures in Wonderland (1866)",
+  "pageid": 581,
+  "redirects": [],
+  "text": "<div class=\"mw-content-ltr mw-parser-output\" lang=\"en\" dir=\"ltr\"><div class=\"ws-noexport\" id=\"ws-data\" style=\"speak:none\"><span id=\"ws-author\">Lewis Carroll</span><span id=\"ws-illustrator\">John Tenniel</span><span id=\"ws-article-id\">581</span><span id=\"ws-title\">Alice's Adventures in Wonderland</span><span id=\"ws-year\">1865</span></div></div>\n<div class=\"prp-pages-output\" lang=\"en\">\n<p>Alice was beginning to get very tired of sitting by her sister on the bank.</p></div></div>",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Alice&#039;s Adventures in Wonderland (1866)</span></span>",
+  "properties": {
+   "defaultsort": "Alice's Adventures in Wonderland",
+   "page_image_free": "Alice_frontispiece-937x1333.jpg",
+   "wikibase_item": "Q20872991",
+   "wikibase-badge-Q20748093": "",
+   "wikibase-badge-Q17437796": ""
+  }
+ }
+}
