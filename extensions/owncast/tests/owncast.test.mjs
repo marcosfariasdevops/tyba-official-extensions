@@ -64,6 +64,12 @@ test("a trailing slash in the setting makes no difference", async () => {
   assert.deepEqual(missed, []);
 });
 
+test("the setting is cut to its origin: path, query and trailing slash go", async () => {
+  const { x, missed } = run(ONLINE, { server: "HTTP://127.0.0.1:18080/live/?x=1" });
+  assert.equal((await x.feed(null)).items[0].id, SERVER);
+  assert.deepEqual(missed, []);
+});
+
 test("no server set, or one without http(s), is an error", async () => {
   await assert.rejects(run({}, { server: "" }).x.feed(null), /set the server address/);
   await assert.rejects(run({}, { server: "owncast.example" }).x.feed(null), /must start with http/);
@@ -122,7 +128,7 @@ test("resolveUrl claims links on the user's server only", async () => {
 });
 
 test("chat registers a guest, keeps its token and opens the ws endpoint", async () => {
-  const reg = { ["POST " + SERVER + "/api/chat/register"]: [200, { ...fixture("register"), accessToken: "a+b/c=" }] };
+  const reg = { ["POST " + SERVER + "/api/chat/register"]: [200, { ...fixture("register"), accessToken: "a+b/c=" }], ["GET " + SERVER + "/api/chat?accessToken=a%2Bb%2Fc%3D"]: [200, fixture("chat-history")] };
   const a = run({ ...ONLINE, ...reg });
   const ep = await a.x.chat(SERVER);
   assert.deepEqual(a.missed, []);
@@ -132,7 +138,15 @@ test("chat registers a guest, keeps its token and opens the ws endpoint", async 
   const b = run({ ...ONLINE, ["GET " + SERVER + "/api/chat?accessToken=a%2Bb%2Fc%3D"]: [200, fixture("chat-history")] }, { saved: { ["chatToken:" + SERVER]: "a+b/c=" } });
   assert.equal((await b.x.chat(SERVER)).url, ep.url);
   assert.deepEqual(b.missed, []);
-  // one it rejects (401) is replaced
+  // one it rejects (401 or 403) is replaced
+  const d = run({ ...ONLINE, ...reg, ["GET " + SERVER + "/api/chat?accessToken=old"]: [403, "forbidden"] }, { saved: { ["chatToken:" + SERVER]: "old" } });
+  assert.equal((await d.x.chat(SERVER)).url, ep.url);
+  // any other status is an error and makes no new guest
+  const e = run({ ...ONLINE, ...reg, ["GET " + SERVER + "/api/chat?accessToken=old"]: [500, ""] }, { saved: { ["chatToken:" + SERVER]: "old" } });
+  await assert.rejects(e.x.chat(SERVER), /answered 500/);
+  assert.equal(e.kv["chatToken:" + SERVER], "old");
+  assert.ok(!e.log.some((l) => l.key.startsWith("POST")));
+  // (401 case)
   const c = run({ ...ONLINE, ...reg, ["GET " + SERVER + "/api/chat?accessToken=old"]: [401, "unauthorized"] }, { saved: { ["chatToken:" + SERVER]: "old" } });
   assert.equal((await c.x.chat(SERVER)).url, ep.url);
 });
@@ -182,4 +196,30 @@ test("chatParse ignores join messages, garbage and empty bodies, and reads sever
   const b = await x.chatParse(["not json", JSON.stringify({ type: "USER_JOINED", id: "j" }), chatLine("1", "<p>one</p>") + "\n" + chatLine("2", "<p>two &#39;x&#39;</p>"), chatLine("3", "<p></p>")]);
   assert.deepEqual(b.messages.map((m) => [m.id, m.parts]), [["1", [{ text: "one" }]], ["2", [{ text: "two 'x'" }]]]);
   assert.deepEqual(b.reply, []);
+});
+
+test("an nsfw server is hidden from the feed and refused by detail, streams and chat", async () => {
+  const nsfw = { ...ONLINE, ["GET " + SERVER + "/api/config"]: [200, { ...fixture("config"), nsfw: true }] };
+  const { x } = run(nsfw);
+  assert.deepEqual((await x.feed(null)).items, []);
+  assert.deepEqual((await x.tabItems(SERVER, "live", null)).items, []);
+  await assert.rejects(x.detail(SERVER), /nsfw/);
+  await assert.rejects(x.streams(SERVER), /nsfw/);
+  await assert.rejects(x.chat(SERVER), /nsfw/);
+});
+
+test("chat hands the history to the first chatParse, once, before the live frames", async () => {
+  const { x } = run({ ...ONLINE, ["POST " + SERVER + "/api/chat/register"]: [200, fixture("register")], ["GET " + SERVER + "/api/chat?accessToken=TOKEN"]: [200, fixture("chat-history")] });
+  await x.chat(SERVER);
+  const hist = fixture("chat-history");
+  const first = await x.chatParse(["not json"]);
+  assert.deepEqual(first.messages.map((m) => m.id), hist.map((h) => h.id));
+  assert.deepEqual((await x.chatParse(["not json"])).messages, []);
+});
+
+test("a chat message with no user falls back to the author guest", async () => {
+  const { x } = run({});
+  const line = (id, user) => JSON.stringify({ type: "CHAT", id, body: "<p>hi</p>", timestamp: "2026-12-09T16:50:15Z", user });
+  const b = await x.chatParse([line("a", null), line("b", {}), line("c", { displayName: "ann" })]);
+  assert.deepEqual(b.messages.map((m) => m.author), ["guest", "guest", "ann"]);
 });

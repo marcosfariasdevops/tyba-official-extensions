@@ -10,10 +10,16 @@ interface OcFrame { type?: string; id?: string; timestamp?: string; body?: strin
 
 // why: one Owncast server is one channel, so its address is the only id; read afresh each call so a changed address takes effect at once. There is no default server.
 function server(): string {
-  const s = settings.get("server")?.trim().replace(/\/+$/, "");
+  const s = settings.get("server")?.trim();
   if (!s) throw new Error("Owncast: set the server address in this extension's settings");
-  if (!/^https?:\/\/[^/]/i.test(s)) throw new Error(`Owncast: the server address must start with http:// or https://, got ${s}`);
-  return s;
+  // why: the sandbox declares no URL class, so the origin (scheme, host, port) is cut out by hand; Owncast serves its API from the site root, so a path or query in the setting is dropped
+  const m = /^(https?):\/\/([^/?#\s]+)/i.exec(s);
+  if (!m) throw new Error(`Owncast: the server address must start with http:// or https://, got ${s}`);
+  return `${m[1].toLowerCase()}://${m[2].toLowerCase()}`;
+}
+// why: like PeerTube, a server that marks itself nsfw is not served: the feed hides it and every other call refuses it
+function safe(c: OcConfig) {
+  if (c.nsfw === true) throw new Error("Owncast: this server is marked nsfw, so it is not served");
 }
 function own(base: string, id: string) {
   if (id !== base) throw new Error(`Owncast: ${id} is not ${base}, the server in the settings`);
@@ -53,7 +59,7 @@ const feeds = async () => FEED;
 async function feed(_cursor: string | null): Promise<Page<Item>> {
   const base = server();
   const [s, c] = await both(base);
-  return { items: [toItem(base, s, c)], nextCursor: null };
+  return { items: c.nsfw === true ? [] : [toItem(base, s, c)], nextCursor: null };
 }
 
 async function creator(id: string): Promise<Creator> {
@@ -73,6 +79,7 @@ async function detail(id: string): Promise<Detail> {
   const base = server();
   own(base, id);
   const [s, c] = await both(base);
+  safe(c);
   const lines = [c.summary ?? "", c.tags?.length ? `Tags: ${c.tags.join(", ")}` : "", s.online ? "" : "This stream is offline."].filter(Boolean);
   return {
     item: toItem(base, s, c),
@@ -85,7 +92,8 @@ async function detail(id: string): Promise<Detail> {
 async function streams(id: string): Promise<Streams> {
   const base = server();
   own(base, id);
-  const s = await call<OcStatus>(base, "/api/status");
+  const [s, c] = await both(base);
+  safe(c);
   // why: the playlist URL answers even while the stream is off, so /api/status decides
   if (!s.online) throw new Error("Owncast: this stream is offline");
   return { streams: [{ url: base + "/hls/stream.m3u8", kind: "hls", mimeType: "application/vnd.apple.mpegurl" }], live: true, playerHeaders: { "User-Agent": USER_AGENT } };
@@ -105,6 +113,7 @@ async function resolveUrl(url: string): Promise<UrlTarget | null> {
 }
 
 // Chat (Owncast ws API): register a guest, then open /ws?accessToken=...
+let pending: string[] = [];
 const tokenKey = (base: string) => `chatToken:${base}`;
 async function chatToken(base: string): Promise<string> {
   const saved = store.get(tokenKey(base));
@@ -112,6 +121,8 @@ async function chatToken(base: string): Promise<string> {
     // why: /api/chat answers 401 for a token the server no longer knows (a reset server), and then a new guest is made
     const r = await http.fetch(`${base}/api/chat?accessToken=${encodeURIComponent(saved)}`, { headers: { "User-Agent": USER_AGENT } });
     if (r.status >= 200 && r.status < 300) return saved;
+    // why: only 401 and 403 mean the server no longer knows the token; any other status is a server problem and must not create a guest
+    if (r.status !== 401 && r.status !== 403) throw new Error(`Owncast: ${base}/api/chat answered ${r.status}`);
   }
   const reg = await call<{ accessToken: string }>(base, "/api/chat/register", { method: "POST" });
   store.set(tokenKey(base), reg.accessToken);
@@ -122,10 +133,17 @@ async function chat(id: string): Promise<ChatEndpoint> {
   const base = server();
   own(base, id);
   const c = await call<OcConfig>(base, "/api/config");
+  safe(c);
   if (c.chatDisabled) return { unavailable: "Chat is turned off on this Owncast server" };
   // why: a server that wants a sign-in (IndieAuth) for chat cannot be joined as a guest
   if (c.chatRequireAuthentication) return { unavailable: "This Owncast server requires a sign-in to chat" };
   const token = await chatToken(base);
+  // why: the host runs one runtime per chat session, so the history read here is handed to the first chatParse call
+  try {
+    pending = (await call<OcFrame[]>(base, `/api/chat?accessToken=${encodeURIComponent(token)}`)).map((f) => JSON.stringify(f));
+  } catch {
+    pending = [];
+  }
   return { url: base.replace(/^http/i, "ws") + "/ws?accessToken=" + encodeURIComponent(token) };
 }
 
@@ -172,7 +190,9 @@ async function chatParse(frames: string[]): Promise<ChatBatch> {
   const base = server();
   const messages: ChatMessage[] = [];
   const reply: string[] = [];
-  for (const frame of frames) {
+  const history = pending;
+  pending = [];
+  for (const frame of [...history, ...frames]) {
     // why: Owncast may put several JSON messages in one frame, one per line
     for (const line of frame.split("\n")) {
       if (!line.trim()) continue;
