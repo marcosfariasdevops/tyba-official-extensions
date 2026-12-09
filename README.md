@@ -28,7 +28,7 @@ Only two kinds of source:
 1. **Servers you run with your own content**: Jellyfin, Plex, Subsonic-family music servers, Audiobookshelf, OPDS catalogs (Calibre-Web, Komga, Kavita) and the like. The extension holds no content and points at no host of its own; you add your server.
 2. **Public-domain or openly licensed media** from the publisher's own API or feed: Project Gutenberg, LibriVox, the public-domain collections of the Internet Archive and so on. When a source mixes licences, the extension filters to the open ones and its page says how.
 
-No extension scrapes a commercial site, works around a paywall, DRM or sign-in, or ignores a source's terms for automated clients. Anything else belongs in a third-party repo such as `tyba-extensions`. [`docs/research/sources.md`](docs/research/sources.md) surveys the candidates and their terms.
+No extension scrapes a commercial site, works around a paywall, DRM or sign-in, or ignores a source's terms for automated clients. [`docs/research/sources.md`](docs/research/sources.md) surveys the candidates and their terms.
 
 > [!NOTE]
 > Public domain means public domain in the USA for most of these sources. Check the law where you are before you share what you download.
