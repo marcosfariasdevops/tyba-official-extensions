@@ -93,9 +93,17 @@ test("a refused API key on a server without apiKeyAuthentication says so", async
   assert.ok(log.some((u) => u.pathname.endsWith("getOpenSubsonicExtensions")));
 });
 
+test("gonic answers an API key with error 10; the hint is the same", async () => {
+  const { x } = run({
+    cfg: { server: SERVER, username: "", secret: "KEY" },
+    answers: { "getAlbumList2:newest": { status: "failed", type: "gonic", error: { code: 10, message: 'please provide a "u" parameter' } }, getOpenSubsonicExtensions: { status: "ok", openSubsonicExtensions: [] } },
+  });
+  await assert.rejects(x.feed(null, "newest"), /no API key sign-in/);
+});
+
 test("a refused API key on a server with apiKeyAuthentication is the key's fault", async () => {
   const { x } = run({ cfg: { server: SERVER, username: "", secret: "KEY" }, answers: { "getAlbumList2:newest": { status: "failed", error: { code: 44 } } } });
-  await assert.rejects(x.feed(null, "newest"), /refused the API key/);
+  await assert.rejects(x.feed(null, "newest"), /refused the API key: enter a user name, or paste a valid API key/);
 });
 
 test("something that is not a Subsonic server is reported as such", async () => {
@@ -122,7 +130,7 @@ test("the newest feed lists albums as series cards with the server in the id", a
   assert.equal(a.title, "Test Album");
   assert.deepEqual(a.creator, { id: id(ID.artist), name: "Test Artist" });
   assert.equal(a.publishedAtMillis, Date.parse("2026-12-09T16:40:53.958920163Z"));
-  assert.equal(p.nextCursor, null);
+  assert.equal(p.nextCursor, "1");
 });
 
 test("recent and random feeds ask for their list type; random has no second page", async () => {
@@ -142,6 +150,33 @@ test("a full page has a next cursor that becomes the offset", async () => {
   assert.equal(p.nextCursor, "30");
   await x.feed(p.nextCursor, "newest");
   assert.equal(log[1].searchParams.get("offset"), "30");
+});
+
+test("a short page does not end the list, an empty one does (a server may cap the page)", async () => {
+  const album = fx["getAlbumList2:newest"].albumList2.album[0];
+  const some = { status: "ok", albumList2: { album: [album, album] } };
+  const { x } = run({ answers: { "getAlbumList2:newest": some } });
+  assert.equal((await x.feed(null, "newest")).nextCursor, "2");
+  const none = run({ answers: { "getAlbumList2:newest": { status: "ok", albumList2: {} } } });
+  assert.equal((await none.x.feed("2", "newest")).nextCursor, null);
+});
+
+test("search pages albums and songs by what came back", async () => {
+  const { x, log } = run();
+  const p = await x.search("tone", null);
+  assert.equal(p.nextCursor, "0:3");
+  await x.search("tone", p.nextCursor);
+  assert.equal(log[1].searchParams.get("albumOffset"), "0");
+  assert.equal(log[1].searchParams.get("songOffset"), "3");
+});
+
+test("links go to Navidrome's own pages, and to the server address elsewhere", async () => {
+  const nd = run();
+  const p = await nd.x.feed(null, "newest");
+  assert.equal(p.items[0].url, `${SERVER}/app/#/album/${ID.album}/show`);
+  assert.equal((await nd.x.creator(id(ID.artist))).url, `${SERVER}/app/#/artist/${ID.artist}/show`);
+  const other = run({ answers: { "getAlbumList2:newest": { ...fx["getAlbumList2:newest"], type: "gonic" } } });
+  assert.equal((await other.x.feed(null, "newest")).items[0].url, SERVER);
 });
 
 test("the starred feed has albums, then songs with their album as entry", async () => {
@@ -165,7 +200,6 @@ test("search3 asks for albums and songs, no artists", async () => {
   assert.equal(q.get("songCount"), "30");
   assert.equal(p.items.length, fx.search3.searchResult3.song.length + (fx.search3.searchResult3.album?.length ?? 0));
   assert.ok(p.items.every((i) => i.type === "music"));
-  assert.equal(p.nextCursor, null);
 });
 
 test("search with no hit is an empty page", async () => {

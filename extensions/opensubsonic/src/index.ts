@@ -41,6 +41,7 @@ interface SsAlbum {
 interface SsArtist { id: string; name: string; coverArt?: string; artistImageUrl?: string; album?: SsAlbum[] }
 interface Reply {
   status: string;
+  type?: string;
   error?: { code: number; message?: string };
   openSubsonicExtensions?: { name: string }[];
   albumList2?: { album?: SsAlbum[] };
@@ -99,12 +100,13 @@ const ERRORS: Record<number, string> = {
 
 async function failure(c: Config, endpoint: string, code: number, message?: string): Promise<Error> {
   let hint = ERRORS[code] ?? message ?? "error";
+  if (!c.username && (code === 10 || code === 40 || code === 44)) hint = "the server refused the API key: enter a user name, or paste a valid API key";
   // why: getOpenSubsonicExtensions tells an old server without API keys apart from a wrong key
-  if (!c.username && code >= 40 && code <= 44) {
+  if (!c.username && (code === 10 || (code >= 40 && code <= 44))) {
     try {
       const r = await http.get(url(c, "getOpenSubsonicExtensions"));
       const names = (JSON.parse(r.body)["subsonic-response"] as Reply).openSubsonicExtensions?.map((e) => e.name) ?? [];
-      if (!names.includes("apiKeyAuthentication")) hint = "this server has no API key sign-in: enter your user name and password instead";
+      if (!names.includes("apiKeyAuthentication")) hint = "this server has no API key sign-in: enter a user name and password instead";
     } catch {
       // why: the hint is a courtesy, the original error stands
     }
@@ -121,6 +123,7 @@ async function call(c: Config, endpoint: string, params: Record<string, string |
   } catch {
     throw new Error(`OpenSubsonic ${endpoint}: the server did not answer with JSON; is the address a Subsonic server?`);
   }
+  serverType = reply?.type ?? serverType;
   if (!reply || reply.status !== "ok") throw await failure(c, endpoint, reply?.error?.code ?? 0, reply?.error?.message);
   return reply;
 }
@@ -134,8 +137,9 @@ function rawId(c: Config, id: string): string {
   return id.slice(i + 1);
 }
 
-// why: Subsonic has no web page per item; the server's own address with the id as fragment is the nearest stable link
-const webUrl = (c: Config, raw: string) => `${c.server}/#${raw}`;
+// why: every answer names the server software; Navidrome's web UI has a page for an album and an artist, any other server has no web page per item, so its link is the server's address
+let serverType = "";
+const webUrl = (c: Config, kind: "album" | "artist", raw?: string) => (serverType === "navidrome" && raw ? `${c.server}/app/#/${kind}/${raw}/show` : c.server);
 
 // why: getCoverArt wants credentials like every other call, so the cover URL carries them (the same token every time, so it caches)
 const cover = (c: Config, id?: string) => (id ? url(c, "getCoverArt", { id, size: 480 }) : null);
@@ -154,7 +158,7 @@ function toSong(c: Config, s: SsSong, withEntry = false): Item {
     type: "music",
     kind: "media",
     title: s.title,
-    url: webUrl(c, s.id),
+    url: webUrl(c, "album", s.albumId),
     creator: creatorOf(c, s),
     thumbnail: cover(c, s.coverArt),
     durationSeconds: s.duration ?? null,
@@ -170,7 +174,7 @@ function toAlbum(c: Config, a: SsAlbum): Item {
     type: "music",
     kind: "series",
     title: a.name ?? a.title ?? "",
-    url: webUrl(c, a.id),
+    url: webUrl(c, "album", a.id),
     creator: creatorOf(c, a),
     thumbnail: cover(c, a.coverArt),
     durationSeconds: null,
@@ -201,17 +205,18 @@ async function feed(cursor: string | null, section?: string | null): Promise<Pag
   const start = cursor ? Number(cursor) : 0;
   const albums = (await call(c, "getAlbumList2", { type: id, size: PAGE, offset: start })).albumList2?.album ?? [];
   // why: the server draws a new random list on every request, so a second page would repeat the first
-  return { items: albums.map((a) => toAlbum(c, a)), nextCursor: id !== "random" && albums.length === PAGE ? String(start + PAGE) : null };
+  // why: a server may cap the page below the size asked for (Ampache does), so only an empty page ends the list
+  return { items: albums.map((a) => toAlbum(c, a)), nextCursor: id !== "random" && albums.length > 0 ? String(start + albums.length) : null };
 }
 
 async function search(query: string, cursor: string | null): Promise<Page<Item>> {
   const c = config();
-  const start = cursor ? Number(cursor) : 0;
-  const r = (await call(c, "search3", { query, artistCount: 0, albumCount: PAGE, albumOffset: start, songCount: PAGE, songOffset: start })).searchResult3;
+  // why: albums and songs page separately, and a server may return fewer than asked, so the cursor holds both offsets and only two empty lists end the search
+  const [ao, so] = (cursor ?? "0:0").split(":").map(Number);
+  const r = (await call(c, "search3", { query, artistCount: 0, albumCount: PAGE, albumOffset: ao, songCount: PAGE, songOffset: so })).searchResult3;
   const albums = r?.album ?? [];
-  const found = songs(r?.song);
-  const more = albums.length === PAGE || (r?.song ?? []).length === PAGE;
-  return { items: [...albums.map((a) => toAlbum(c, a)), ...found.map((s) => toSong(c, s, true))], nextCursor: more ? String(start + PAGE) : null };
+  const raw = r?.song ?? [];
+  return { items: [...albums.map((a) => toAlbum(c, a)), ...songs(raw).map((s) => toSong(c, s, true))], nextCursor: albums.length + raw.length > 0 ? `${ao + albums.length}:${so + raw.length}` : null };
 }
 
 async function detail(id: string): Promise<Detail> {
@@ -230,7 +235,7 @@ async function series(id: string): Promise<Series> {
   return {
     id,
     title: a.name ?? a.title ?? "",
-    url: webUrl(c, a.id),
+    url: webUrl(c, "album", a.id),
     poster,
     genres: a.genre ? [a.genre] : [],
     year: a.year ?? null,
@@ -263,7 +268,7 @@ async function creator(id: string): Promise<Creator> {
   } catch {
     bio = null;
   }
-  return { id, name: a.name, url: webUrl(c, raw), avatar: cover(c, a.coverArt) ?? a.artistImageUrl ?? null, description: bio };
+  return { id, name: a.name, url: webUrl(c, "artist", raw), avatar: cover(c, a.coverArt) ?? a.artistImageUrl ?? null, description: bio };
 }
 
 async function uploads(creatorId: string, cursor: string | null): Promise<Page<Item>> {
