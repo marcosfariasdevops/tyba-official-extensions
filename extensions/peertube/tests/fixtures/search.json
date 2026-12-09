@@ -1,0 +1,176 @@
+{
+  "total": 4,
+  "data": [
+    {
+      "id": 56084,
+      "uuid": "4c098163-01a0-4f7f-8cbd-db2d0a3e3616",
+      "shortUUID": "aozUtxcJD8P5kcpjDqnqES",
+      "url": "https://framatube.org/videos/watch/4c098163-01a0-4f7f-8cbd-db2d0a3e3616",
+      "name": "Making a libre movie only with libre software",
+      "category": {
+        "id": 14,
+        "label": "Activism"
+      },
+      "licence": {
+        "id": 2,
+        "label": "Attribution - Share Alike"
+      },
+      "language": {
+        "id": "en",
+        "label": "English"
+      },
+      "nsfw": false,
+      "truncatedDescription": "I made a movie called \"Moria's Race\" ( an action film about racing-obsessed little children ). It took me 3 and a half years for only about 28 minutes of stuff. But I did it using free software only ( avoided the temptation of rendering on the GPU...",
+      "isLocal": true,
+      "duration": 2601,
+      "views": 218,
+      "thumbnailPath": "/lazy-static/thumbnails/29f0e1d2-7f31-4024-9d12-2d8ee3e3ff47.jpg",
+      "publishedAt": "2024-06-25T15:26:36.430Z",
+      "isLive": false,
+      "account": {
+        "name": "fsf",
+        "displayName": "Free Software Foundation",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 333,
+        "name": "fsf_channel",
+        "displayName": "Free Software Foundation channel",
+        "url": "https://framatube.org/video-channels/fsf_channel",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/eac9ff65-d761-4cfe-8cf9-c0442b0063e6.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/97965f9f-59d4-4a18-b636-eb5bff79011e.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/4fe3361c-707b-4191-bf0b-8eae7beb1b40.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/df4418cc-72b9-4e19-8d29-1ae47746cac9.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 1717,
+      "uuid": "9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "shortUUID": "kkGMgK9ZtnKfYAgnEtQxbv",
+      "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+      "name": "What is PeerTube?",
+      "category": {
+        "id": 15,
+        "label": "Science & Technology"
+      },
+      "licence": {
+        "id": 2,
+        "label": "Attribution - Share Alike"
+      },
+      "language": {
+        "id": "en",
+        "label": "English"
+      },
+      "nsfw": false,
+      "truncatedDescription": "**[Want to help to translate this video?](https://weblate.framasoft.org/projects/what-is-peertube-video/)**\r\n\r\n**Take back the control of your videos! [#JoinPeertube](https://joinpeertube.org)**\r\n*A decentralized video hosting network, based on fr...",
+      "isLocal": true,
+      "duration": 113,
+      "views": 149515,
+      "thumbnailPath": "/lazy-static/thumbnails/2463a64d-561c-4442-9a76-15337b58a4b2.jpg",
+      "publishedAt": "2018-10-01T10:52:46.396Z",
+      "isLive": false,
+      "account": {
+        "name": "framasoft",
+        "displayName": "Framasoft",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 2215,
+        "name": "joinpeertube",
+        "displayName": "A propos de PeerTube",
+        "url": "https://framatube.org/video-channels/joinpeertube",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/0e469ff4-7f66-4049-8d1f-bbba685e687c.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/bd34fd62-ec54-497e-9ca5-1e9338863e36.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/161034bf-39d8-4977-bdb7-0f6441d95f0f.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/bbb06ded-172a-41b8-b409-f3968fcf8522.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 1462,
+      "uuid": "9db9f3f1-9b54-44ed-9e91-461d262d2205",
+      "shortUUID": "ktDGTRNCF9dyrUGy97V7gx",
+      "url": "https://framatube.org/videos/watch/9db9f3f1-9b54-44ed-9e91-461d262d2205",
+      "name": "What is PeerTube ? (sous-titres Français)",
+      "category": {
+        "id": 15,
+        "label": "Science & Technology"
+      },
+      "licence": {
+        "id": 2,
+        "label": "Attribution - Share Alike"
+      },
+      "language": {
+        "id": "fr",
+        "label": "French"
+      },
+      "nsfw": false,
+      "truncatedDescription": "**Reprenez le contrôle de vos vidéos ! [#JoinPeertube](https://joinpeertube.org)**\r\n\r\n[Finançons ensemble la v1 de PeerTube](https://www.kisskissbankbank.com/fr/projects/peertube-a-free-and-federated-video-platform). Aidez-nous à concrétiser cette...",
+      "isLocal": true,
+      "duration": 113,
+      "views": 14725,
+      "thumbnailPath": "/lazy-static/thumbnails/8ecfcb98-278b-4d5c-b230-64a17c559e3e.jpg",
+      "publishedAt": "2018-05-24T13:22:24.812Z",
+      "isLive": false,
+      "account": {
+        "name": "framasoft",
+        "displayName": "Framasoft",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 2215,
+        "name": "joinpeertube",
+        "displayName": "A propos de PeerTube",
+        "url": "https://framatube.org/video-channels/joinpeertube",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/0e469ff4-7f66-4049-8d1f-bbba685e687c.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/bd34fd62-ec54-497e-9ca5-1e9338863e36.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/161034bf-39d8-4977-bdb7-0f6441d95f0f.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/bbb06ded-172a-41b8-b409-f3968fcf8522.png"
+          }
+        ]
+      }
+    }
+  ]
+}

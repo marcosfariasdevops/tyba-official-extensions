@@ -1,0 +1,118 @@
+{
+  "id": 75650,
+  "uuid": "1f73af74-ab83-4f76-ab9a-e6efa4e213ab",
+  "shortUUID": "4Tg9KUhgBQSYB383W7VUKV",
+  "url": "https://framatube.org/videos/watch/1f73af74-ab83-4f76-ab9a-e6efa4e213ab",
+  "name": "Bruce Schneier introduces FSF EncryptFest",
+  "category": {
+    "id": 14,
+    "label": "Activism"
+  },
+  "licence": {
+    "id": 1,
+    "label": "Attribution"
+  },
+  "language": {
+    "id": "en",
+    "label": "English"
+  },
+  "nsfw": false,
+  "truncatedDescription": "Video introducing FSF's EncryptFest on October 25, 2026.",
+  "isLocal": true,
+  "duration": 119,
+  "views": 477,
+  "thumbnailPath": "/lazy-static/thumbnails/0db943ad-2c3c-4526-975d-c4853fd27183.jpg",
+  "publishedAt": "2026-10-28T19:28:59.546Z",
+  "isLive": false,
+  "account": {
+    "name": "fsf",
+    "displayName": "Free Software Foundation",
+    "host": "framatube.org"
+  },
+  "channel": {
+    "id": 333,
+    "name": "fsf_channel",
+    "displayName": "Free Software Foundation channel",
+    "url": "https://framatube.org/video-channels/fsf_channel",
+    "host": "framatube.org",
+    "avatars": [
+      {
+        "width": 1500,
+        "fileUrl": "https://framatube.org/lazy-static/avatars/eac9ff65-d761-4cfe-8cf9-c0442b0063e6.png"
+      },
+      {
+        "width": 600,
+        "fileUrl": "https://framatube.org/lazy-static/avatars/97965f9f-59d4-4a18-b636-eb5bff79011e.png"
+      },
+      {
+        "width": 120,
+        "fileUrl": "https://framatube.org/lazy-static/avatars/4fe3361c-707b-4191-bf0b-8eae7beb1b40.png"
+      },
+      {
+        "width": 48,
+        "fileUrl": "https://framatube.org/lazy-static/avatars/df4418cc-72b9-4e19-8d29-1ae47746cac9.png"
+      }
+    ]
+  },
+  "description": "Video introducing FSF's EncryptFest on October 25, 2026.",
+  "tags": [],
+  "support": "[Join the FSF as an associate member](https://my.fsf.org/join?pk_campaign=Peertube&pk_source=animation)\r\n[Donate to help create more resources like these](https://my.fsf.org/donate?pk_campaign=Peertube&pk_source=animation)",
+  "state": {
+    "id": 1,
+    "label": "Published"
+  },
+  "streamingPlaylists": [
+    {
+      "type": 1,
+      "playlistUrl": "https://framatube.org/static/streaming-playlists/hls/1f73af74-ab83-4f76-ab9a-e6efa4e213ab/6bea2469-2848-426f-ac23-9821d650938d-master.m3u8",
+      "files": [
+        {
+          "resolution": {
+            "id": 360,
+            "label": "360p"
+          },
+          "width": 640,
+          "height": 360,
+          "size": 7436253,
+          "fps": 25,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/1f73af74-ab83-4f76-ab9a-e6efa4e213ab/cc17782f-e3b6-4972-bbfe-cacacc73fa01-360-fragmented.mp4"
+        },
+        {
+          "resolution": {
+            "id": 240,
+            "label": "240p"
+          },
+          "width": 426,
+          "height": 240,
+          "size": 3860001,
+          "fps": 25,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/1f73af74-ab83-4f76-ab9a-e6efa4e213ab/760857eb-a19e-4754-9fb2-3c54b8de49ec-240-fragmented.mp4"
+        },
+        {
+          "resolution": {
+            "id": 0,
+            "label": "Audio only"
+          },
+          "width": 0,
+          "height": 0,
+          "size": 1858397,
+          "fps": 0,
+          "fileUrl": "https://framatube.org/static/streaming-playlists/hls/1f73af74-ab83-4f76-ab9a-e6efa4e213ab/23567725-1347-4938-b9bf-f3b4cde0daf7-0-fragmented.mp4"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "resolution": {
+        "id": 0,
+        "label": "Audio only"
+      },
+      "width": 0,
+      "height": 0,
+      "size": 3429211,
+      "fps": 0,
+      "fileUrl": "https://framatube.org/static/web-videos/6eef5ec6-0dc6-448c-aef1-3d88cb5c91a8-0.mp4"
+    }
+  ]
+}

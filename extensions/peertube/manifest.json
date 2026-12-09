@@ -1,0 +1,25 @@
+{
+  "id": "peertube",
+  "name": "PeerTube",
+  "version": "1.0.0",
+  "minApi": "1.33.0",
+  "domains": [],
+  "userDomains": true,
+  "capabilities": [
+    "search",
+    "feed",
+    "creator",
+    "detail",
+    "streams",
+    "live"
+  ],
+  "settings": [
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Instance address",
+      "hint": "https://peertube.example.org"
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABsklEQVR4nO2bvU7DMBSF/QJ+A96gS2emzExdu2X0ysTAihjphPoOrLCiDjxAWZmq7kjB0PIjfowsxRIKQbEi3HPje6909nO+xrmO66tURFmjC2v0zBq9sEZX1mhHVFXt0XstYrJ1BS+t0SsCwfrKey/7BB9bo5cEAvyXfJZxbPgJ8ce8r3ymSUx4tNHUaodQP/Y5/vJtT8Lv5ZDZmu/Sshm+JGBq1yp/Ahhyq+urVQhfEDCDUqHqXRPaCEozVW8d0UZQWigmre8vVYqACagEANoAWgIAbQCt5ADeby/d0/EIHhQGwNfX84N7uTiCh4UBCPVxd+M2J/vw0DAAoV6vTuHBoQB8fd6v3fbsgC+AUG/X5+7xcI8vgPCS3M6nfAGEQrRMUgAcoGWSAxBqVy2TLIBQqVsmeQAuccscBIBQKVrmoAC4BC1TAAwJANslwPolyLYNst0Isd4Ks/0YYv05zPZAhPWRGNtDUbbH4qz/GGH/1xh1CQC0AbQEANoAWnJNTi5KylVZ5pel2V+Xl4EJGZmRoSkZm2uBkOOT0D042VgOOb0T4kdnGyB4Dk+3gMh2fP4bzEDXNXQyp8gAAAAASUVORK5CYII="
+}
