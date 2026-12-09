@@ -12,6 +12,7 @@
 - Standard Ebooks, Wikisource, Internet Archive and Open Library have harness recordings (search or feed, detail, book; recorded 2026-11-30 with a 1.34.0 harness). The harness beside the main checkout must be built from a tyba with API 1.34.0 for `sh scripts/check.sh` to replay them (or set `TYBA_HARNESS`). Standard Ebooks' patron calls are not recorded.
 - Jellyfin extension (#3): feeds, search, series, detail, streams, subtitles, live TV channels, resolveUrl; 21 node tests on recordings from Jellyfin 12.4.0. Needs API 1.33.0 (tyba ADR 0121).
 - Plex (`extensions/plex`, #4): libraries, continue watching, search, series (seasons, albums), detail, direct and HLS streams, sidecar subtitles. Tested offline against answers recorded from a real unclaimed Plex Media Server; plex.tv discovery is tested with hand-written answers. Needs tyba API 1.33.0 (settings `server`, `secret`, ADR 0121).
+- OPDS (`opds`, #33): your own OPDS 1.x/2.0 catalog: navigation feeds, series cards, search, EPUB books, comics by OPDS-PSE. Node tests and harness recordings from a throwaway Komga and Calibre-Web; Kavita and Stump untested, thumbnails behind HTTP Basic may not load (see its page).
 - `docs/research/sources.md`: the survey of self-hosted servers and public-domain sources, with a roadmap.
 
 ## Not yet
@@ -20,5 +21,4 @@
 - Plex: not yet run in the app, not played against a signed-in server, plex.tv discovery never run live, `/hubs/continueWatching/items` and the MP3 transcode checked only on the unclaimed server.
 - Jellyfin: not yet run in the app; live TV streaming is untested (no tuner on the test server); no harness recordings, because the random device id cannot be replayed.
 - Harness recordings of Project Gutenberg's search, feed and detail (record them once gutenberg.org is back up).
-- Generic OPDS catalogs.
 - Wikisource: WS Export builds the EPUB on request, so a large work can take tens of seconds; the host's download timeout may cut it off (not yet seen in the app).
