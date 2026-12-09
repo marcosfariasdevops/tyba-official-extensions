@@ -1,6 +1,6 @@
 # Jellyfin
 
-Code: [`extensions/jellyfin`](../../extensions/jellyfin). Needs tyba API 1.33.0 or later.
+Code: [`extensions/jellyfin`](../../extensions/jellyfin).
 
 Serves the user's own [Jellyfin](https://jellyfin.org) server; it holds no content and points at no host of its own. Needs tyba API 1.33.0 (ADR 0121: `server`, `text` and `secret` settings; saving the server address grants its host). Recorded against Jellyfin 12.4.0.
 

@@ -1,6 +1,6 @@
 # Plex
 
-Code: [`extensions/plex`](../../extensions/plex). Needs tyba API 1.33.0 or later.
+Code: [`extensions/plex`](../../extensions/plex).
 
 Your own Plex Media Server: the movie, show and music libraries, continue watching, search, and playback.
 

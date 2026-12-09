@@ -1,6 +1,6 @@
 # Wikisource
 
-Code: [`extensions/wikisource`](../../extensions/wikisource). Needs tyba API 1.34.0 or later.
+Code: [`extensions/wikisource`](../../extensions/wikisource).
 
 Transcribed texts from [Wikisource](https://wikisource.org), the free library of the Wikimedia projects, in any of its ~80 language editions. Needs tyba with books (API 1.34.0).
 

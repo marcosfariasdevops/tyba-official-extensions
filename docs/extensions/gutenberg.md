@@ -1,6 +1,6 @@
 # Project Gutenberg
 
-Code: [`extensions/gutenberg`](../../extensions/gutenberg). Needs tyba API 1.34.0 or later.
+Code: [`extensions/gutenberg`](../../extensions/gutenberg).
 
 Books from [Project Gutenberg](https://www.gutenberg.org), the public-domain library of some 75,000 ebooks. Needs tyba with books (API 1.34.0).
 
