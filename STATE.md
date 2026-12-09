@@ -2,7 +2,8 @@
 
 ## Working
 
-- Tooling copied from tyba-extensions: typecheck, bundle, offline replay, signing and the Forgejo release workflow.
+- Tooling copied from tyba-extensions: typecheck, bundle, offline replay, signing and the release workflow.
+- GitHub hosts the code, issues, pull requests, CI (`.github/workflows/ci.yml`) and releases (`.github/workflows/release.yml`).
 - Project Gutenberg (`gutenberg`): search, Popular and Latest feeds, book details, EPUBs from the PGLAF mirror, `gutenberg.org` links. Its node tests run on feeds hand-written after Project Gutenberg's OPDS template, because gutenberg.org was down for maintenance when it was written; only `book` has a harness recording.
 - `docs/research/sources.md`: the survey of self-hosted servers and public-domain sources, with a roadmap.
 

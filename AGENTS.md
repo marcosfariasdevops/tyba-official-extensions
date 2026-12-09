@@ -10,4 +10,4 @@ Read `README.md` first: its "What belongs here" rule decides whether an extensio
 
 ## Workflow
 
-mstack manages the repo (`mstack.toml`, Forgejo, integration branch `dev`, default `master`). File an issue, work on `mstack branch <n>` or a worktree under `../tyba-official-extensions.worktrees/`, commit at each step, then `mstack pr open` and `mstack pr finish --push`. `dev` is merged on Forgejo, never locally.
+mstack manages the repo (`mstack.toml`, GitHub at `marcosfariasdevops/tyba-official-extensions` through `gh`, integration branch `dev`, default `master`). File an issue, work on `mstack branch <n>` or a worktree under `../tyba-official-extensions.worktrees/`, commit at each step, then `mstack pr open` and `mstack pr finish --push`. CI (`.github/workflows/ci.yml`) is the gate. `dev` is merged on GitHub, never locally.
