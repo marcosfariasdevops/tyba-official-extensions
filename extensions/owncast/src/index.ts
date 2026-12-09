@@ -130,6 +130,15 @@ async function chat(id: string): Promise<ChatEndpoint> {
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+// why: strip tags until the text stops changing, so nested input like "<scr<script>ipt>" cannot rebuild a tag, then drop any lone < or >
+function stripTags(s: string): string {
+  let prev: string;
+  do {
+    prev = s;
+    s = s.replace(/<[^<>]*>/g, "");
+  } while (s !== prev);
+  return s.replace(/[<>]/g, "");
+}
 const decode = (s: string) =>
   s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
     if (e[0] === "#") {
@@ -143,7 +152,7 @@ const decode = (s: string) =>
 function parts(base: string, body: string): ChatPart[] {
   const out: ChatPart[] = [];
   const push = (html: string) => {
-    const text = decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, ""));
+    const text = decode(stripTags(html.replace(/<br\s*\/?>/gi, " ")));
     if (text) out.push({ text });
   };
   let last = 0;
