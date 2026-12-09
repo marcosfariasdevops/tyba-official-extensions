@@ -204,3 +204,16 @@ test("resolveUrl knows images.nasa.gov item links", async () => {
   assert.deepEqual(await x.resolveUrl("https://images.nasa.gov/details-Ep386_Moon_Material_Flammability"), { kind: "item", id: "Ep386_Moon_Material_Flammability" });
   assert.equal(await x.resolveUrl("https://example.com/details/x"), null);
 });
+
+test("markup in a description is stripped for good, nested or entity-encoded", async () => {
+  const id = "al worden_fixed";
+  const cases = { "<scr<script>ipt>alert(1)</scr</script>ipt>": "alert(1)", "&lt;script&gt;x&lt;/script&gt;": "x", "a <b>bold</b> &amp; b<br>c": "a bold & b\nc", "1 < 2": "1 2" };
+  for (const [raw, want] of Object.entries(cases)) {
+    const body = JSON.parse(fixture("item-video.json"));
+    body.collection.items[0].data[0].description = raw;
+    const { x } = run({ [byId(id)]: [200, JSON.stringify(body)] });
+    const d = await x.detail(id);
+    assert.equal(d.description.split("\n\nCredit:")[0], want);
+    assert.ok(!/[<>]/.test(d.description));
+  }
+});

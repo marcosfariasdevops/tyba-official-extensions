@@ -18,16 +18,23 @@ const CENTERS: Record<string, string> = {
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 /** Plain text of a field that may carry markup and HTML entities. */
 export function plain(s: string): string {
-  return s
+  const decoded = s
     .replace(/<br\s*\/?>|<\/p>/gi, "\n")
-    .replace(/<[^>]*>/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
       if (e[0] === "#") {
         const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
         return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
       }
       return ENTITIES[e.toLowerCase()] ?? m;
-    })
+    });
+  // why: strip tags until the text stops changing ("<scr<b>ipt>" must not leave a tag behind), after the entities are decoded (&lt;script&gt; must not become one), then drop any lone angle bracket
+  let text = decoded;
+  for (let prev = ""; prev !== text; ) {
+    prev = text;
+    text = text.replace(/<[^<>]*>/g, "");
+  }
+  return text
+    .replace(/[<>]/g, "")
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();
