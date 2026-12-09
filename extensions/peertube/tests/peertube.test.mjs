@@ -9,8 +9,9 @@ const SERVER = "https://framatube.org";
 const code = (await build({ entryPoints: [new URL("../src/index.ts", import.meta.url).pathname], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => JSON.parse(readFileSync(new URL("./fixtures/" + n + ".json", import.meta.url), "utf8"));
 
-const UA = "tyba-official-extensions/1.0.0 (peertube)";
-const FILTER = "licenceOneOf=1&licenceOneOf=2&licenceOneOf=3&licenceOneOf=4&licenceOneOf=5&licenceOneOf=6&licenceOneOf=7&isLocal=true&nsfw=false";
+const { version } = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+const UA = `tyba-official-extensions/${version} (peertube)`;
+const FILTER = "licenceOneOf=1&licenceOneOf=2&licenceOneOf=7&isLocal=true&nsfw=false";
 const UUID = "1f73af74-ab83-4f76-ab9a-e6efa4e213ab";
 const CHANNEL = "fsf_channel";
 
@@ -80,7 +81,7 @@ test("feeds lists recent, trending and live; trending sorts by -trending", async
 test("videos with no licence, a non-open licence or nsfw are dropped even if the instance sends them", async () => {
   const body = fixture("list");
   const [a, b, c] = body.data;
-  const bad = [{ ...a, licence: null }, { ...b, licence: { id: 8, label: "Public Domain Dedication" } }, { ...c, nsfw: true }, { ...c, uuid: "keep", licence: { id: 7, label: "Public Domain Dedication" } }];
+  const bad = [{ ...a, licence: null }, { ...b, licence: { id: 4, label: "Attribution - Non Commercial" } }, { ...c, nsfw: true }, { ...c, uuid: "keep", licence: { id: 7, label: "Public Domain Dedication" } }];
   const { x } = run({ [listUrl("sort=-publishedAt")]: [200, { total: 4, data: bad }] });
   const page = await x.feed(null);
   assert.deepEqual(page.items.map((i) => i.id), [SERVER + "/keep"]);
@@ -203,4 +204,32 @@ test("a 429 says the instance is rate limiting and when to retry", async () => {
 test("any other failing status throws with the status", async () => {
   const { x } = run({ [listUrl("sort=-publishedAt")]: [503, ""] });
   await assert.rejects(x.feed(null), /answered 503/);
+});
+
+test("a page the filter empties is followed by the next page, at most three", async () => {
+  const body = fixture("list");
+  const nc = { ...body.data[0], licence: { id: 4, label: "Attribution - Non Commercial" } };
+  const page = (start) => ({ total: 500, data: start === 60 ? body.data : [nc] });
+  const { x, log } = run({ [listUrl("sort=-publishedAt", 0)]: [200, page(0)], [listUrl("sort=-publishedAt", 1)]: [200, page(1)], [listUrl("sort=-publishedAt", 2)]: [200, page(2)] });
+  const empty = await x.feed(null);
+  assert.equal(log.length, 3);
+  assert.deepEqual(empty, { items: [], nextCursor: "3" });
+});
+
+test("a page that keeps some videos is returned as it is", async () => {
+  const { x, log } = run({ [listUrl("sort=-publishedAt")]: [200, fixture("list")] });
+  await x.feed(null);
+  assert.equal(log.length, 1);
+});
+
+test("a playlist link is not claimed", async () => {
+  const { x, log } = run({});
+  assert.equal(await x.resolveUrl(SERVER + "/w/p/abc123"), null);
+  assert.equal(log.length, 0);
+});
+
+test("a creator id from another instance rejects instead of throwing", async () => {
+  const { x } = run({});
+  await assert.rejects(x.uploads("https://other.example/" + CHANNEL, null), /not on/);
+  await assert.rejects(x.tabItems("https://other.example/" + CHANNEL, "live", null), /not on/);
 });

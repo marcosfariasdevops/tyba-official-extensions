@@ -1,8 +1,8 @@
 import manifest from "../manifest.json";
 
 const PAGE = 30;
-// why: PeerTube licence ids 1-7 are the six Creative Commons licences and CC0 (public domain); a video with no licence (null) is dropped
-const OPEN_LICENCES = [1, 2, 3, 4, 5, 6, 7];
+// why: PeerTube licence ids 1 (CC BY), 2 (CC BY-SA) and 7 (public domain); the NC and ND licences (3-6) stay out until the repo decides on them, as in the other extensions; a video with no licence (null) is dropped
+const OPEN_LICENCES = [1, 2, 7];
 const USER_AGENT = `tyba-official-extensions/${manifest.version} (peertube)`;
 
 interface PtAvatar { width?: number; fileUrl?: string; path?: string }
@@ -85,14 +85,19 @@ function toItem(base: string, v: PtVideo): Item {
   };
 }
 
+// why: the filter can drop every video of a page (an instance ignoring a query parameter); keep paging, a few pages at most, so the user never gets an empty page that still has a cursor
+const MAX_PAGES = 3;
 async function list(path: string, cursor: string | null): Promise<Page<Item>> {
   const base = server();
-  const start = cursor ? Number.parseInt(cursor, 10) || 0 : 0;
+  let start = cursor ? Number.parseInt(cursor, 10) || 0 : 0;
   const sep = path.includes("?") ? "&" : "?";
-  const r = await call<PtList>(base, `${path}${sep}count=${PAGE}&start=${start}&${FILTER}`);
-  const next = start + r.data.length;
-  // why: the filter is also applied here, in case an instance ignores a query parameter
-  return { items: r.data.filter(isOpen).map((v) => toItem(base, v)), nextCursor: r.data.length > 0 && next < r.total ? String(next) : null };
+  for (let page = 1; ; page++) {
+    const r = await call<PtList>(base, `${path}${sep}count=${PAGE}&start=${start}&${FILTER}`);
+    start += r.data.length;
+    const nextCursor = r.data.length > 0 && start < r.total ? String(start) : null;
+    const items = r.data.filter(isOpen).map((v) => toItem(base, v));
+    if (items.length > 0 || !nextCursor || page === MAX_PAGES) return { items, nextCursor };
+  }
 }
 
 const FEEDS: FeedSection[] = [
@@ -129,7 +134,7 @@ async function creator(id: string): Promise<Creator> {
   };
 }
 
-const channelVideos = (creatorId: string, extra: string, cursor: string | null) => {
+const channelVideos = async (creatorId: string, extra: string, cursor: string | null) => {
   const base = server();
   return list(`/api/v1/video-channels/${encodeURIComponent(rawId(base, creatorId))}/videos?sort=-publishedAt&${extra}`, cursor);
 };
@@ -146,6 +151,7 @@ async function getVideo(base: string, id: string): Promise<PtVideo> {
 
 async function detail(id: string): Promise<Detail> {
   const base = server();
+  // why: unlike the list, the detail answer carries the whole description (checked on framatube.org: 643 characters against 250 truncated), so no second request
   const v = await getVideo(base, id);
   const lines = [v.description ?? v.truncatedDescription ?? "", v.licence?.label ? `Licence: ${v.licence.label}` : "", v.support ? `Support: ${v.support}` : "", v.tags?.length ? `Tags: ${v.tags.join(", ")}` : ""].filter(Boolean);
   return {
@@ -161,9 +167,9 @@ async function streams(id: string): Promise<Streams> {
   const base = server();
   const v = await getVideo(base, id);
   const out: Stream[] = [];
-  for (const p of v.streamingPlaylists ?? []) {
-    if (p.type === 1 && p.playlistUrl) out.push({ url: p.playlistUrl, kind: "hls", mimeType: "application/vnd.apple.mpegurl" });
-  }
+  // why: type 1 is HLS and an instance keeps one HLS playlist per video (its master playlist lists every resolution), so one stream is enough
+  const hls = (v.streamingPlaylists ?? []).find((p) => p.type === 1 && p.playlistUrl);
+  if (hls) out.push({ url: hls.playlistUrl, kind: "hls", mimeType: "application/vnd.apple.mpegurl" });
   // why: web video files are plain MP4s a player can fall back to; an instance with only HLS has none, and a live stream never has any
   for (const f of [...(v.files ?? [])].sort((a, b) => (b.resolution?.id ?? 0) - (a.resolution?.id ?? 0))) {
     if (!f.fileUrl) continue;
@@ -197,7 +203,8 @@ async function resolveUrl(url: string): Promise<UrlTarget | null> {
   const t = url.trim();
   if (!t.toLowerCase().startsWith(base.toLowerCase() + "/")) return null;
   const path = t.slice(base.length);
-  const vm = /^\/(?:w|videos\/watch)\/([^/?#]+)/.exec(path);
+  // why: /w/p/<id> is a playlist, which this extension does not serve
+  const vm = /^\/(?:w\/(?!p\/)|videos\/watch\/)([^/?#]+)/.exec(path);
   if (vm) {
     // why: a short id is not the id the rest of the extension uses, so ask the instance for the uuid
     const v = await getVideo(base, makeId(base, decodeURIComponent(vm[1])));
