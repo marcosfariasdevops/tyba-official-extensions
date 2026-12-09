@@ -6,12 +6,6 @@
         "repo": "JuliusBrussee/caveman"
       }
     },
-    "m-stack": {
-      "source": {
-        "source": "git",
-        "url": "https://gitlab.com/project-mstack/m-stack.git"
-      }
-    },
     "ponytail": {
       "source": {
         "source": "github",
@@ -20,7 +14,6 @@
     }
   },
   "enabledPlugins": {
-    "mstack@m-stack": true,
     "mattpocock-skills@claude-plugins-official": true,
     "caveman@caveman": true,
     "ponytail@ponytail": true

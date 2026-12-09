@@ -1,7 +1,7 @@
 name: ci
 
-# The gate on every pull request and on pushes to dev and master: the checks of the alpha stage in mstack.toml (ts-check, js-test,
-# secrets). why: mstack's source is private, so GitHub's runners cannot build it; the git hooks still run mstack check locally.
+# The gate on every pull request and on pushes to dev and master: typecheck, node tests and a secret scan.
+# why: the harness replay in scripts/check.sh needs a tyba build, which the runners do not have, so it runs locally.
 on:
   pull_request:
   push:
@@ -38,15 +38,3 @@ jobs:
           else
             "$RUNNER_TEMP/gitleaks" git --no-banner .
           fi
-
-  plans:
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: plans
-        run: |
-          test -z "$(git ls-files .mstack/plans)" || (git ls-files .mstack/plans; echo "run mstack pr finish to archive plans before merging"; exit 1)
