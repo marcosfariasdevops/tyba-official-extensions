@@ -20,7 +20,7 @@
       "key": "feed",
       "type": "server",
       "title": "Feed address",
-      "hint": "https://example.org/podcast/feed.xml"
+      "hint": "https://example.org/feed.xml (a query string is dropped; put such a feed under More feeds)"
     },
     {
       "key": "more",

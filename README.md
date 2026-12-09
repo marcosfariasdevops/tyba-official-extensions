@@ -29,7 +29,7 @@ Only three kinds of source:
 
 1. **Servers you run with your own content**: Jellyfin, Plex, Subsonic-family music servers, Audiobookshelf, OPDS catalogs (Calibre-Web, Komga, Kavita) and the like. The extension holds no content and points at no host of its own; you add your server.
 2. **Public-domain or openly licensed media** from the publisher's own API or feed: Project Gutenberg, LibriVox, the public-domain collections of the Internet Archive and so on. When a source mixes licences, the extension filters to the open ones and its page says how.
-3. **Public feeds the publisher offers for any podcast app, added by the user**: the RSS feed of a Castopod show or of any publisher. The extension holds no list of shows and no directory; it reads only the feed addresses the user adds, and its page gives the reasoning.
+3. **Public feeds the publisher offers for any podcast app, added by the user**: the RSS feed of a Castopod show or of any publisher. The extension holds no list of shows and no directory; it reads only the feed addresses the user adds, plus the chapters file an episode names on a host the user granted. There is no licence filter, because the user picks the feed and the publisher offers it to any podcast app; the publisher's terms apply. The extension's page gives the reasoning.
 
 No extension scrapes a commercial site, works around a paywall, DRM or sign-in, or ignores a source's terms for automated clients. [`docs/research/sources.md`](docs/research/sources.md) surveys the candidates and their terms.
 

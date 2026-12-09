@@ -5,7 +5,7 @@ const USER_AGENT = `tyba-official-extensions/${manifest.version} (rss)`;
 // why: a feed is fetched again for every page, detail and stream call; a short cache keeps a browsing session to one request per feed, and no call is slower than the feed's own server
 const CACHE_MS = 120_000;
 
-interface XNode { name: string; attrs: Record<string, string>; text: string; kids: XNode[] }
+interface XNode { name: string; attrs: Record<string, string>; text: string; cdata: boolean; kids: XNode[] }
 interface Enclosure { url: string; type: string | null }
 interface Transcript { url: string; type: string | null; language: string | null; rel: string | null }
 interface Episode {
@@ -26,8 +26,9 @@ const decode = (s: string) =>
   });
 
 // why: the sandbox has no DOMParser; this reads the RSS subset (elements, attributes, text, CDATA) and skips comments, declarations and processing instructions
-const TOKEN = /<!\[CDATA\[([\s\S]*?)\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<![^>]*>|<\/([^\s>]+)\s*>|<([^\s/>!?]+)((?:\s+[^\s=>/]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+|<)/g;
-const ATTR = /([^\s=>/]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+// why: attribute values may be quoted or, in sloppy feeds, bare; a bare value ending in "/" before ">" is a self-closing tag
+const TOKEN = /<!\[CDATA\[([\s\S]*?)\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<![^>]*>|<\/([^\s>]+)\s*>|<([^\s/>!?]+)((?:\s+[^\s=>/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(\/?)>|([^<]+|<)/g;
+const ATTR = /([^\s=>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
 function parseXml(xml: string): XNode {
   const prefixes: Record<string, string> = {};
   const rename = (name: string) => {
@@ -35,32 +36,46 @@ function parseXml(xml: string): XNode {
     const p = i < 0 ? null : prefixes[name.slice(0, i)];
     return p ? p + name.slice(i) : name;
   };
-  const root: XNode = { name: "#root", attrs: {}, text: "", kids: [] };
-  const stack = [root];
+  const root: XNode = { name: "#root", attrs: {}, text: "", cdata: false, kids: [] };
+  // why: a close tag is matched on the name as written first; the prefix map can change between the open and the close tag
+  const stack: { node: XNode; raw: string }[] = [{ node: root, raw: "" }];
   for (const m of xml.replace(/^﻿/, "").matchAll(TOKEN)) {
-    const top = stack[stack.length - 1];
-    if (m[1] !== undefined) top.text += m[1];
-    else if (m[2] !== undefined) {
+    const top = stack[stack.length - 1].node;
+    if (m[1] !== undefined) {
+      top.text += m[1];
+      top.cdata = true;
+    } else if (m[2] !== undefined) {
       const name = rename(m[2]);
       let i = stack.length - 1;
-      while (i > 0 && stack[i].name !== name) i--;
+      while (i > 0 && stack[i].raw !== m[2]) i--;
+      if (i === 0) {
+        i = stack.length - 1;
+        while (i > 0 && stack[i].node.name !== name) i--;
+      }
       if (i > 0) stack.length = i;
     } else if (m[3] !== undefined) {
       const attrs: Record<string, string> = {};
-      for (const a of m[4].matchAll(ATTR)) attrs[a[1]] = decode(a[2] ?? a[3]);
+      let selfClose = m[5] === "/";
+      let raw = m[4];
+      if (!selfClose && raw.endsWith("/")) {
+        selfClose = true;
+        raw = raw.slice(0, -1);
+      }
+      for (const a of raw.matchAll(ATTR)) attrs[a[1]] = decode(a[2] ?? a[3] ?? a[4] ?? "");
       for (const [k, v] of Object.entries(attrs)) {
         if (!k.startsWith("xmlns:")) continue;
         const known = NAMESPACES.find(([frag]) => v.includes(frag));
         if (known) prefixes[k.slice(6)] = known[1];
       }
-      const node: XNode = { name: rename(m[3]), attrs: Object.fromEntries(Object.entries(attrs).map(([k, v]) => [rename(k), v])), text: "", kids: [] };
+      const node: XNode = { name: rename(m[3]), attrs: Object.fromEntries(Object.entries(attrs).map(([k, v]) => [rename(k), v])), text: "", cdata: false, kids: [] };
       top.kids.push(node);
-      if (!m[5]) stack.push(node);
+      if (!selfClose) stack.push({ node, raw: m[3] });
     } else if (m[6] !== undefined) top.text += decode(m[6]);
   }
   return root;
 }
 
+const EMPTY: XNode = { name: "", attrs: {}, text: "", cdata: false, kids: [] };
 const kid = (n: XNode, name: string) => n.kids.find((k) => k.name === name);
 // itunes:category nests its subcategory inside it
 const descendants = (n: XNode, name: string): XNode[] => n.kids.flatMap((k) => (k.name === name ? [k, ...descendants(k, name)] : []));
@@ -69,16 +84,24 @@ const txt = (n: XNode, name: string) => kid(n, name)?.text.trim() || null;
 const hostOf = (u: string) => /^https?:\/\/([^/?#]+)/i.exec(u)?.[1] ?? u;
 const url = (s?: string | null) => (s && /^https?:\/\//i.test(s.trim()) ? s.trim() : null);
 
-// why: descriptions are HTML in CDATA (or escaped markup); the host shows plain text, so paragraphs and line breaks become newlines and every other tag goes
-function plain(s: string): string {
+const tidy = (s: string) => s.replace(/[ \t\xa0]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+// why: a description is HTML in CDATA (or escaped markup the XML decoding already unwrapped once); the host shows plain text, so paragraphs and line breaks become newlines and every other tag goes. A description with no markup is plain text already decoded once, so it is not decoded again
+function description(n: XNode): string {
+  for (const name of ["content:encoded", "description", "itunes:summary", "itunes:subtitle"]) {
+    const k = kid(n, name);
+    if (k?.text.trim()) return plain(k.text, k.cdata || /<[a-z!/]/i.test(k.text));
+  }
+  return "";
+}
+function plain(s: string, markup: boolean): string {
+  if (!markup) return tidy(s);
   let t = s.replace(/<(?:br|\/p|\/div|\/li|\/h\d)\b[^>]*>/gi, "\n").replace(/<li\b[^>]*>/gi, "- ");
   // why: one pass leaves a tag that the removal itself assembles ("<scr<b>ipt>"); strip until the text stops changing, then drop any lone angle bracket
   for (let prev = ""; prev !== t; ) {
     prev = t;
     t = t.replace(/<[^>]*>/g, "");
   }
-  return decode(t.replace(/[<>]/g, ""))
-    .replace(/[ \t ]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  return tidy(decode(t.replace(/[<>]/g, "")));
 }
 
 // itunes:duration is seconds, MM:SS or HH:MM:SS
@@ -91,9 +114,9 @@ function seconds(s: string | null): number | null {
 }
 
 function parseFeed(feedUrl: string, xml: string): Feed {
-  const channel = kid(kid(parseXml(xml), "rss") ?? { name: "", attrs: {}, text: "", kids: [] }, "channel");
+  const channel = kid(kid(parseXml(xml), "rss") ?? EMPTY, "channel");
   if (!channel) throw new Error("RSS: " + feedUrl + " is not an RSS 2.0 feed (no rss/channel element)");
-  const image = (n: XNode) => url(kid(n, "itunes:image")?.attrs.href) ?? url(txt(kid(n, "image") ?? { name: "", attrs: {}, text: "", kids: [] }, "url")) ?? url(kid(n, "media:thumbnail")?.attrs.url);
+  const image = (n: XNode) => url(kid(n, "itunes:image")?.attrs.href) ?? url(txt(kid(n, "image") ?? EMPTY, "url")) ?? url(kid(n, "media:thumbnail")?.attrs.url);
   const episodes: Episode[] = [];
   for (const it of kids(channel, "item")) {
     const enc = kid(it, "enclosure");
@@ -111,7 +134,7 @@ function parseFeed(feedUrl: string, xml: string): Feed {
       published: date ? Date.parse(date) || null : null,
       duration: seconds(txt(it, "itunes:duration")),
       image: image(it),
-      description: plain(txt(it, "content:encoded") ?? txt(it, "description") ?? txt(it, "itunes:summary") ?? txt(it, "itunes:subtitle") ?? ""),
+      description: description(it),
       season: txt(it, "itunes:season"),
       number: txt(it, "itunes:episode"),
       enclosure: { url: encUrl, type: enc.attrs.type?.trim() || null },
@@ -126,44 +149,81 @@ function parseFeed(feedUrl: string, xml: string): Feed {
       }),
     });
   }
+  // why: a feed may reuse a guid for several entries; those fall back to their enclosure address to stay apart, and an entry repeating an enclosure too is the same episode
+  const count = new Map<string, number>();
+  for (const e of episodes) count.set(e.guid, (count.get(e.guid) ?? 0) + 1);
+  const keyed = episodes.map((e) => ((count.get(e.guid) ?? 0) > 1 ? { ...e, guid: e.enclosure.url } : e));
+  const unique = keyed.filter((e, i) => keyed.findIndex((x) => x.guid === e.guid) === i);
   return {
     url: feedUrl,
     title: txt(channel, "title") ?? txt(channel, "itunes:title") ?? hostOf(feedUrl),
     link: url(txt(channel, "link")),
     image: image(channel),
-    description: plain(txt(channel, "description") ?? txt(channel, "itunes:summary") ?? ""),
+    description: description({ ...channel, kids: channel.kids.filter((k) => k.name !== "content:encoded" && k.name !== "itunes:subtitle") }),
     language: txt(channel, "language"),
     categories: [...new Set(descendants(channel, "itunes:category").map((c) => c.attrs.text).filter(Boolean))],
-    episodes,
+    episodes: unique,
   };
 }
 
-// why: the first feed is a "server" setting, so saving it grants its host; more feeds go in one text line, and their hosts need a grant of their own (tyba ADR 0005)
-function feedUrls(): string[] {
-  const list = [settings.get("feed"), ...(settings.get("more") ?? "").split(/[\s,]+/)].map((s) => s?.trim()).filter((s): s is string => !!s);
-  for (const u of list) if (!/^https?:\/\/[^/\s]/i.test(u)) throw new Error("RSS: " + u + " is not a feed address; it must start with http:// or https://");
-  const unique = [...new Set(list)];
-  if (unique.length === 0) throw new Error("RSS: add the address of a podcast feed in this extension's settings");
-  return unique;
+// why: the first feed is a "server" setting, so saving it grants its host (and drops a query string); more feeds go in one text line, and their hosts need a grant of their own (tyba ADR 0005). A text that is not an http(s) address is kept apart so it fails only in its own section
+function configuredFeeds(): { urls: string[]; bad: string[]; first: string | null } {
+  const first = settings.get("feed")?.trim() || null;
+  const urls: string[] = [];
+  const bad: string[] = [];
+  for (const s of [first, ...(settings.get("more") ?? "").split(/[\s,]+/)]) {
+    const t = s?.trim();
+    if (!t) continue;
+    const list = /^https?:\/\/[^/\s]/i.test(t) ? urls : bad;
+    if (!list.includes(t)) list.push(t);
+  }
+  if (urls.length === 0 && bad.length === 0) throw new Error("RSS: add the address of a podcast feed in this extension's settings");
+  return { urls, bad, first };
 }
+const notAddress = (s: string) => new Error("RSS: " + s + " is not a feed address; it must start with http:// or https://");
 function configured(id: string): string {
-  if (!feedUrls().includes(id)) throw new Error("RSS: " + id + " is not one of the feeds in this extension's settings");
+  const { urls, bad } = configuredFeeds();
+  if (bad.includes(id)) throw notAddress(id);
+  if (!urls.includes(id)) throw new Error("RSS: " + id + " is not one of the feeds in this extension's settings");
   return id;
 }
 
-const cache = new Map<string, { at: number; feed: Feed }>();
+// why: a failed feed is remembered briefly too, so a page of calls to a down server is one request; the cache holds at most CACHE_MAX feeds, oldest first out
+const CACHE_MAX = 20;
+const FAIL_MS = 30_000;
+const cache = new Map<string, { at: number; feed?: Feed; error?: string }>();
+function remember(u: string, entry: { at: number; feed?: Feed; error?: string }) {
+  cache.delete(u);
+  cache.set(u, entry);
+  while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
+}
 async function load(feedUrl: string): Promise<Feed> {
   const hit = cache.get(feedUrl);
-  if (hit && Date.now() - hit.at < CACHE_MS) return hit.feed;
+  if (hit) {
+    const age = Date.now() - hit.at;
+    if (hit.feed && age < CACHE_MS) return hit.feed;
+    if (hit.error && age < FAIL_MS) throw new Error(hit.error);
+  }
+  try {
+    const feed = await fetchFeed(feedUrl);
+    remember(feedUrl, { at: Date.now(), feed });
+    return feed;
+  } catch (e) {
+    remember(feedUrl, { at: Date.now(), error: e instanceof Error ? e.message : String(e) });
+    throw e;
+  }
+}
+async function fetchFeed(feedUrl: string): Promise<Feed> {
   const r = await http.get(feedUrl, { headers: { "User-Agent": USER_AGENT, Accept: "application/rss+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5" } });
   if (r.status === 429) {
     const wait = r.headers["retry-after"] ?? r.headers["Retry-After"];
     throw new Error("RSS: " + feedUrl + " is rate limiting requests" + (wait ? ", retry in " + wait + " s" : ""));
   }
+  // why: the host follows up to five redirects itself, each to a host the user granted; one that is left over has no usable target
+  const where = r.headers.location ?? r.headers.Location;
+  if (r.status >= 300 && r.status < 400) throw new Error("RSS: " + feedUrl + " redirects" + (where ? " to " + where : "") + "; use the final address in the settings");
   if (r.status < 200 || r.status >= 300) throw new Error("RSS: " + feedUrl + " answered " + r.status);
-  const feed = parseFeed(feedUrl, r.body);
-  cache.set(feedUrl, { at: Date.now(), feed });
-  return feed;
+  return parseFeed(feedUrl, r.body);
 }
 
 // why: an id is "<feed address>|<encoded guid>"; the encoded guid has no "|", so the last one splits it
@@ -186,10 +246,13 @@ function kindOf(e: Enclosure): StreamKind | null {
   return t === "" || t === "application/octet-stream" ? "audio-only" : null;
 }
 
+// why: the item type follows the enclosure's media: a video MIME type is video even when the stream is HLS, and plain progressive video is video; an HLS stream with no video type stays a podcast
+const isVideo = (e: Enclosure) => (e.type ?? "").toLowerCase().startsWith("video/") || kindOf(e) === "progressive";
+
 function toItem(f: Feed, e: Episode): Item {
   return {
     id: makeId(f, e),
-    type: kindOf(e.enclosure) === "progressive" ? "video" : "podcast",
+    type: isVideo(e.enclosure) ? "video" : "podcast",
     title: e.title,
     url: e.link ?? e.enclosure.url,
     creator: { id: f.url, name: f.title, avatar: f.image },
@@ -200,6 +263,7 @@ function toItem(f: Feed, e: Episode): Item {
   };
 }
 
+// shortcut: the cursor is an offset into the newest-first list, so an episode published between two page requests shifts the next page by one and shows twice; no anchor on guid or date yet
 const byDate = (a: Episode, b: Episode) => (b.published ?? -Infinity) - (a.published ?? -Infinity);
 function slice(items: Item[], cursor: string | null): Page<Item> {
   const start = cursor ? Number.parseInt(cursor, 10) || 0 : 0;
@@ -207,14 +271,17 @@ function slice(items: Item[], cursor: string | null): Page<Item> {
 }
 
 async function feeds(): Promise<FeedSection[]> {
-  const urls = feedUrls();
+  const { urls, bad } = configuredFeeds();
   const sections = await Promise.all(urls.map(async (u) => ({ id: u, title: await load(u).then((f) => f.title, () => hostOf(u)) })));
-  return urls.length > 1 ? [{ id: "latest", title: "Latest episodes" }, ...sections] : sections;
+  // why: a text that is no address keeps a section of its own, where opening it shows what is wrong; it never reaches Latest
+  const own = [...sections, ...bad.map((s) => ({ id: s, title: s }))];
+  return urls.length > 1 ? [{ id: "latest", title: "Latest episodes" }, ...own] : own;
 }
 
 async function feed(cursor: string | null, section?: string | null): Promise<Page<Item>> {
-  const urls = feedUrls();
+  const { urls, bad } = configuredFeeds();
   if (section && section !== "latest") return uploads(configured(section), cursor);
+  if (urls.length === 0) throw notAddress(bad[0]);
   const results = await Promise.allSettled(urls.map(load));
   const loaded = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
   // why: one unreachable feed (an ungranted host, a server down) must not blank the others; with none left the first error is the answer
@@ -282,14 +349,15 @@ async function streams(id: string): Promise<Streams> {
 
 // why: the extension serves only the feeds in its settings, so only a link to one of them is claimed
 async function resolveUrl(link: string): Promise<UrlTarget | null> {
-  let urls: string[];
+  let cfg: ReturnType<typeof configuredFeeds>;
   try {
-    urls = feedUrls();
+    cfg = configuredFeeds();
   } catch {
     return null;
   }
-  const t = link.trim().replace(/\/+$/, "").toLowerCase();
-  const hit = urls.find((u) => u.replace(/\/+$/, "").toLowerCase() === t);
+  // why: scheme and host are case-insensitive, the path is not; the first feed was stored without its query string (the server setting drops it), so a pasted link to it matches with or without one
+  const key = (u: string) => u.trim().replace(/#.*$/, "").replace(/^(https?:\/\/[^/?]+)/i, (h) => h.toLowerCase()).replace(/\/+$/, "");
+  const hit = cfg.urls.find((u) => key(u) === key(link) || (u === cfg.first && key(u) === key(link.replace(/\?.*$/, ""))));
   return hit ? { kind: "creator", id: hit } : null;
 }
 
