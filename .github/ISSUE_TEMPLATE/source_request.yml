@@ -1,0 +1,43 @@
+name: New source
+description: Ask for an extension for a source this repo does not cover yet.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo takes only [two kinds of source](https://github.com/marcosfariasdevops/tyba-official-extensions#what-belongs-here): servers you run with your own content, and public-domain or openly licensed media from the publisher's own API or feed. Anything else belongs in a third-party extension repo. [`docs/research/sources.md`](https://github.com/marcosfariasdevops/tyba-official-extensions/blob/dev/docs/research/sources.md) lists the sources already looked at.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Its name and home page.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - A server I run with my own content
+        - Public-domain or openly licensed media
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here
+      description: For a server, what it serves. For a library, its licence and, when it mixes licences, how to keep to the open ones.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: API and terms
+      description: Links to its API or feed (OPDS, JSON, RSS) and to its terms for automated clients.
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: What it would show
+      description: Books, audiobooks, music, video; search, feeds, what you would read or play.

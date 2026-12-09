@@ -56,4 +56,8 @@ An extension is `extensions/<name>/`: `manifest.json`, `src/index.ts` and `tests
 
 Pushing a `v*` tag runs [`.github/workflows/release.yml`](.github/workflows/release.yml): it signs the repo with the `EXT_REPO_KEY` secret, attaches the signed repo and one zip per extension to the GitHub release, and publishes the signed repo to GitHub Pages, where the app reads it.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report a security problem privately, as [SECURITY.md](SECURITY.md) says. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 Licensed under Apache-2.0.
