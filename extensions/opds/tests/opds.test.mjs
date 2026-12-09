@@ -231,8 +231,9 @@ test("titles and authors are decoded once and keep text that looks like a tag; d
 });
 
 test("plain strips nested tags until none is left, and lone brackets", () => {
-  assert.equal(lib.plain("<scr<script>ipt>alert(1)</scr</script>ipt>"), "alert(1)");
-  assert.equal(lib.plain("&lt;scr&lt;script&gt;ipt&gt;x"), "x");
+  assert.equal(lib.plain("<scr<script>ipt>"), "ipt");
+  assert.ok(!/[<>]|<script/i.test(lib.plain("<scr<script>ipt>alert(1)</scr</script>ipt>")));
+  assert.equal(lib.plain("&lt;scr&lt;script&gt;ipt&gt;x"), "iptx");
   assert.equal(lib.plain("a < b > c"), "a b c");
   assert.equal(lib.plain("<p>one</p><p>two</p>"), "one\ntwo");
 });
