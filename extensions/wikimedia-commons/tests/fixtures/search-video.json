@@ -1,0 +1,335 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 5,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 15488164,
+    "ns": 6,
+    "title": "File:Solar Blast.ogv",
+    "index": 1,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 540139,
+      "width": 512,
+      "height": 512,
+      "duration": 5.124352200000001,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Solar_Blast.ogv/330px-Solar_Blast.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 320,
+      "thumbheight": 320,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Solar_Blast.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Solar_Blast.ogv",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15488164",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2011-06-12 16:48:21",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Solar Blast",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "The Sun unleashed an M-2 (medium-sized) <a href=\"https://en.wikipedia.org/wiki/en:solar_flare\" class=\"extiw\" title=\"w:en:solar flare\">solar flare</a> with a spectacular coronal mass ejection (CME) on June 7, 2011. The large cloud of particles mushroomed up and fell back down looking as if it covered an area of almost a quarter of the solar surface. The <a href=\"https://en.wikipedia.org/wiki/en:Solar_Dynamics_Observatory\" class=\"extiw\" title=\"w:en:Solar Dynamics Observatory\">Solar Dynamics Observatory</a> (SDO) observed the flare's peak at 1:41 AM ET. SDO recorded these images in extreme ultraviolet light that show a very large eruption of cool gas.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2011-06-07",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" data-mw-original-href=\"http://www.nasa.gov/multimedia/videogallery/index.html?media_id=93779141\" href=\"https://www.nasa.gov/multimedia/videogallery/index.html?media_id=93779141\">http://www.nasa.gov/multimedia/videogallery/index.html?media_id=93779141</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "NASA",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg",
+      "mediatype": "VIDEO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Solar_Blast.ogv/Solar_Blast.ogv.240p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "240p.vp9.webm",
+        "width": 240,
+        "height": 240,
+        "bandwidth": 241824
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Solar_Blast.ogv/Solar_Blast.ogv.360p.mpeg4.mov",
+        "type": "video/quicktime; codecs=\"mp4v\"",
+        "transcodekey": "360p.mpeg4.mov",
+        "width": 360,
+        "height": 360,
+        "bandwidth": 901112
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/Solar_Blast.ogv/Solar_Blast.ogv.480p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "480p.vp9.webm",
+        "width": 480,
+        "height": 480,
+        "bandwidth": 774728
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pageid": 85423462,
+    "ns": 6,
+    "title": "File:2019-12-26 Annular Solar Eclipse, Liwa, Abu Dhabi, UAE.webm",
+    "index": 5,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 3597083,
+      "width": 1920,
+      "height": 1080,
+      "duration": 13.801,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm/330px-2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 320,
+      "thumbheight": 180,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:2019-12-26_Annular_Solar_Eclipse,_Liwa,_Abu_Dhabi,_UAE.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/85423462",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2019-12-30 05:36:42",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "2019-12-26 Annular Solar Eclipse, Liwa, Abu Dhabi, UAE",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "This time-lapse video shows the transit of moon for the final annular phase of solar eclipse",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-12-26",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Kamranki\" title=\"User:Kamranki\">Kamranki</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm",
+      "mediatype": "VIDEO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm.3x1080p.vp9.mpd",
+        "type": "application/dash+xml",
+        "transcodekey": "3x1080p.vp9.mpd",
+        "width": 1920,
+        "height": 1080,
+        "bandwidth": -1
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm.240p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "240p.vp9.webm",
+        "width": 426,
+        "height": 240,
+        "bandwidth": 33664
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm.360p.mpeg4.mov",
+        "type": "video/quicktime; codecs=\"mp4v\"",
+        "transcodekey": "360p.mpeg4.mov",
+        "width": 640,
+        "height": 360,
+        "bandwidth": 254264
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm.480p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "480p.vp9.webm",
+        "width": 854,
+        "height": 480,
+        "bandwidth": 94232
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm/2019-12-26_Annular_Solar_Eclipse%2C_Liwa%2C_Abu_Dhabi%2C_UAE.webm.1080p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "1080p.vp9.webm",
+        "width": 1920,
+        "height": 1080,
+        "bandwidth": 383392
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pageid": 125300561,
+    "ns": 6,
+    "title": "File:October 25, 2022 Solar Eclipse.webm",
+    "index": 4,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 57573,
+      "width": 640,
+      "height": 640,
+      "duration": 1.467,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/October_25%2C_2022_Solar_Eclipse.webm/330px-October_25%2C_2022_Solar_Eclipse.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 320,
+      "thumbheight": 320,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/October_25%2C_2022_Solar_Eclipse.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:October_25,_2022_Solar_Eclipse.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/125300561",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2022-11-11 11:48:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "October 25, 2022 Solar Eclipse",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "This is the partial Solar Eclipse that took place on October 25, 2022.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2022-10-25",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Eshwarp28&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Eshwarp28 (page does not exist)\">Eshwarp28</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm",
+      "mediatype": "VIDEO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/October_25%2C_2022_Solar_Eclipse.webm/October_25%2C_2022_Solar_Eclipse.webm.240p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "240p.vp9.webm",
+        "width": 240,
+        "height": 240,
+        "bandwidth": 77376
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/October_25%2C_2022_Solar_Eclipse.webm/October_25%2C_2022_Solar_Eclipse.webm.360p.mpeg4.mov",
+        "type": "video/quicktime; codecs=\"mp4v\"",
+        "transcodekey": "360p.mpeg4.mov",
+        "width": 360,
+        "height": 360,
+        "bandwidth": 569384
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/October_25%2C_2022_Solar_Eclipse.webm/October_25%2C_2022_Solar_Eclipse.webm.480p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "480p.vp9.webm",
+        "width": 480,
+        "height": 480,
+        "bandwidth": 228368
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
