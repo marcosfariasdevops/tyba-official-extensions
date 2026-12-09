@@ -1,0 +1,37 @@
+{
+  "id": "opds",
+  "name": "OPDS catalog",
+  "version": "1.0.0",
+  "minApi": "1.34.0",
+  "domains": [],
+  "userDomains": true,
+  "types": [
+    "book",
+    "comic"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail"
+  ],
+  "settings": [
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Catalog address",
+      "hint": "The OPDS address of your server, with its key if it has one: http://192.168.1.10:25600/opds/v1.2/catalog (Komga), http://192.168.1.10:8083/opds (Calibre-Web), http://192.168.1.10:5000/api/opds/<key> (Kavita)"
+    },
+    {
+      "key": "username",
+      "type": "text",
+      "title": "User name",
+      "hint": "Optional. HTTP Basic; leave empty when the address carries a key or the catalog is open."
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "title": "Password"
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABr0lEQVR4nO2bsU7DMBCG/R5+AraOjJmYO/AAES/CCxh16AYbWzfGTnTrhvoADJVgdwgIUVFRI0uxhEJQrAj3v/jupH///69xznF9SkWUNbqwRs+s0StrdGWNdkRVNR691yImW1/w0hq9JRBsqLz3ckjwiTV6QyDAf8lnmcSGnxJ/zIfKZ5rGhEcbTa1uCM1jn+Mv3/Uk/F4Oma35Pm3a4UsCpo6t8ieAMbe6odqG8AUBMygVqtk1oY2gNFPN1hFtBKWVYtL6/lKlCJiASgCgDaAlANAG0EoO4PNx6V6uT+FBYQB8HXa1e7+/hIeFAQi1f1q7+vYMHhoGINTH+goeHArA11f97F4X53wBhNo93LhqfsIXQHhJvt1d8AUQCtEySQFwgJZJDkCoY7VMsgBCpW6Z5AG4xC1zFABCpWiZowLgErRMATAmAGyXAOuXINs2yHYjxHorzPZjiPXnMNsDEdZHYmwPRdkei7P+Y4T9X2PUJQDQBtASAGgDaMk1ObkoKVdlmV+WZn9dXgYmZGRGhqZkbK4DQo5PQv/gZGs55PROiB+dbYHgOTzdASLb8flvD791yH4N1l4AAAAASUVORK5CYII="
+}

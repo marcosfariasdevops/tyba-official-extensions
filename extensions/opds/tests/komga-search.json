@@ -1,0 +1,112 @@
+{
+    "call": "search",
+    "args": [
+        "Test",
+        null
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/catalog",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+                    "accept": "application/atom+xml, application/opds+json;q=0.9, application/xml;q=0.8, */*;q=0.5",
+                    "authorization": "Basic cmVhZGVyOg=="
+                }
+            },
+            "response": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/catalog",
+                "status": 200,
+                "headers": {
+                    "cache-control": "max-age=0, must-revalidate, private",
+                    "connection": "keep-alive",
+                    "content-length": "3320",
+                    "content-type": "application/atom+xml",
+                    "keep-alive": "timeout=60",
+                    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                },
+                "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>root</id><title>Komga OPDS catalog</title><updated>2026-12-09T16:47:08.047510434Z</updated><author><name>Komga</name><uri>https://github.com/gotson/komga</uri></author><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"self\" href=\"http://127.0.0.1:15600/opds/v1.2/catalog\"/><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"start\" href=\"http://127.0.0.1:15600/opds/v1.2/catalog\"/><link type=\"application/opensearchdescription+xml\" rel=\"search\" href=\"http://127.0.0.1:15600/opds/v1.2/search\"/><link type=\"application/opds+json\" rel=\"alternate\" href=\"http://127.0.0.1:15600/opds/v2/catalog\"/><entry><title>Keep Reading</title><updated>2026-12-09T16:47:08.047618588Z</updated><id>keepReading</id><content>Continue reading your in progress books</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/keep-reading\"/></entry><entry><title>On Deck</title><updated>2026-12-09T16:47:08.047631409Z</updated><id>ondeck</id><content>Browse what to read next</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/ondeck\"/></entry><entry><title>All series</title><updated>2026-12-09T16:47:08.047640858Z</updated><id>allSeries</id><content>Browse by series</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/series\"/></entry><entry><title>Latest series</title><updated>2026-12-09T16:47:08.047649704Z</updated><id>latestSeries</id><content>Browse latest series</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/series/latest\"/></entry><entry><title>Latest books</title><updated>2026-12-09T16:47:08.047658353Z</updated><id>latestBooks</id><content>Browse latest books</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/books/latest\"/></entry><entry><title>All libraries</title><updated>2026-12-09T16:47:08.047666805Z</updated><id>allLibraries</id><content>Browse by library</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/libraries\"/></entry><entry><title>All collections</title><updated>2026-12-09T16:47:08.047688131Z</updated><id>allCollections</id><content>Browse by collection</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/collections\"/></entry><entry><title>All read lists</title><updated>2026-12-09T16:47:08.047697622Z</updated><id>allReadLists</id><content>Browse by read lists</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/readlists\"/></entry><entry><title>All publishers</title><updated>2026-12-09T16:47:08.047706572Z</updated><id>allPublishers</id><content>Browse by publishers</content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/publishers\"/></entry></feed>"
+            }
+        },
+        {
+            "request": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/search",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+                    "accept": "application/opensearchdescription+xml, */*",
+                    "authorization": "Basic cmVhZGVyOg=="
+                }
+            },
+            "response": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/search",
+                "status": 200,
+                "headers": {
+                    "cache-control": "max-age=0, must-revalidate, private",
+                    "connection": "keep-alive",
+                    "content-length": "383",
+                    "content-type": "application/atom+xml",
+                    "keep-alive": "timeout=60",
+                    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                },
+                "body": "<OpenSearchDescription xmlns=\"http://a9.com/-/spec/opensearch/1.1/\"><ShortName>Search</ShortName><Description>Search for series</Description><InputEncoding>UTF-8</InputEncoding><OutputEncoding>UTF-8</OutputEncoding><Url template=\"http://127.0.0.1:15600/opds/v1.2/series?search={searchTerms}\" type=\"application/atom+xml;profile=opds-catalog;kind=acquisition\"/></OpenSearchDescription>"
+            }
+        },
+        {
+            "request": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/series?search=Test",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+                    "accept": "application/atom+xml, application/opds+json;q=0.9, application/xml;q=0.8, */*;q=0.5",
+                    "authorization": "Basic cmVhZGVyOg=="
+                }
+            },
+            "response": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/series?search=Test",
+                "status": 200,
+                "headers": {
+                    "cache-control": "max-age=0, must-revalidate, private",
+                    "connection": "keep-alive",
+                    "content-length": "1046",
+                    "content-type": "application/atom+xml",
+                    "keep-alive": "timeout=60",
+                    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                },
+                "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>allSeries</id><title>Series search for: Test</title><updated>2026-12-09T16:47:08.195849086Z</updated><author><name>Komga</name><uri>https://github.com/gotson/komga</uri></author><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"self\" href=\"http://127.0.0.1:15600/opds/v1.2/series?search=Test\"/><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"start\" href=\"http://127.0.0.1:15600/opds/v1.2/catalog\"/><entry><title>Test Author</title><updated>2026-12-09T16:42:35Z</updated><id>0SFTJ4CKSS94K</id><content></content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKSS94K\"/></entry><entry><title>Test Comic</title><updated>2026-12-09T16:42:35Z</updated><id>0SFTJ4CKXS79G</id><content></content><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"subsection\" href=\"http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G\"/></entry></feed>"
+            }
+        }
+    ],
+    "output": {
+        "items": [
+            {
+                "id": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKSS94K",
+                "type": "book",
+                "title": "Test Author",
+                "url": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKSS94K",
+                "kind": "series"
+            },
+            {
+                "id": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+                "type": "book",
+                "title": "Test Comic",
+                "url": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+                "kind": "series"
+            }
+        ]
+    },
+    "grants": [
+        "127.0.0.1"
+    ],
+    "settings": {
+        "server": "http://127.0.0.1:15600/opds/v1.2/catalog",
+        "username": "reader"
+    }
+}

@@ -1,0 +1,88 @@
+{
+ "metadata": {
+  "identifier": "art_of_war_librivox",
+  "title": "The Art of War",
+  "creator": "Sun Tzu",
+  "mediatype": "audio",
+  "description": "<div><a href=\"http://librivox.org/the-art-of-war-by-sun-tzu/\" rel=\"ugc nofollow\">Librivox</a> recording of The Art of War by Sun Tzu, translated by Lionel Giles. <br /></div><div>Read by a LibriVox volunteer. <br /></div><div><br /></div><div>\n\"The Art of War is a Chinese military treatise written during the 6th century BC by Sun Tzu. Composed of 13 chapters, each of which is devoted to one aspect of warfare, it has long been praised as the definitive work on military strategies and tactics of its time. The Art of War is one of the oldest and most famous studies of strategy and has had a huge influence on both military planning and beyond. The Art of War has also been applied, with much success, to business and managerial strategies.\" <br /></div><div>(summary from Wikipedia) <br /></div><div><br /></div><div>For more information on our readers, please visit the <a href=\"http://librivox.org/the-art-of-war-by-sun-tzu/\" rel=\"ugc nofollow\">catalog page</a></div><br />\n\nFor more free audiobooks, or to become a volunteer reader, please visit <a href=\"http://librivox.org/\" rel=\"ugc nofollow\">librivox.org</a>.\n\n<a href=\"https://archive.org/download/art_of_war_librivox/ArtOfWar-64kb_librivox.m4b\" rel=\"ugc nofollow\">Download M4B (17MB)</a>",
+  "date": "2006-11-02",
+  "subject": "librivox; audiobook; literature; war; Sun Tzu; Sunzi; Lionel Giles",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "runtime": "1:12:14",
+  "collection": [
+   "librivoxaudio",
+   "audio_bookspoetry"
+  ],
+  "language": "eng"
+ },
+ "files": [
+  {
+   "name": "art_of_war_01-02_sun_tzu.mp3",
+   "format": "VBR MP3",
+   "height": "0",
+   "title": "1 Laying Plans - 2 Waging War",
+   "track": "1",
+   "length": "507.1",
+   "source": "original"
+  },
+  {
+   "name": "art_of_war_01-02_sun_tzu_64kb.mp3",
+   "format": "64Kbps MP3",
+   "height": "0",
+   "title": "1 Laying Plans - 2 Waging War",
+   "length": "08:26",
+   "source": "derivative"
+  },
+  {
+   "name": "art_of_war_03-04_sun_tzu.mp3",
+   "format": "VBR MP3",
+   "height": "0",
+   "title": "3 Attack By Stratagem - 4 Tactical Dispositions",
+   "track": "2",
+   "length": "465.67",
+   "source": "original"
+  },
+  {
+   "name": "art_of_war_03-04_sun_tzu_64kb.mp3",
+   "format": "64Kbps MP3",
+   "height": "0",
+   "title": "3 Attack By Stratagem - 4 Tactical Dispositions",
+   "length": "07:45",
+   "source": "derivative"
+  },
+  {
+   "name": "art_of_war_05-06_sun_tzu.mp3",
+   "format": "VBR MP3",
+   "height": "0",
+   "title": "5 Energy - 6 Weak Points and Strong",
+   "track": "3",
+   "length": "636.98",
+   "source": "original"
+  },
+  {
+   "name": "art_of_war_05-06_sun_tzu_64kb.mp3",
+   "format": "64Kbps MP3",
+   "height": "0",
+   "title": "5 Energy - 6 Weak Points and Strong",
+   "length": "10:36",
+   "source": "derivative"
+  },
+  {
+   "name": "art_of_war_07-08_sun_tzu.mp3",
+   "format": "VBR MP3",
+   "height": "0",
+   "title": "7 Maneuvering - 8 Variation in Tactics",
+   "track": "4",
+   "length": "531",
+   "source": "original"
+  },
+  {
+   "name": "art_of_war_07-08_sun_tzu_64kb.mp3",
+   "format": "64Kbps MP3",
+   "height": "0",
+   "title": "7 Maneuvering - 8 Variation in Tactics",
+   "length": "08:50",
+   "source": "derivative"
+  }
+ ]
+}

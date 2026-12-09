@@ -1,0 +1,38 @@
+{
+ "metadata": {
+  "identifier": "Dragnet_OTR",
+  "title": "Dragnet the 50's radio show",
+  "mediatype": "audio",
+  "description": "Old Time Radio Programs. Detective series. 298 episodes of Dragnet.",
+  "subject": "Old Time Radio; Detective series; Dragnet; Jack Webb; Crime Drama",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "collection": [
+   "oldtimeradio",
+   "lumedwards",
+   "radioprograms"
+  ]
+ },
+ "files": [
+  {
+   "name": "Dragnet_49-06-10_ep002_Homicide.mp3",
+   "format": "32Kbps MP3",
+   "height": "0",
+   "length": "1722.23",
+   "source": "original"
+  },
+  {
+   "name": "Dragnet_49-06-17_ep003_The_Werewolf.mp3",
+   "format": "32Kbps MP3",
+   "height": "0",
+   "length": "1763.54",
+   "source": "original"
+  },
+  {
+   "name": "Dragnet_49-06-24_ep004_Homicide.mp3",
+   "format": "32Kbps MP3",
+   "height": "0",
+   "length": "1730.73",
+   "source": "original"
+  }
+ ]
+}

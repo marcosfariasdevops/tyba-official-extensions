@@ -1,0 +1,55 @@
+{
+    "call": "series",
+    "args": [
+        "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+                    "accept": "application/atom+xml, application/opds+json;q=0.9, application/xml;q=0.8, */*;q=0.5",
+                    "authorization": "Basic cmVhZGVyOg=="
+                }
+            },
+            "response": {
+                "url": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+                "status": 200,
+                "headers": {
+                    "cache-control": "max-age=0, must-revalidate, private",
+                    "connection": "keep-alive",
+                    "content-length": "2034",
+                    "content-type": "application/atom+xml",
+                    "keep-alive": "timeout=60",
+                    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                },
+                "body": "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>0SFTJ4CKXS79G</id><title>Test Comic</title><updated>2026-12-09T16:42:35Z</updated><author><name>Komga</name><uri>https://github.com/gotson/komga</uri></author><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"self\" href=\"http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G\"/><link type=\"application/atom+xml;profile=opds-catalog;kind=navigation\" rel=\"start\" href=\"http://127.0.0.1:15600/opds/v1.2/catalog\"/><entry><title>Test Comic 01</title><updated>2026-12-09T16:42:35.842Z</updated><id>0SFTJ4CM1S345</id><content>cbz - 9.4 KiB</content><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image/thumbnail\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/thumbnail/small\"/><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/thumbnail\"/><link type=\"application/zip\" rel=\"http://opds-spec.org/acquisition\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/file/Test%20Comic%2001.cbz\"/><link href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CM1S345/pages/{pageNumber}\" xmlns:pse=\"http://vaemendis.net/opds-pse/ns\" pse:count=\"3\" type=\"image/png\" rel=\"http://vaemendis.net/opds-pse/stream\"/></entry><entry><title>Test Comic 02</title><updated>2026-12-09T16:42:35.839Z</updated><id>0SFTJ4CKXS79H</id><content>cbz - 9.6 KiB</content><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image/thumbnail\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/thumbnail/small\"/><link type=\"image/jpeg\" rel=\"http://opds-spec.org/image\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/thumbnail\"/><link type=\"application/zip\" rel=\"http://opds-spec.org/acquisition\" href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/file/Test%20Comic%2002.cbz\"/><link href=\"http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79H/pages/{pageNumber}\" xmlns:pse=\"http://vaemendis.net/opds-pse/ns\" pse:count=\"3\" type=\"image/png\" rel=\"http://vaemendis.net/opds-pse/stream\"/></entry></feed>"
+            }
+        }
+    ],
+    "output": {
+        "id": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+        "title": "Test Comic",
+        "url": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+        "type": "comic",
+        "sections": [
+            {
+                "id": "http://127.0.0.1:15600/opds/v1.2/series/0SFTJ4CKXS79G",
+                "title": "Test Comic",
+                "entryCount": 2
+            }
+        ],
+        "entryLabel": "issue"
+    },
+    "grants": [
+        "127.0.0.1"
+    ],
+    "settings": {
+        "server": "http://127.0.0.1:15600/opds/v1.2/catalog",
+        "username": "reader"
+    }
+}

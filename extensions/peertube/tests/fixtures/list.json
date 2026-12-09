@@ -1,0 +1,176 @@
+{
+  "total": 430,
+  "data": [
+    {
+      "id": 75650,
+      "uuid": "1f73af74-ab83-4f76-ab9a-e6efa4e213ab",
+      "shortUUID": "4Tg9KUhgBQSYB383W7VUKV",
+      "url": "https://framatube.org/videos/watch/1f73af74-ab83-4f76-ab9a-e6efa4e213ab",
+      "name": "Bruce Schneier introduces FSF EncryptFest",
+      "category": {
+        "id": 14,
+        "label": "Activism"
+      },
+      "licence": {
+        "id": 1,
+        "label": "Attribution"
+      },
+      "language": {
+        "id": "en",
+        "label": "English"
+      },
+      "nsfw": false,
+      "truncatedDescription": "Video introducing FSF's EncryptFest on October 25, 2026.",
+      "isLocal": true,
+      "duration": 119,
+      "views": 477,
+      "thumbnailPath": "/lazy-static/thumbnails/0db943ad-2c3c-4526-975d-c4853fd27183.jpg",
+      "publishedAt": "2026-10-28T19:28:59.546Z",
+      "isLive": false,
+      "account": {
+        "name": "fsf",
+        "displayName": "Free Software Foundation",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 333,
+        "name": "fsf_channel",
+        "displayName": "Free Software Foundation channel",
+        "url": "https://framatube.org/video-channels/fsf_channel",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/eac9ff65-d761-4cfe-8cf9-c0442b0063e6.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/97965f9f-59d4-4a18-b636-eb5bff79011e.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/4fe3361c-707b-4191-bf0b-8eae7beb1b40.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/df4418cc-72b9-4e19-8d29-1ae47746cac9.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 70690,
+      "uuid": "6a19252f-e799-404f-913f-1014c3a52fb6",
+      "shortUUID": "e6TjfMBXc5jAsLs1co4zHh",
+      "url": "https://framatube.org/videos/watch/6a19252f-e799-404f-913f-1014c3a52fb6",
+      "name": "Indépendance numérique : peut-on vraiment se passer des GAFAM ?",
+      "category": {
+        "id": 15,
+        "label": "Science & Technology"
+      },
+      "licence": {
+        "id": 2,
+        "label": "Attribution - Share Alike"
+      },
+      "language": {
+        "id": "fr",
+        "label": "French"
+      },
+      "nsfw": false,
+      "truncatedDescription": "\"On n'a jamais viré un DSI parce qu'il a choisi Microsoft...\"\r\n\r\nLa dépendance aux GAFAM, tout le monde le sait, mais personne n'en parle vraiment. Par confort, ou bien parce que \"on n'a jamais viré un DSI parce qu'il a choisi Microsoft\", et surto...",
+      "isLocal": true,
+      "duration": 3361,
+      "views": 320,
+      "thumbnailPath": "/lazy-static/thumbnails/8880a223-65da-4991-a58f-5fd2ae6e82ef.jpg",
+      "publishedAt": "2026-06-27T15:16:38.488Z",
+      "isLive": false,
+      "account": {
+        "name": "framasoft",
+        "displayName": "Framasoft",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 2220,
+        "name": "interviews",
+        "displayName": "Les interviews",
+        "url": "https://framatube.org/video-channels/interviews",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/b251388d-e629-47ff-b3dd-c1e07a437f5b.jpg"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/e85fefed-b214-466d-b0e7-7e19f4e0d50a.jpg"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/87c5a41f-aca3-4eb2-8756-000b3f938243.jpg"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/fdc27767-f660-4bb7-87cd-d2c863f49838.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": 70162,
+      "uuid": "b23d8bd7-28f3-40f0-93b7-f505381ac0c4",
+      "shortUUID": "o1zfWBkmviytA8KjTRM23U",
+      "url": "https://framatube.org/videos/watch/b23d8bd7-28f3-40f0-93b7-f505381ac0c4",
+      "name": "Framaspace : 3 ans de cloud libre (et gratuit) pour les associations - Pierre-Yves Gosset - JdLL2026",
+      "category": {
+        "id": 15,
+        "label": "Science & Technology"
+      },
+      "licence": {
+        "id": 2,
+        "label": "Attribution - Share Alike"
+      },
+      "language": {
+        "id": "fr",
+        "label": "French"
+      },
+      "nsfw": false,
+      "truncatedDescription": "Framaspace, c'est un projet avec de multiples ambitions :\r\n- accroître la notoriété du logiciel libre Nextcloud (solution de cloud collaboratif : fichiers, agendas, contacts, etc) en France et dans les territoires francophones ;\r\n- fournir jusqu'à...",
+      "isLocal": true,
+      "duration": 3577,
+      "views": 293,
+      "thumbnailPath": "/lazy-static/thumbnails/ff3b020a-2be4-4c93-a80f-0ee27cf7d28d.png",
+      "publishedAt": "2026-06-19T12:49:55.324Z",
+      "isLive": false,
+      "account": {
+        "name": "framasoft",
+        "displayName": "Framasoft",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 2214,
+        "name": "framaconf",
+        "displayName": "FramaConf",
+        "url": "https://framatube.org/video-channels/framaconf",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/0e2d2893-c4b7-4a09-b8ff-e745bd8bdbf1.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/204ef9f3-5167-4076-9e9c-aea0f592d4ca.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/f702cba5-3024-4936-9e5a-1508d9139f63.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/eff06aba-775f-43c8-b84a-b64347b0d68d.png"
+          }
+        ]
+      }
+    }
+  ]
+}

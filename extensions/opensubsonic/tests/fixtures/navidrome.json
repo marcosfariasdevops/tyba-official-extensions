@@ -1,0 +1,844 @@
+{
+ "getOpenSubsonicExtensions": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "openSubsonicExtensions": [
+   {
+    "name": "transcodeOffset",
+    "versions": [
+     1
+    ]
+   },
+   {
+    "name": "formPost",
+    "versions": [
+     1
+    ]
+   },
+   {
+    "name": "songLyrics",
+    "versions": [
+     1,
+     2
+    ]
+   },
+   {
+    "name": "indexBasedQueue",
+    "versions": [
+     1
+    ]
+   },
+   {
+    "name": "transcoding",
+    "versions": [
+     1
+    ]
+   },
+   {
+    "name": "playbackReport",
+    "versions": [
+     1
+    ]
+   },
+   {
+    "name": "topSongsByArtistId",
+    "versions": [
+     1
+    ]
+   },
+   {
+    "name": "apiKeyAuthentication",
+    "versions": [
+     1
+    ]
+   }
+  ]
+ },
+ "ping": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true
+ },
+ "getAlbumList2:newest": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "albumList2": {
+   "album": [
+    {
+     "id": "0vJpY8QHqAkBN93njGsL6H",
+     "name": "Test Album",
+     "artist": "Test Artist",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "songCount": 3,
+     "duration": 9,
+     "created": "2026-12-09T16:40:53.958920163Z",
+     "starred": "2026-12-09T16:41:51.663775245Z",
+     "year": 2020,
+     "genre": "Test",
+     "userRating": 0,
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "musicBrainzId": "",
+     "isCompilation": false,
+     "sortName": "test album",
+     "discTitles": [],
+     "originalReleaseDate": {},
+     "releaseDate": {},
+     "releaseTypes": [],
+     "recordLabels": [],
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "explicitStatus": "",
+     "version": ""
+    }
+   ]
+  }
+ },
+ "getAlbumList2:recent": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "albumList2": {}
+ },
+ "getAlbumList2:random": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "albumList2": {
+   "album": [
+    {
+     "id": "0vJpY8QHqAkBN93njGsL6H",
+     "name": "Test Album",
+     "artist": "Test Artist",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "songCount": 3,
+     "duration": 9,
+     "created": "2026-12-09T16:40:53.958920163Z",
+     "starred": "2026-12-09T16:41:51.663775245Z",
+     "year": 2020,
+     "genre": "Test",
+     "userRating": 0,
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "musicBrainzId": "",
+     "isCompilation": false,
+     "sortName": "test album",
+     "discTitles": [],
+     "originalReleaseDate": {},
+     "releaseDate": {},
+     "releaseTypes": [],
+     "recordLabels": [],
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "explicitStatus": "",
+     "version": ""
+    }
+   ]
+  }
+ },
+ "getStarred2": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "starred2": {
+   "album": [
+    {
+     "id": "0vJpY8QHqAkBN93njGsL6H",
+     "name": "Test Album",
+     "artist": "Test Artist",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "songCount": 3,
+     "duration": 9,
+     "created": "2026-12-09T16:40:53.958920163Z",
+     "starred": "2026-12-09T16:41:51.663775245Z",
+     "year": 2020,
+     "genre": "Test",
+     "userRating": 0,
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "musicBrainzId": "",
+     "isCompilation": false,
+     "sortName": "test album",
+     "discTitles": [],
+     "originalReleaseDate": {},
+     "releaseDate": {},
+     "releaseTypes": [],
+     "recordLabels": [],
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "explicitStatus": "",
+     "version": ""
+    }
+   ],
+   "song": [
+    {
+     "id": "51NmJEzqlofYk4QxV8Lk8y",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 1",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 1,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "starred": "2026-12-09T16:41:51.66310754Z",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/01 - Tone 1.mp3",
+     "created": "2026-12-09T16:40:53.961306488Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 1",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    }
+   ]
+  }
+ },
+ "search3": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "searchResult3": {
+   "song": [
+    {
+     "id": "51NmJEzqlofYk4QxV8Lk8y",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 1",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 1,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "starred": "2026-12-09T16:41:51.66310754Z",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/01 - Tone 1.mp3",
+     "created": "2026-12-09T16:40:53.961306488Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 1",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    },
+    {
+     "id": "3RAvsT7oxPWFbRy8wvhD3j",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 2",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 2,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/02 - Tone 2.mp3",
+     "created": "2026-12-09T16:40:53.963120057Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 2",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    },
+    {
+     "id": "6nXFxe4Np5ZLYPSO1Fpz03",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 3",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 3,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/03 - Tone 3.mp3",
+     "created": "2026-12-09T16:40:53.964666829Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 3",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    }
+   ]
+  }
+ },
+ "search3:empty": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "searchResult3": {}
+ },
+ "getArtist": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "artist": {
+   "id": "4kqFOAfzcbEE22Bin8jHjV",
+   "name": "Test Artist",
+   "coverArt": "ar-4kqFOAfzcbEE22Bin8jHjV",
+   "albumCount": 1,
+   "artistImageUrl": "http://navidrome.test:4533/share/img/IMG?size=600",
+   "musicBrainzId": "",
+   "sortName": "test artist",
+   "roles": [
+    "albumartist",
+    "artist",
+    "maincredit"
+   ],
+   "album": [
+    {
+     "id": "0vJpY8QHqAkBN93njGsL6H",
+     "name": "Test Album",
+     "artist": "Test Artist",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "songCount": 3,
+     "duration": 9,
+     "created": "2026-12-09T16:40:53.958920163Z",
+     "starred": "2026-12-09T16:41:51.663775245Z",
+     "year": 2020,
+     "genre": "Test",
+     "userRating": 0,
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "musicBrainzId": "",
+     "isCompilation": false,
+     "sortName": "test album",
+     "discTitles": [],
+     "originalReleaseDate": {},
+     "releaseDate": {},
+     "releaseTypes": [],
+     "recordLabels": [],
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "explicitStatus": "",
+     "version": ""
+    }
+   ]
+  }
+ },
+ "getArtistInfo2": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "artistInfo2": {
+   "smallImageUrl": "http://navidrome.test:4533/share/img/IMG?size=300",
+   "mediumImageUrl": "http://navidrome.test:4533/share/img/IMG?size=600",
+   "largeImageUrl": "http://navidrome.test:4533/share/img/IMG?size=1200"
+  }
+ },
+ "getAlbum": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "album": {
+   "id": "0vJpY8QHqAkBN93njGsL6H",
+   "name": "Test Album",
+   "artist": "Test Artist",
+   "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+   "songCount": 3,
+   "duration": 9,
+   "created": "2026-12-09T16:40:53.958920163Z",
+   "starred": "2026-12-09T16:41:51.663775245Z",
+   "year": 2020,
+   "genre": "Test",
+   "userRating": 0,
+   "genres": [
+    {
+     "name": "Test"
+    }
+   ],
+   "musicBrainzId": "",
+   "isCompilation": false,
+   "sortName": "test album",
+   "discTitles": [],
+   "originalReleaseDate": {},
+   "releaseDate": {},
+   "releaseTypes": [],
+   "recordLabels": [],
+   "moods": [],
+   "artists": [
+    {
+     "id": "4kqFOAfzcbEE22Bin8jHjV",
+     "name": "Test Artist"
+    }
+   ],
+   "displayArtist": "Test Artist",
+   "explicitStatus": "",
+   "version": "",
+   "song": [
+    {
+     "id": "51NmJEzqlofYk4QxV8Lk8y",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 1",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 1,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "starred": "2026-12-09T16:41:51.66310754Z",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/01 - Tone 1.mp3",
+     "created": "2026-12-09T16:40:53.961306488Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 1",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    },
+    {
+     "id": "3RAvsT7oxPWFbRy8wvhD3j",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 2",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 2,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/02 - Tone 2.mp3",
+     "created": "2026-12-09T16:40:53.963120057Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 2",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    },
+    {
+     "id": "6nXFxe4Np5ZLYPSO1Fpz03",
+     "parent": "0vJpY8QHqAkBN93njGsL6H",
+     "isDir": false,
+     "title": "Tone 3",
+     "album": "Test Album",
+     "artist": "Test Artist",
+     "track": 3,
+     "year": 2020,
+     "genre": "Test",
+     "size": 24575,
+     "contentType": "audio/mpeg",
+     "suffix": "mp3",
+     "duration": 3,
+     "bitRate": 64,
+     "path": "Test Artist/Test Album/03 - Tone 3.mp3",
+     "created": "2026-12-09T16:40:53.964666829Z",
+     "albumId": "0vJpY8QHqAkBN93njGsL6H",
+     "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+     "type": "music",
+     "bpm": 0,
+     "comment": "",
+     "sortName": "tone 3",
+     "mediaType": "song",
+     "musicBrainzId": "",
+     "isrc": [],
+     "genres": [
+      {
+       "name": "Test"
+      }
+     ],
+     "replayGain": {},
+     "channelCount": 1,
+     "samplingRate": 44100,
+     "bitDepth": 0,
+     "moods": [],
+     "artists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayArtist": "Test Artist",
+     "albumArtists": [
+      {
+       "id": "4kqFOAfzcbEE22Bin8jHjV",
+       "name": "Test Artist"
+      }
+     ],
+     "displayAlbumArtist": "Test Artist",
+     "contributors": [],
+     "displayComposer": "",
+     "explicitStatus": "",
+     "groupings": [],
+     "works": [],
+     "movements": []
+    }
+   ]
+  }
+ },
+ "getSong": {
+  "status": "ok",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "song": {
+   "id": "51NmJEzqlofYk4QxV8Lk8y",
+   "parent": "0vJpY8QHqAkBN93njGsL6H",
+   "isDir": false,
+   "title": "Tone 1",
+   "album": "Test Album",
+   "artist": "Test Artist",
+   "track": 1,
+   "year": 2020,
+   "genre": "Test",
+   "size": 24575,
+   "contentType": "audio/mpeg",
+   "suffix": "mp3",
+   "starred": "2026-12-09T16:41:51.66310754Z",
+   "duration": 3,
+   "bitRate": 64,
+   "path": "Test Artist/Test Album/01 - Tone 1.mp3",
+   "created": "2026-12-09T16:40:53.961306488Z",
+   "albumId": "0vJpY8QHqAkBN93njGsL6H",
+   "artistId": "4kqFOAfzcbEE22Bin8jHjV",
+   "type": "music",
+   "bpm": 0,
+   "comment": "",
+   "sortName": "tone 1",
+   "mediaType": "song",
+   "musicBrainzId": "",
+   "isrc": [],
+   "genres": [
+    {
+     "name": "Test"
+    }
+   ],
+   "replayGain": {},
+   "channelCount": 1,
+   "samplingRate": 44100,
+   "bitDepth": 0,
+   "moods": [],
+   "artists": [
+    {
+     "id": "4kqFOAfzcbEE22Bin8jHjV",
+     "name": "Test Artist"
+    }
+   ],
+   "displayArtist": "Test Artist",
+   "albumArtists": [
+    {
+     "id": "4kqFOAfzcbEE22Bin8jHjV",
+     "name": "Test Artist"
+    }
+   ],
+   "displayAlbumArtist": "Test Artist",
+   "contributors": [],
+   "displayComposer": "",
+   "explicitStatus": "",
+   "groupings": [],
+   "works": [],
+   "movements": []
+  }
+ },
+ "bad": {
+  "subsonic-response": {
+   "status": "failed",
+   "version": "1.16.1",
+   "type": "navidrome",
+   "serverVersion": "0.65.0 (b2debbb3)",
+   "openSubsonic": true,
+   "error": {
+    "code": 40,
+    "message": "Wrong username or password"
+   }
+  }
+ },
+ "notfound": {
+  "status": "failed",
+  "version": "1.16.1",
+  "type": "navidrome",
+  "serverVersion": "0.65.0 (b2debbb3)",
+  "openSubsonic": true,
+  "error": {
+   "code": 70,
+   "message": "Song not found"
+  }
+ }
+}
