@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:dcterms="http://purl.org/dc/terms/">
+  <icon>/static/favicon.ico</icon>
+  <id>urn:uuid:2853dacf-ed79-42f5-8e8a-a7bb3d1ae6a2</id>
+  <updated>2026-12-09T16:46:18+00:00</updated>
+  <link rel="self"
+        href="/opds/new?"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="start"
+        href="/opds"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="up"
+        href="/opds"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+    <link rel="search"
+      href="/opds/osd"
+      type="application/opensearchdescription+xml"/>
+  <link type="application/atom+xml" rel="search" title="Search" href="/opds/search/{searchTerms}" />
+  <title>Calibre-Web</title>
+  <author>
+    <name>Calibre-Web</name>
+    <uri>https://github.com/janeczku/calibre-web</uri>
+  </author>
+  <entry>
+    <title>Second Book</title>
+    <id>urn:uuid:c16fea2f-53b8-4077-943e-761d2b8b627a</id>
+    <updated>2026-12-09T16:46:10+00:00</updated>
+      <author>
+        <name>Test Author</name>
+      </author>
+    <published>101-01-01T00:00:00+00:00</published>
+      <dcterms:language>eng</dcterms:language>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">
+        <p>A blank test book made locally.</p>
+    </div></content>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/3/epub/"
+          length="1371" title="EPUB" mtime="2026-12-09T16:46:10+00:00" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <title>Blank Book</title>
+    <id>urn:uuid:14fdf119-63d2-4f45-9159-8a23984da971</id>
+    <updated>2026-12-09T16:46:10+00:00</updated>
+      <author>
+        <name>Test Author</name>
+      </author>
+    <published>101-01-01T00:00:00+00:00</published>
+      <dcterms:language>eng</dcterms:language>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">
+        <p>A blank test book made locally.</p>
+    </div></content>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/2/epub/"
+          length="1370" title="EPUB" mtime="2026-12-09T16:46:10+00:00" type="application/epub+zip"/>
+  </entry>
+</feed>

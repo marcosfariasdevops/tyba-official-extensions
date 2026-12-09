@@ -1,0 +1,197 @@
+// Runs the bundled extension against feeds and answers from a throwaway Komga (trimmed, host renamed) and a Calibre-Web style feed written after its code.
+import { build } from "esbuild";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import assert from "node:assert/strict";
+
+const src = new URL("../src/index.ts", import.meta.url).pathname;
+const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
+const lib = await import("data:text/javascript," + encodeURIComponent((await build({ entryPoints: [src], bundle: true, write: false, format: "esm", target: "es2023" })).outputFiles[0].text));
+const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
+
+const K = "http://komga.test:25600";
+const CAT = K + "/opds/v1.2/catalog";
+const UA = "tyba-official-extensions/1.0.0 (opds)";
+const BASIC = "Basic " + Buffer.from("reader:s3cret").toString("base64");
+const SETTINGS = { server: CAT, username: "reader", password: "s3cret" };
+
+/** Answers http from a URL -> [status, body] table; anything else is a 404 and is listed in missed. */
+function run(table, set = SETTINGS) {
+  const log = [];
+  const missed = [];
+  globalThis.http = {
+    get: (url, o) => globalThis.http.fetch(url, o),
+    fetch: async (url, o = {}) => {
+      log.push({ url, headers: o.headers ?? {} });
+      const hit = table[url];
+      if (!hit) missed.push(url);
+      return { url, status: hit ? hit[0] : 404, headers: {}, body: hit ? hit[1] : "" };
+    },
+  };
+  globalThis.settings = { get: (k) => set[k] ?? null };
+  new Function(code)();
+  return { x: globalThis.extension, log, missed };
+}
+
+const komga = {
+  [CAT]: [200, fixture("komga-root.xml")],
+  [K + "/opds/v1.2/series"]: [200, fixture("komga-series-list.xml")],
+  [K + "/opds/v1.2/series/0SFTJ4CKXS79G"]: [200, fixture("komga-comic-series.xml")],
+  [K + "/opds/v1.2/books/latest"]: [200, fixture("komga-latest-books.xml")],
+  [K + "/opds/v1.2/search"]: [200, fixture("komga-osd.xml")],
+  [K + "/opds/v1.2/series?search=Test"]: [200, fixture("komga-search.xml")],
+};
+const LATEST = K + "/opds/v1.2/books/latest#";
+
+test("feeds lists the navigation entries of the catalog, and sends the user name and password only as HTTP Basic with a User-Agent", async () => {
+  const { x, log, missed } = run(komga);
+  const feeds = await x.feeds();
+  assert.deepEqual(missed, []);
+  assert.deepEqual(log[0], { url: CAT, headers: { "user-agent": UA, accept: log[0].headers.accept, authorization: BASIC } });
+  assert.deepEqual(feeds.slice(0, 2), [{ id: K + "/opds/v1.2/keep-reading", title: "Keep Reading" }, { id: K + "/opds/v1.2/ondeck", title: "On Deck" }]);
+  assert.equal(feeds.length, 9);
+  assert.ok(!feeds.some((f) => f.id === CAT), "the root holds no books, so it is not a feed of its own");
+});
+
+test("no user name means no authorization header (Kavita keeps its key in the address)", async () => {
+  const { x, log } = run({ [CAT]: [200, fixture("komga-root.xml")] }, { server: CAT });
+  await x.feeds();
+  assert.equal(log[0].headers.authorization, undefined);
+});
+
+test("a feed of books lists EPUBs as books and PSE entries as comics, with thumbnails; a CBZ-only entry would be skipped", async () => {
+  const { x } = run(komga);
+  const page = await x.feed(null, K + "/opds/v1.2/books/latest");
+  assert.equal(page.nextCursor, null);
+  assert.deepEqual(page.items.map((i) => [i.type, i.title, i.id]), [
+    ["book", "Test Author 2: Second Book", LATEST + "0SFTJ4CKSS94M"],
+    ["book", "Test Author 1: Blank Book", LATEST + "0SFTJ4CKXS79F"],
+    ["comic", "Test Comic 2: Test Comic 02", LATEST + "0SFTJ4CKXS79H"],
+    ["comic", "Test Comic 1: Test Comic 01", LATEST + "0SFTJ4CM1S345"],
+  ]);
+  assert.equal(page.items[0].thumbnail, K + "/opds/v1.2/books/0SFTJ4CKSS94M/thumbnail/small");
+  assert.deepEqual(page.items[0].creator, { id: "Test Author", name: "Test Author" });
+});
+
+test("navigation entries inside a feed are series cards; series() lists its books as one section and section() their entries", async () => {
+  const { x } = run(komga);
+  const list = await x.feed(null, K + "/opds/v1.2/series");
+  assert.deepEqual(list.items.map((i) => [i.kind, i.title]), [["series", "Test Author"], ["series", "Test Comic"]]);
+  const comic = list.items[1];
+  const s = await x.series(comic.id);
+  assert.equal(s.title, "Test Comic");
+  assert.equal(s.type, "comic");
+  assert.deepEqual(s.sections, [{ id: comic.id, title: "Test Comic", entryCount: 2 }]);
+  const sec = await x.section(comic.id, comic.id, null);
+  assert.equal(sec.items.length, 2);
+  assert.deepEqual(sec.items[0].entry, { seriesId: comic.id, seriesTitle: "Test Comic", sectionId: comic.id });
+});
+
+test("detail returns the entry with its plain-text description", async () => {
+  const { x } = run(komga);
+  const d = await x.detail(LATEST + "0SFTJ4CKXS79F");
+  assert.equal(d.item.title, "Test Author 1: Blank Book");
+  assert.equal(d.description, "epub - 1.3 KiB\n\nA blank test book made locally.");
+});
+
+test("book gives the EPUB link with the credentials, and refuses a comic", async () => {
+  const { x } = run(komga);
+  assert.deepEqual(await x.book(LATEST + "0SFTJ4CKXS79F"), {
+    epub: K + "/opds/v1.2/books/0SFTJ4CKXS79F/file/Blank%20Book.epub", headers: { "user-agent": UA, authorization: BASIC },
+  });
+  await assert.rejects(() => x.book(LATEST + "0SFTJ4CM1S345"), /no EPUB/);
+});
+
+test("pages streams a comic through its OPDS-PSE link, zero-based, one image per page", async () => {
+  const { x } = run(komga);
+  const p = await x.pages(LATEST + "0SFTJ4CM1S345");
+  assert.deepEqual(p.images.map((i) => i.url), [0, 1, 2].map((n) => K + "/opds/v1.2/books/0SFTJ4CM1S345/pages/" + n));
+  assert.deepEqual(p.headers, { "user-agent": UA, authorization: BASIC });
+  await assert.rejects(() => x.pages(LATEST + "0SFTJ4CKXS79F"), /page by page/);
+});
+
+test("search reads the OpenSearch description from the catalog's search link, then lists the result feed", async () => {
+  const { x, log, missed } = run(komga);
+  const page = await x.search("Test", null);
+  assert.deepEqual(missed, []);
+  assert.deepEqual(log.map((l) => l.url), [CAT, K + "/opds/v1.2/search", K + "/opds/v1.2/series?search=Test"]);
+  assert.deepEqual(page.items.map((i) => i.title), ["Test Author", "Test Comic"]);
+  await x.search("Test", null);
+  assert.equal(log.length, 4, "the template is kept, so the second search is one request");
+});
+
+test("OPDS 2.0: navigation, publications, a templated search link and acquisition links", async () => {
+  const feed = lib.parseFeed(fixture("komga-v2-latest.json"), K + "/opds/v2/libraries/books/latest");
+  assert.equal(feed.search.href, K + "/opds/v2/search{?query}");
+  assert.equal(lib.expand(feed.search.href, "blank book"), K + "/opds/v2/search?query=blank%20book");
+  const page = lib.listing(feed);
+  assert.equal(page.items.length, 2, "Komga's OPDS 2.0 has no page streaming, so its CBZ-only comics are not offered there");
+  assert.equal(page.items[0].type, "book");
+  assert.equal(page.items[0].title, "Second Book");
+  assert.equal(page.items[0].thumbnail, K + "/opds/v2/books/0SFTJ4CKSS94M/thumbnail");
+  const root = lib.parseFeed(fixture("komga-v2-root.json"), K + "/opds/v2/catalog");
+  assert.ok(root.entries.some((e) => lib.kindOf(e) === "nav"));
+  assert.ok(root.entries.some((e) => e.title === "Second Book"), "publications inside groups are read");
+});
+
+test("a link to another host is refused before any request, so credentials never leave the catalog", async () => {
+  const evil = fixture("komga-latest-books.xml").replace(K + "/opds/v1.2/books/0SFTJ4CKXS79F/file", "http://evil.test/file");
+  const { x, log } = run({ ...komga, [K + "/opds/v1.2/books/latest"]: [200, evil] });
+  await assert.rejects(() => x.book(LATEST + "0SFTJ4CKXS79F"), /not on the catalog's server/);
+  await assert.rejects(() => x.feed("http://evil.test/feed", null), /not on the catalog's server/);
+  assert.ok(log.every((l) => l.url.startsWith(K)));
+});
+
+test("Calibre-Web (real feeds): relative links, a navigation entry without rel, a templated atom search link that needs no second request", async () => {
+  const CW = "http://cw.test:8083";
+  const table = {
+    [CW + "/opds"]: [200, fixture("calibre-web-root.xml")],
+    [CW + "/opds/new"]: [200, fixture("calibre-web-new.xml")],
+    [CW + "/opds/search/blank%20book"]: [200, fixture("calibre-web-search.xml")],
+  };
+  const { x, log, missed } = run(table, { server: CW + "/opds" });
+  const feeds = await x.feeds();
+  assert.deepEqual(feeds.slice(0, 2), [{ id: CW + "/opds/books", title: "Alphabetical Books" }, { id: CW + "/opds/hot", title: "Hot Books" }]);
+  assert.ok(feeds.some((f) => f.id === CW + "/opds/new"));
+  const page = await x.feed(null, CW + "/opds/new");
+  assert.equal(page.nextCursor, null);
+  assert.deepEqual(page.items.map((i) => [i.type, i.title]), [["book", "Second Book"], ["book", "Blank Book"]]);
+  const b = page.items[1];
+  assert.equal(b.id, CW + "/opds/new#urn:uuid:14fdf119-63d2-4f45-9159-8a23984da971");
+  assert.equal(b.language, "eng");
+  assert.equal(b.publishedAtMillis, null, "Calibre's 0101 placeholder date is no date");
+  assert.deepEqual(b.creator, { id: "Test Author", name: "Test Author" });
+  const d = await x.detail(b.id);
+  assert.equal(d.description, "A blank test book made locally.");
+  const book = await x.book(b.id);
+  assert.equal(book.epub, CW + "/opds/download/2/epub/");
+  assert.equal(book.headers.authorization, undefined);
+  const found = await x.search("blank book", null);
+  assert.equal(found.items.length, 1);
+  assert.ok(!log.some((l) => l.url.endsWith("/osd")), "the templated atom link wins over the description");
+  assert.deepEqual(missed, []);
+});
+
+test("an OpenSearch description alone (no templated link) gives the template", () => {
+  const t = lib.openSearchTemplate(fixture("calibre-web-osd.xml"));
+  assert.equal(t, "/opds/search?query={searchTerms}");
+  assert.equal(lib.expand(t, "a b"), "/opds/search?query=a%20b");
+});
+
+test("resolve handles absolute, root-relative, relative and dot segments", () => {
+  const base = "http://h:1/a/b/feed?x=1";
+  assert.equal(lib.resolve(base, "http://o/p"), "http://o/p");
+  assert.equal(lib.resolve(base, "/z"), "http://h:1/z");
+  assert.equal(lib.resolve(base, "c"), "http://h:1/a/b/c");
+  assert.equal(lib.resolve(base, "../c"), "http://h:1/a/c");
+  assert.equal(lib.resolve(base, "?y=2"), "http://h:1/a/b/feed?y=2");
+});
+
+test("errors name the problem: no address, a refused login, not a catalog", async () => {
+  await assert.rejects(() => run({}, {}).x.feeds(), /set the catalog address/);
+  await assert.rejects(() => run({}, { server: "ftp://x" }).x.feeds(), /http:\/\//);
+  await assert.rejects(() => run({ [CAT]: [401, ""] }).x.feeds(), /user name or password/);
+  await assert.rejects(() => run({ [CAT]: [200, "<html></html>"] }).x.feeds(), /OPDS catalog/);
+  await assert.rejects(() => run(komga).x.detail("nohash"), /bad id/);
+  await assert.rejects(() => run(komga).x.detail(LATEST + "gone"), /no longer in its feed/);
+});
