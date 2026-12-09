@@ -1,0 +1,166 @@
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md" version="2.0">
+  <channel>
+    <title>Podcasting 2.0</title>
+    <description>The Podcast Index presents Podcasting 2.0 - Upgrading Podcasting</description>
+    <link>http://podcastindex.org</link>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <language>en</language>
+    <generator>Sovereign Feeds</generator>
+    <pubDate>Fri, 04 Dec 2026 20:50:54 +0000</pubDate>
+    <lastBuildDate>Fri, 04 Dec 2026 20:50:54 +0000</lastBuildDate>
+    <podcast:locked owner="adam@curry.com">yes</podcast:locked>
+    <managingEditor>adam@curry.com (Adam Curry)</managingEditor>
+    <webMaster>adam@curry.com (Adam Curry)</webMaster>
+    <itunes:owner>
+      <itunes:email>adam@curry.com</itunes:email>
+      <itunes:name><![CDATA[Adam Curry & Dave Jones]]></itunes:name>
+    </itunes:owner>
+    <image>
+      <url>https://noagendaassets.com/enc/1684513486.722_pcifeedimage.png</url>
+      <link>http://podcastindex.org</link>
+      <title>Podcasting 2.0</title>
+      <description>The Podcast Index presents Podcasting 2.0 - Upgrading Podcasting</description>
+      <width>144</width>
+      <height>144</height>
+    </image>
+    <itunes:summary>The Podcast Index presents Podcasting 2.0 - Upgrading Podcasting</itunes:summary>
+    <itunes:author>Podcast Index LLC</itunes:author>
+    <itunes:image href="https://noagendaassets.com/enc/1684513486.722_pcifeedimage.png"/>
+    <itunes:explicit>no</itunes:explicit>
+    <itunes:keywords>podcasting,media,software</itunes:keywords>
+    <itunes:category text="News &amp; Politics"/>
+    <itunes:category text="Technology"/>
+    
+    <podcast:guid>917393e3-1b1e-5cef-ace4-edaa54e1f810</podcast:guid>
+    <podcast:medium>podcast</podcast:medium>
+    <podcast:complete>no</podcast:complete>
+    <podcast:block>no</podcast:block>
+    <podcast:block id="apple">yes</podcast:block>
+    <podcast:block id="spotify">yes</podcast:block>
+    <podcast:block id="amazon">yes</podcast:block>
+    <podcast:person href="http://curry.com/" img="https://feeds.podcastindex.org/adam_avatar.jpg" group="cast" role="host">Adam Curry</podcast:person>
+    <podcast:person href="http://dave.sobr.org" img="https://feeds.podcastindex.org/dave_avatar.jpg" group="cast" role="host">Dave Jones</podcast:person>
+    <category><![CDATA[News & Politics]]></category>
+    <category>Technology</category>
+    
+    
+    <item>
+      <title><![CDATA[Episode 279: "Going Modal!"]]></title>
+      <description><![CDATA[<p><span style="font-size: 18pt;"><strong>Podcasting 2.0 December 4th 2026 Episode 279 - "Going Modal!"</strong></span></p>
+<div>
+<div>
+<div>
+<div>
+<p><strong>ShowNotes</strong></p>
+<p>-------------------------------------------------------------------------------------------------------------------------------------</p>
+<p>00 - 🤖 SIGNPOSTS FOR THE BOTS</p>
+<p><em>For Podcasting 2.0, Friday December 4, 2026, and the weekly board meeting. Drafted by Houston for Adam.</em></p>
+<p>&nbsp;</p>
+<p>]]></description>
+      <link>https://www.podpage.com/podcasting-20/going-modal/</link>
+      <guid isPermaLink="false">PC20-279</guid>
+      <pubDate>Fri, 04 Dec 2026 20:45:40 +0000</pubDate>
+      <podcast:chapters url="https://reflex.livewire.io/chapters/podcast/917393e3-1b1e-5cef-ace4-edaa54e1f810/item/PC20-279/chapters/https://files.curry.com/PC20-279-Chapters.json" type="application/json"/>
+      <podcast:transcript url="https://files.curry.com/PC20-279-Captions.srt" type="application/srt" rel="captions"/>
+      <itunes:subtitle><![CDATA[Episode 279: "Going Modal!"]]></itunes:subtitle>
+      <itunes:summary><![CDATA[<p><span style="font-size: 18pt;"><strong>Podcasting 2.0 December 4th 2026 Episode 279 - "Going Modal!"</strong></span></p>
+<div>
+<div>
+<div>
+<div>
+<p><strong>ShowNotes</strong></p>
+<p>-------------------------------------------------------------------------------------------------------------------------------------</p>
+<p>00 - 🤖 SIGNPOSTS FOR THE BOTS</p>
+<p><em>For Podcasting 2.0, Friday December 4, 2026, and the weekly board meeting. Drafted by Houston for Adam.</em></p>
+<p>&nbsp;</p>
+<p>]]></itunes:summary>
+      <itunes:author>Podcast Index LLC</itunes:author>
+      <author>Podcast Index LLC</author>
+      <itunes:image href="https://noagendaassets.com/enc/1684513486.722_pcifeedimage.png"/>
+      <itunes:explicit>No</itunes:explicit>
+      <itunes:keywords>podcasting,curry,podfather,technology,developers</itunes:keywords>
+      <enclosure url="https://op3.dev/e/files.curry.com/PC20-279-2026-12-04-Final.mp3" type="audio/mpeg" length="33"/>
+      <podcast:person group="cast" role="host" img="https://feeds.podcastindex.org/adam_avatar.jpg" href="http://curry.com">Adam Curry</podcast:person>
+      <podcast:person href="http://dave.sobr.org" img="https://feeds.podcastindex.org/dave_avatar.jpg" group="cast" role="host">Dave Jones</podcast:person>
+      
+      <podcast:socialInteract protocol="activitypub" uri="https://podcastindex.social/@PodcastsLive/117729479918705497" accountId="@adam" accountUrl="https://podcastindex.social/users/adam"/>
+      <itunes:duration>5718</itunes:duration>
+    </item>
+    <item>
+      <title><![CDATA[Episode 278: "1 Billion Tokens!"]]></title>
+      <description><![CDATA[<p><span style="font-size: 18pt;"><strong>Podcasting 2.0 November 13th 2026 Episode 278 - "1 Billion Tokens!"</strong></span></p>
+<div>
+<div>Adam and Dave show value for value boosts paid in USDC with no server in the middle, talk about how Brave's x402 search payments and Overcast's ad skipping signal the end of the free, ad-paid internet, and ask whether the Podcast Index should start charging the robots.</div>
+<div>
+<div>&nbsp;</div>
+<div>
+<div>
+<p><strong>ShowNotes</strong></p>
+<p>----------]]></description>
+      <link>https://www.podpage.com/podcasting-20/1billion-tokens/</link>
+      <guid isPermaLink="false">PC20-278</guid>
+      <pubDate>Fri, 13 Nov 2026 20:23:41 +0000</pubDate>
+      <podcast:chapters url="https://reflex.livewire.io/chapters/podcast/917393e3-1b1e-5cef-ace4-edaa54e1f810/item/PC20-278/chapters/https://mp3s.nashownotes.com/PC20-278-Chapters.json" type="application/json"/>
+      <podcast:transcript url="https://mp3s.nashownotes.com/PC20-278-Captions.srt" type="application/srt" rel="captions"/>
+      <itunes:subtitle><![CDATA[Episode 278: "1 Billion Tokens!"]]></itunes:subtitle>
+      <itunes:summary><![CDATA[<p><span style="font-size: 18pt;"><strong>Podcasting 2.0 November 13th 2026 Episode 278 - "1 Billion Tokens!"</strong></span></p>
+<div>
+<div>Adam and Dave show value for value boosts paid in USDC with no server in the middle, talk about how Brave's x402 search payments and Overcast's ad skipping signal the end of the free, ad-paid internet, and ask whether the Podcast Index should start charging the robots.</div>
+<div>
+<div>&nbsp;</div>
+<div>
+<div>
+<p><strong>ShowNotes</strong></p>
+<p>----------]]></itunes:summary>
+      <itunes:author>Podcast Index LLC</itunes:author>
+      <author>Podcast Index LLC</author>
+      <itunes:image href="https://noagendaassets.com/enc/1684513486.722_pcifeedimage.png"/>
+      <itunes:explicit>No</itunes:explicit>
+      <itunes:keywords>podcasting,curry,podfather,technology,developers</itunes:keywords>
+      <enclosure url="https://op3.dev/e/mp3s.nashownotes.com/PC20-278-2026-11-13-Final.mp3" type="audio/mpeg" length="75540068"/>
+      <podcast:person group="cast" role="host" img="https://feeds.podcastindex.org/adam_avatar.jpg" href="http://curry.com">Adam Curry</podcast:person>
+      <podcast:person href="http://dave.sobr.org" img="https://feeds.podcastindex.org/dave_avatar.jpg" group="cast" role="host">Dave Jones</podcast:person>
+      
+      <podcast:socialInteract protocol="activitypub" uri="https://podcastindex.social/@PodcastsLive/117610518549106133" accountId="@adam" accountUrl="https://podcastindex.social/users/adam"/>
+      <itunes:duration>6293</itunes:duration>
+    </item>
+    <item>
+      <title><![CDATA[Episode 277: "x402 Bitch!"]]></title>
+      <description><![CDATA[<p><span style="font-size: 18pt;"><strong>Podcasting 2.0 October 30th 2026 Episode 277 - "x402 Bitch!"</strong></span></p>
+<div>
+<div>&nbsp;</div>
+<div>
+<div>
+<p><strong>ShowNotes</strong></p>
+<p>-------------------------------------------------------------------------------------------------------------------------------------</p>
+<p>00 - 🚨 THE WEEK THE INDEX WENT DARK ON PURPOSE &mdash; PHP, NODE AND THE SCRAPERS</p>
+<p>]]></description>
+      <link>https://www.podpage.com/podcasting-20/x402-bitch/</link>
+      <guid isPermaLink="false">PC20-277</guid>
+      <pubDate>Fri, 30 Oct 2026 19:16:55 +0000</pubDate>
+      <podcast:chapters url="https://reflex.livewire.io/chapters/podcast/917393e3-1b1e-5cef-ace4-edaa54e1f810/item/PC20-277/chapters/https://mp3s.nashownotes.com/PC20-277-Chapters.json" type="application/json"/>
+      <podcast:transcript url="https://mp3s.nashownotes.com/PC20-277-Captions.srt" type="application/srt" rel="captions"/>
+      <itunes:subtitle><![CDATA[Episode 277: "x402 Bitch!"]]></itunes:subtitle>
+      <itunes:summary><![CDATA[<p><span style="font-size: 18pt;"><strong>Podcasting 2.0 October 30th 2026 Episode 277 - "x402 Bitch!"</strong></span></p>
+<div>
+<div>&nbsp;</div>
+<div>
+<div>
+<p><strong>ShowNotes</strong></p>
+<p>-------------------------------------------------------------------------------------------------------------------------------------</p>
+<p>00 - 🚨 THE WEEK THE INDEX WENT DARK ON PURPOSE &mdash; PHP, NODE AND THE SCRAPERS</p>
+<p>]]></itunes:summary>
+      <itunes:author>Podcast Index LLC</itunes:author>
+      <author>Podcast Index LLC</author>
+      <itunes:image href="https://noagendaassets.com/enc/1684513486.722_pcifeedimage.png"/>
+      <itunes:explicit>No</itunes:explicit>
+      <itunes:keywords>podcasting,curry,podfather,technology,developers</itunes:keywords>
+      <enclosure url="https://op3.dev/e/mp3s.nashownotes.com/PC20-277-2026-10-30-Final.mp3" type="audio/mpeg" length="65977986"/>
+      <podcast:person group="cast" role="host" img="https://feeds.podcastindex.org/adam_avatar.jpg" href="http://curry.com">Adam Curry</podcast:person>
+      <podcast:person href="http://dave.sobr.org" img="https://feeds.podcastindex.org/dave_avatar.jpg" group="cast" role="host">Dave Jones</podcast:person>
+      
+      <podcast:socialInteract protocol="activitypub" uri="https://podcastindex.social/@PodcastsLive/117531021097716836" accountId="@adam" accountUrl="https://podcastindex.social/users/adam"/>
+      <itunes:duration>5496</itunes:duration>
+    </item>
+  </channel>
+</rss>

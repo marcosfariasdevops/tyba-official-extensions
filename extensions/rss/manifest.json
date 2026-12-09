@@ -1,0 +1,33 @@
+{
+  "id": "rss",
+  "name": "Podcast feeds",
+  "version": "1.0.0",
+  "minApi": "1.33.0",
+  "domains": [],
+  "userDomains": true,
+  "types": [
+    "podcast",
+    "video"
+  ],
+  "capabilities": [
+    "feed",
+    "creator",
+    "detail",
+    "streams"
+  ],
+  "settings": [
+    {
+      "key": "feed",
+      "type": "server",
+      "title": "Feed address",
+      "hint": "https://example.org/podcast/feed.xml"
+    },
+    {
+      "key": "more",
+      "type": "text",
+      "title": "More feeds",
+      "hint": "Feed addresses separated by spaces"
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABqklEQVR4nO2bMU7EMBBF5wgcgSPkCD5CjpDeDQU1oqMMLXdYiYqWHGFFS5MToEhmWYFYMLIUIxSCEkV4/8QzI/3+/7d2xsl6iGaUs2ScpdpZapylzlnyTNX1HoNXMyfbVPDKWWoZBFuq4L1aErxwlrYMAvyXQpZibviS+TJfqpCpnBMebTS1xiH0yz7HX35sJfzeDpnt+Slth+ErBqaOreongDW3uqVqY3jDwAxKhvpTE9oISjX1R0e0EZQaEtL6/lJHDExApQDQBtBSAGgDaCUH8P5w63cXp/CgMAChPvedf92cwcPCAMQ6PDZ+d1XAQ8MAxHq7u4QHhwII9fHU+pdrIxfA92q4r/3z+YlcAPEhub8p5QKIhWiZrAB4QMtkByDWsVomWwCxUrdM9gB84pa5CgCxUrTMVQHwCVqmAlgTALFbQPRDUGwbFHsQEn0UFvsyJPp1WOwHEdGfxMR+FBX7WVz0HyPi/xrjLgWANoCWAkAbQEuvyelFSb0qK/yytPjr8jowoSMzOjSlY3MjEHJcCdODk4PtkNMzYf7o7ACEzOHpERDZjs9/ATLLVtMXeC0WAAAAAElFTkSuQmCC"
+}

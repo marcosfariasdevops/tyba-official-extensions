@@ -1,0 +1,30 @@
+{
+  "version": "1.2.0",
+  "title": "Podcasting 2.0 — Episode 279: Going Modal",
+  "podcastName": "Podcasting 2.0",
+  "author": "Adam Curry & Dave Jones",
+  "fileName": "PC20-279-2026-12-04-Final.mp3",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Going Modal! Welcome to the Boardroom"
+    },
+    {
+      "startTime": 95,
+      "title": "CurryCaster: 500 Copies, Five Donors",
+      "url": "https://currycaster.com/"
+    },
+    {
+      "startTime": 156,
+      "title": "From CurryCaster to the Godcaster Studio"
+    },
+    {
+      "startTime": 228,
+      "title": "Jive Coding: Your Scope Grows to Fill the Time"
+    },
+    {
+      "startTime": 275,
+      "title": "Godcaster U Six: Replacing the Radio Automation Box"
+    }
+  ]
+}
