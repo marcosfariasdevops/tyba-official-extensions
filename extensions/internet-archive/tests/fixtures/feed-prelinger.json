@@ -7,7 +7,10 @@
    "date": "1935-01-01T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "title": "About Bananas",
-   "runtime": "11:03"
+   "runtime": "11:03",
+   "collection": [
+    "prelinger"
+   ]
   },
   {
    "mediatype": "movies",
@@ -16,7 +19,10 @@
    "date": "1946-01-01T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "title": "Doctor in Industry (Part I)",
-   "runtime": "18:47"
+   "runtime": "18:47",
+   "collection": [
+    "prelinger"
+   ]
   },
   {
    "mediatype": "movies",
@@ -25,7 +31,10 @@
    "date": "1953-01-01T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "title": "Health: Your Posture",
-   "runtime": "10:20"
+   "runtime": "10:20",
+   "collection": [
+    "prelinger"
+   ]
   },
   {
    "mediatype": "movies",
@@ -34,7 +43,10 @@
    "date": "1954-10-23T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "title": "From the Ground Up",
-   "runtime": "18:31"
+   "runtime": "18:31",
+   "collection": [
+    "prelinger"
+   ]
   }
  ],
  "cursor": "W3siZG93bmxvYWRzIjoxNTIzMTJ9LHsiaWRlbnRpZmllclNvcnRlciI6IlNoYWtlSGFuMTk3MCJ9XQ==",

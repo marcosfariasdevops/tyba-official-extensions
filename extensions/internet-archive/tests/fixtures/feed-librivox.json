@@ -8,7 +8,10 @@
    "date": "2006-11-02T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "runtime": "1:12:14",
-   "language": "eng"
+   "language": "eng",
+   "collection": [
+    "librivoxaudio"
+   ]
   },
   {
    "identifier": "alice_in_wonderland_librivox",
@@ -17,7 +20,10 @@
    "mediatype": "audio",
    "date": "2006-01-11T00:00:00Z",
    "runtime": "2:58:51",
-   "language": "eng"
+   "language": "eng",
+   "collection": [
+    "librivoxaudio"
+   ]
   },
   {
    "identifier": "tom_sawyer_librivox",
@@ -27,7 +33,10 @@
    "date": "2006-05-01T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "runtime": "6:46:12",
-   "language": "eng"
+   "language": "eng",
+   "collection": [
+    "librivoxaudio"
+   ]
   },
   {
    "identifier": "adventures_holmes",
@@ -37,7 +46,10 @@
    "date": "2007-03-10T00:00:00Z",
    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
    "runtime": "10:17:59",
-   "language": "eng"
+   "language": "eng",
+   "collection": [
+    "librivoxaudio"
+   ]
   }
  ],
  "cursor": "W3siZG93bmxvYWRzIjoxODUxNzY4fSx7ImlkZW50aWZpZXJTb3J0ZXIiOiJtZW1vaXJzb2ZzaGVybG9ja2hvbG1lc3YzXzE1MDJfbGlicml2b3gifV0=",

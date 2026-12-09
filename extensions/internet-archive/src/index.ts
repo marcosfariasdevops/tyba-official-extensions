@@ -194,10 +194,10 @@ type MediaKey = "prelinger" | "librivox" | "oldtimeradio";
 interface MediaSource { collection: string; mediatype: "movies" | "audio"; type: "video" | "music"; title: string; fields: string; lang: boolean; strict: boolean }
 // why: the scrape API answers a sorted request from a cache keyed on sort, fields and count, not on q (seen 2026-12-09: Popular of one collection came back for another), so every source asks for its own field order
 const MEDIA: Record<MediaKey, MediaSource> = {
-  prelinger: { collection: "prelinger", mediatype: "movies", type: "video", title: "Prelinger Archives films", fields: "identifier,title,creator,date,licenseurl,mediatype,runtime", lang: false, strict: false },
-  librivox: { collection: "librivoxaudio", mediatype: "audio", type: "music", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime", lang: true, strict: false },
+  prelinger: { collection: "prelinger", mediatype: "movies", type: "video", title: "Prelinger Archives films", fields: "identifier,title,creator,date,licenseurl,mediatype,runtime,collection", lang: false, strict: false },
+  librivox: { collection: "librivoxaudio", mediatype: "audio", type: "music", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", lang: true, strict: false },
   // why: oldtimeradio is uploaded by anyone, so an item needs an open licenseurl or a rights note saying public domain
-  oldtimeradio: { collection: "oldtimeradio", mediatype: "audio", type: "music", title: "Old Time Radio", fields: "identifier,title,date,creator,rights,licenseurl,mediatype,runtime", lang: false, strict: true },
+  oldtimeradio: { collection: "oldtimeradio", mediatype: "audio", type: "music", title: "Old Time Radio", fields: "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", lang: false, strict: true },
 };
 const MEDIA_KEYS = Object.keys(MEDIA) as MediaKey[];
 // why: NC and ND licences are left out until the repo decides on them
@@ -242,13 +242,13 @@ function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
   };
 }
 
-/** A scrape response of a media source as a page: only items with an open licence. */
+/** A scrape response of a media source as a page: only items that are in the source's collection and have an open licence. */
 export function mediaListing(key: MediaKey, body: { items?: Raw[]; cursor?: string }): Page<Item> {
   const src = MEDIA[key];
   const items: Item[] = [];
   for (const d of body.items ?? []) {
     const id = first(d.identifier);
-    if (id && ID.test(id) && first(d.mediatype) === src.mediatype && mediaLicenceOk(src, d.licenseurl, d.rights)) items.push(toMediaItem(id, d, src));
+    if (id && ID.test(id) && first(d.mediatype) === src.mediatype && list(d.collection).includes(src.collection) && mediaLicenceOk(src, d.licenseurl, d.rights)) items.push(toMediaItem(id, d, src));
   }
   return { items, nextCursor: body.cursor ?? null };
 }
@@ -267,14 +267,14 @@ const publicFiles = (files: Raw[]) => files.filter((f) => f.private !== "true" &
 const AUDIO_FORMATS = ["64Kbps MP3", "VBR MP3", "128Kbps MP3", "32Kbps MP3", "24Kbps MP3", "MP3"];
 const VIDEO_FORMATS = ["h.264", "MPEG4", "512Kb MPEG4", "h.264 HD", "Ogg Video"];
 
-/** The MP3 files of an audio item in play order, all of one format (the smallest listed first). */
+/** The MP3 files of an audio item in play order, all of one format: the first of AUDIO_FORMATS that is listed, else the MP3 format with the most files. */
 export function audioFiles(files: Raw[]): Raw[] {
-  const pub = publicFiles(files);
-  for (const fmt of AUDIO_FORMATS) {
-    const hit = pub.filter((f) => f.format === fmt && /\.mp3$/i.test(f.name as string));
-    if (hit.length) return hit.sort((x, y) => (Number(x.track) || 0) - (Number(y.track) || 0) || (x.name as string).localeCompare(y.name as string, "en", { numeric: true }));
-  }
-  return [];
+  const pub = publicFiles(files).filter((f) => /\.mp3$/i.test(f.name as string));
+  const byFormat = new Map<string, Raw[]>();
+  for (const f of pub) byFormat.set(String(f.format), [...(byFormat.get(String(f.format)) ?? []), f]);
+  let hit = AUDIO_FORMATS.map((fmt) => byFormat.get(fmt)).find((l) => l?.length);
+  if (!hit) for (const l of byFormat.values()) if (!hit || l.length > hit.length) hit = l;
+  return (hit ?? []).sort((x, y) => (Number(x.track) || 0) - (Number(y.track) || 0) || (x.name as string).localeCompare(y.name as string, "en", { numeric: true }));
 }
 
 /** The playable video files of an item as streams, MP4 before OGV, tallest first. */
@@ -290,7 +290,6 @@ export function videoStreams(files: Raw[], id: string): Stream[] {
   return out.sort((x, y) => x.rank - y.rank || (y.height ?? 0) - (x.height ?? 0)).map(({ rank, ...s }) => s);
 }
 
-const AUDIO_FILE = /\.(?:mp3|ogg|oga|m4a)$/i;
 const audioStream = (id: string, name: string): Stream => ({
   url: downloadUrl(id, name),
   kind: "audio-only",
@@ -348,7 +347,8 @@ const extension: Extension = {
   },
   async feed(cursor, section) {
     const c = checkCursor(cursor);
-    const s = SECTIONS.find((x) => x.id === section) ?? SECTIONS[0];
+    const s = section === null || section === undefined ? SECTIONS[0] : SECTIONS.find((x) => x.id === section);
+    if (!s) throw new Error(`Internet Archive: unknown feed ${section}`);
     return s.key ? mediaListing(s.key, await get(mediaUrl(s.key, s.sort, c))) : listing(await get(scrapeUrl(null, s.sort, c)));
   },
   async search(query, cursor) {
@@ -369,13 +369,16 @@ const extension: Extension = {
       views: null,
     };
   },
-  // why: a part id is "<item>/<file>" from detail(), so playing a chapter costs no metadata request
+  // why: a part id is "<item>/<file>" from detail(); it is checked against the item's metadata again, so a made-up id never gets a URL
   async streams(id) {
     const slash = id.indexOf("/");
     if (slash > 0) {
+      const item = checkId(id.slice(0, slash));
       const file = id.slice(slash + 1);
-      if (!AUDIO_FILE.test(file) || file.split("/").some((p) => p === "" || p === "." || p === "..")) throw new Error("Internet Archive: bad part id");
-      return { streams: [audioStream(checkId(id.slice(0, slash)), file)], playerHeaders: { "user-agent": UA } };
+      const m = await itemMeta(item);
+      const key = kindOf(m);
+      if (!key || MEDIA[key].type !== "music" || !audioFiles(m.files ?? []).some((f) => f.name === file)) throw new Error("Internet Archive: unknown part");
+      return { streams: [audioStream(item, file)], playerHeaders: { "user-agent": UA } };
     }
     const m = await itemMeta(id);
     const key = kindOf(m);

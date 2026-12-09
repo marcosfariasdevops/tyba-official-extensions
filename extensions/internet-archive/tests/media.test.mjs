@@ -15,9 +15,9 @@ const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
   `&fields=${fields}&count=100&sorts=${encodeURIComponent(sort)}` + (cursor ? "&cursor=" + encodeURIComponent(cursor) : "");
-const PRE = (sort = "downloads desc", cursor) => media("prelinger", "movies", "identifier,title,creator,date,licenseurl,mediatype,runtime", sort, "", cursor);
-const LIB = (sort = "downloads desc", extra = " AND language:(eng OR English)") => media("librivoxaudio", "audio", "identifier,creator,title,date,language,licenseurl,mediatype,runtime", sort, extra);
-const OTR = (sort = "downloads desc") => media("oldtimeradio", "audio", "identifier,title,date,creator,rights,licenseurl,mediatype,runtime", sort);
+const PRE = (sort = "downloads desc", cursor) => media("prelinger", "movies", "identifier,title,creator,date,licenseurl,mediatype,runtime,collection", sort, "", cursor);
+const LIB = (sort = "downloads desc", extra = " AND language:(eng OR English)") => media("librivoxaudio", "audio", "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", sort, extra);
+const OTR = (sort = "downloads desc") => media("oldtimeradio", "audio", "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", sort);
 const meta = (id) => "https://archive.org/metadata/" + id;
 
 function run(table = {}, opts = {}) {
@@ -89,12 +89,12 @@ test("every source asks with its own field list (the scrape cache ignores q for 
 test("oldtimeradio keeps open licences and public-domain notes, drops NC/ND and unlicensed items", async () => {
   const body = json("feed-otr.json");
   body.items.push(
-    { identifier: "rights-only", title: "R", mediatype: "audio", rights: "This is in the Public Domain" },
-    { identifier: "no-licence", title: "N", mediatype: "audio" },
-    { identifier: "by-sa", title: "S", mediatype: "audio", licenseurl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-    { identifier: "by-nc-nd", title: "X", mediatype: "audio", licenseurl: "http://creativecommons.org/licenses/by-nc-nd/4.0/", rights: "public domain" },
-    { identifier: "mark", title: "M", mediatype: "audio", licenseurl: "http://creativecommons.org/publicdomain/mark/1.0/" },
-    { identifier: "movie", title: "V", mediatype: "movies", licenseurl: "http://creativecommons.org/publicdomain/zero/1.0/" },
+    { identifier: "rights-only", title: "R", mediatype: "audio", collection: ["oldtimeradio"], rights: "This is in the Public Domain" },
+    { identifier: "no-licence", title: "N", mediatype: "audio", collection: ["oldtimeradio"] },
+    { identifier: "by-sa", title: "S", mediatype: "audio", collection: ["oldtimeradio"], licenseurl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    { identifier: "by-nc-nd", title: "X", mediatype: "audio", collection: ["oldtimeradio"], licenseurl: "http://creativecommons.org/licenses/by-nc-nd/4.0/", rights: "public domain" },
+    { identifier: "mark", title: "M", mediatype: "audio", collection: ["oldtimeradio"], licenseurl: "http://creativecommons.org/publicdomain/mark/1.0/" },
+    { identifier: "movie", title: "V", mediatype: "movies", collection: ["oldtimeradio"], licenseurl: "http://creativecommons.org/publicdomain/zero/1.0/" },
   );
   const { x } = run({ [OTR()]: [200, JSON.stringify(body)] });
   const page = await x.feed(null, "oldtimeradio");
@@ -104,9 +104,9 @@ test("oldtimeradio keeps open licences and public-domain notes, drops NC/ND and 
 test("Prelinger and LibriVox drop NC/ND and unknown licences but keep items that declare none", async () => {
   const body = json("feed-prelinger.json");
   body.items.push(
-    { identifier: "nc", title: "N", mediatype: "movies", licenseurl: "https://creativecommons.org/licenses/by-nc/3.0/" },
-    { identifier: "odd", title: "O", mediatype: "movies", licenseurl: "https://example.com/terms" },
-    { identifier: "none", title: "Y", mediatype: "movies" },
+    { identifier: "nc", title: "N", mediatype: "movies", collection: ["prelinger"], licenseurl: "https://creativecommons.org/licenses/by-nc/3.0/" },
+    { identifier: "odd", title: "O", mediatype: "movies", collection: ["prelinger"], licenseurl: "https://example.com/terms" },
+    { identifier: "none", title: "Y", mediatype: "movies", collection: ["prelinger"] },
   );
   const { x } = run({ [PRE()]: [200, JSON.stringify(body)] });
   const ids = (await x.feed(null, "prelinger")).items.map((i) => i.id);
@@ -152,12 +152,48 @@ test("a LibriVox book is a list of MP3 parts in order, one format only", async (
   assert.equal(d.parts[0].durationSeconds, 506);
 });
 
-test("a part streams without a metadata request and a bad part id is refused", async () => {
-  const { x, log } = run();
+test("a part is checked against the item's metadata before it gets a URL", async () => {
+  const table = { [meta("art_of_war_librivox")]: [200, fixture("metadata-librivox.json")] };
+  const { x, log } = run(table);
   const s = await x.streams("art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3");
-  assert.deepEqual(log, []);
+  assert.equal(log.length, 1);
   assert.deepEqual(s.streams, [{ url: "https://archive.org/download/art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3", kind: "audio-only", mimeType: "audio/mpeg" }]);
-  for (const bad of ["x/../etc.mp3", "x/a.exe", "x/", "/a.mp3", "bad id/a.mp3"]) await assert.rejects(() => x.streams(bad));
+  for (const bad of ["art_of_war_librivox/not_listed.mp3", "art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3", "art_of_war_librivox/../etc.mp3"]) await assert.rejects(() => run(table).x.streams(bad), /unknown part/);
+  for (const bad of ["/a.mp3", "bad id/a.mp3"]) await assert.rejects(() => run(table).x.streams(bad));
+  const other = json("metadata-librivox.json");
+  other.metadata.collection = ["opensource_audio"];
+  await assert.rejects(() => run({ [meta("art_of_war_librivox")]: [200, JSON.stringify(other)] }).x.streams("art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3"), /not an open/);
+  const film = run({ [meta("AboutBan1935")]: [200, fixture("metadata-prelinger.json")] });
+  await assert.rejects(() => film.x.streams("AboutBan1935/AboutBan1935.mp4"), /unknown part/);
+});
+
+test("an item that is not in the source's collection is dropped from its feed", async () => {
+  const body = json("feed-prelinger.json");
+  body.items.push({ identifier: "foreign", title: "F", mediatype: "movies", licenseurl: "http://creativecommons.org/publicdomain/zero/1.0/", collection: ["opensource_movies"] }, { identifier: "nocoll", title: "G", mediatype: "movies" });
+  const { x } = run({ [PRE()]: [200, JSON.stringify(body)] });
+  assert.deepEqual((await x.feed(null, "prelinger")).items.map((i) => i.id), ["AboutBan1935", "Doctorin1946", "HealthYo1953", "FromtheG1954"]);
+});
+
+test("an unknown feed id throws before any request", async () => {
+  const { x, log } = run();
+  await assert.rejects(() => x.feed(null, "nope"), /unknown feed/);
+  assert.deepEqual(log, []);
+});
+
+test("an item's language is read from a MARC code, an English name or a list of them", async () => {
+  const body = { items: ["eng", "English", ["fre", "French"], "klingon", undefined].map((language, i) => ({ identifier: "l" + i, title: "L", mediatype: "audio", language, collection: ["librivoxaudio"] })) };
+  const { x } = run({ [LIB()]: [200, JSON.stringify(body)] });
+  assert.deepEqual((await x.feed(null, "librivox")).items.map((i) => i.language), ["en", "en", "fr", null, null]);
+});
+
+test("without a preferred format the MP3 format with the most files plays", async () => {
+  const files = [
+    { name: "a.mp3", format: "56Kbps MP3" }, { name: "b.mp3", format: "56Kbps MP3" }, { name: "c.mp3", format: "96Kbps MP3" },
+    { name: "x.ogg", format: "Ogg Vorbis" }, { name: "p.mp3", format: "56Kbps MP3", private: "true" },
+  ];
+  const meta1 = { metadata: { identifier: "odd", title: "O", mediatype: "audio", collection: ["oldtimeradio"], licenseurl: "http://creativecommons.org/licenses/by/4.0/" }, files };
+  const { x } = run({ [meta("odd")]: [200, JSON.stringify(meta1)] });
+  assert.deepEqual((await x.detail("odd")).parts.map((p) => p.id), ["odd/a.mp3", "odd/b.mp3"]);
 });
 
 test("an oldtimeradio item with 32Kbps MP3 plays, and its licence is checked on the metadata too", async () => {
