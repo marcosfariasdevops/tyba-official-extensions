@@ -217,3 +217,17 @@ test("a description with one block per language keeps the reading language, else
   const { x } = run(() => [200, one(p)]);
   assert.match((await x.detail("Solar Blast.ogv")).description, /^Un\n/);
 });
+
+test("nested or broken tags in a description leave no tag behind", async () => {
+  const p = structuredClone(video[0]);
+  for (const bad of ["<scr<script>ipt>alert(1)</script>", "<<b>script>x", "a < b <i"]) {
+    p.videoinfo[0].extmetadata.ImageDescription.value = bad;
+    const { x } = run(() => [200, one(p)]);
+    const text = (await x.detail("Solar Blast.ogv")).description.split("\n\n")[0];
+    assert.doesNotMatch(text, /[<>]/, bad);
+  }
+  p.videoinfo[0].extmetadata.ImageDescription.value = "<scr<script>ipt>alert(1)</script>";
+  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^alert\(1\)\n/);
+  p.videoinfo[0].extmetadata.ImageDescription.value = "1 &lt; 2";
+  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^1 < 2\n/);
+});

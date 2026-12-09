@@ -17,7 +17,17 @@ function decode(s: string): string {
   });
 }
 
-const plain = (html: string): string => decode(html.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]*>/g, "")).replace(/[ \t\r\f\v]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+// why: stripping once can leave a tag behind ("<scr<script>ipt>"), so strip until nothing changes, then drop any lone "<" before entities are decoded
+function stripTags(html: string): string {
+  let s = html.replace(/<br\s*\/?>/gi, "\n");
+  for (let prev = ""; prev !== s; ) {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, "");
+  }
+  return s.replace(/[<>]/g, "");
+}
+
+const plain = (html: string): string => decode(stripTags(html)).replace(/[ \t\r\f\v]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
 
 /** Whether a Commons LicenseShortName is one this extension serves: public domain, CC0, CC BY or CC BY-SA (never NC, ND or GFDL-only). */
 export function openLicense(name: string | undefined | null): boolean {
