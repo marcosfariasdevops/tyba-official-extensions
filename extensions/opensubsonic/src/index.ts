@@ -254,7 +254,15 @@ async function section(seriesId: string, sectionId: string): Promise<Page<Item>>
   return { items: songs(a?.song).map((s) => toSong(c, { ...s, albumId: s.albumId ?? a?.id, album: s.album ?? a?.name }, true)), nextCursor: null };
 }
 
-const stripTags = (t: string) => t.replace(/<[^>]*>/g, "").trim();
+// why: one pass can leave a tag behind ("<scr<b>ipt>"), so strip until the text stops changing, then drop any lone angle bracket
+function stripTags(t: string): string {
+  let prev: string;
+  do {
+    prev = t;
+    t = t.replace(/<[^<>]*>/g, "");
+  } while (t !== prev);
+  return t.replace(/[<>]/g, "").trim();
+}
 
 async function creator(id: string): Promise<Creator> {
   const c = config();
