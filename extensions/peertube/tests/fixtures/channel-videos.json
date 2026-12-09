@@ -1,0 +1,119 @@
+{
+  "total": 196,
+  "data": [
+    {
+      "id": 75650,
+      "uuid": "1f73af74-ab83-4f76-ab9a-e6efa4e213ab",
+      "shortUUID": "4Tg9KUhgBQSYB383W7VUKV",
+      "url": "https://framatube.org/videos/watch/1f73af74-ab83-4f76-ab9a-e6efa4e213ab",
+      "name": "Bruce Schneier introduces FSF EncryptFest",
+      "category": {
+        "id": 14,
+        "label": "Activism"
+      },
+      "licence": {
+        "id": 1,
+        "label": "Attribution"
+      },
+      "language": {
+        "id": "en",
+        "label": "English"
+      },
+      "nsfw": false,
+      "truncatedDescription": "Video introducing FSF's EncryptFest on October 25, 2026.",
+      "isLocal": true,
+      "duration": 119,
+      "views": 477,
+      "thumbnailPath": "/lazy-static/thumbnails/0db943ad-2c3c-4526-975d-c4853fd27183.jpg",
+      "publishedAt": "2026-10-28T19:28:59.546Z",
+      "isLive": false,
+      "account": {
+        "name": "fsf",
+        "displayName": "Free Software Foundation",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 333,
+        "name": "fsf_channel",
+        "displayName": "Free Software Foundation channel",
+        "url": "https://framatube.org/video-channels/fsf_channel",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/eac9ff65-d761-4cfe-8cf9-c0442b0063e6.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/97965f9f-59d4-4a18-b636-eb5bff79011e.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/4fe3361c-707b-4191-bf0b-8eae7beb1b40.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/df4418cc-72b9-4e19-8d29-1ae47746cac9.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 64385,
+      "uuid": "6e520443-0472-47a2-8ef5-2c5313a7b963",
+      "shortUUID": "eC8cHibHXFitiz2Ki37kdg",
+      "url": "https://framatube.org/videos/watch/6e520443-0472-47a2-8ef5-2c5313a7b963",
+      "name": "Free software praxis: Removing limitations",
+      "category": {
+        "id": 14,
+        "label": "Activism"
+      },
+      "licence": {
+        "id": 2,
+        "label": "Attribution - Share Alike"
+      },
+      "language": {
+        "id": "en",
+        "label": "English"
+      },
+      "nsfw": false,
+      "truncatedDescription": "Using OpenProject as an example, this talk explores how to delve into a completely alien codebase written in a language that you've never used to make changes that you want. This is a practical use of software freedom.\r\n\r\nWe will walk through all ...",
+      "isLocal": true,
+      "duration": 2708,
+      "views": 193,
+      "thumbnailPath": "/lazy-static/thumbnails/cc0cb8a2-0a1a-450b-bde6-878babda5fde.jpg",
+      "publishedAt": "2026-01-19T11:02:59.391Z",
+      "isLive": false,
+      "account": {
+        "name": "fsf",
+        "displayName": "Free Software Foundation",
+        "host": "framatube.org"
+      },
+      "channel": {
+        "id": 333,
+        "name": "fsf_channel",
+        "displayName": "Free Software Foundation channel",
+        "url": "https://framatube.org/video-channels/fsf_channel",
+        "host": "framatube.org",
+        "avatars": [
+          {
+            "width": 1500,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/eac9ff65-d761-4cfe-8cf9-c0442b0063e6.png"
+          },
+          {
+            "width": 600,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/97965f9f-59d4-4a18-b636-eb5bff79011e.png"
+          },
+          {
+            "width": 120,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/4fe3361c-707b-4191-bf0b-8eae7beb1b40.png"
+          },
+          {
+            "width": 48,
+            "fileUrl": "https://framatube.org/lazy-static/avatars/df4418cc-72b9-4e19-8d29-1ae47746cac9.png"
+          }
+        ]
+      }
+    }
+  ]
+}

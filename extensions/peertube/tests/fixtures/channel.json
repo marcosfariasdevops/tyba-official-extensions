@@ -1,0 +1,37 @@
+{
+  "url": "https://framatube.org/video-channels/fsf_channel",
+  "name": "fsf_channel",
+  "host": "framatube.org",
+  "displayName": "Free Software Foundation channel",
+  "description": "Videos about free software and the amazing community that uses and builds it. \n\nWatch: \n* Recordings of the FSF's annual [LibrePlanet](https://libreplanet.org) conference;    \n* Animated free software awareness videos;   \n* Workshops and discussion panels;  \n* and more.\n\nSome information about FSF, GNU & LibrePlanet:\n\nLibrePlanet is the Free Software Foundation's annual conference. The FSF campaigns for free/libre software, meaning it respects users' freedom and community. We believe that users are entitled to this; all software should be free. More information is at gnu.org/important, gnu.org/not-open-source, gnu.org/gnu-begin, and gnu.org/gnu-and-linux.\n\nThe views of LibrePlanet speakers do not represent the Free Software Foundation. The Foundation supports the free software cause and freedom to share, and basic freedoms in the digital domain, but has no position on other political issues. ",
+  "support": "[Join the FSF as an associate member](https://my.fsf.org/join?pk_campaign=Peertube&pk_source=animation)\n[Donate to help create more resources like these](https://my.fsf.org/donate?pk_campaign=Peertube&pk_source=animation)",
+  "followersCount": 432,
+  "avatars": [
+    {
+      "width": 1500,
+      "fileUrl": "https://framatube.org/lazy-static/avatars/eac9ff65-d761-4cfe-8cf9-c0442b0063e6.png"
+    },
+    {
+      "width": 600,
+      "fileUrl": "https://framatube.org/lazy-static/avatars/97965f9f-59d4-4a18-b636-eb5bff79011e.png"
+    },
+    {
+      "width": 120,
+      "fileUrl": "https://framatube.org/lazy-static/avatars/4fe3361c-707b-4191-bf0b-8eae7beb1b40.png"
+    },
+    {
+      "width": 48,
+      "fileUrl": "https://framatube.org/lazy-static/avatars/df4418cc-72b9-4e19-8d29-1ae47746cac9.png"
+    }
+  ],
+  "banners": [
+    {
+      "width": 600,
+      "fileUrl": "https://framatube.org/lazy-static/banners/c77ddf26-ba34-44f1-a28c-db899c94bff6.png"
+    },
+    {
+      "width": 1920,
+      "fileUrl": "https://framatube.org/lazy-static/banners/df661ace-a1be-4472-b14d-aa51003d51c2.png"
+    }
+  ]
+}

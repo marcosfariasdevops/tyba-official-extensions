@@ -1,0 +1,441 @@
+{
+    "call": "feed",
+    "args": [
+        null,
+        "latest"
+    ],
+    "exchanges": [
+        {
+            "request": {
+                "url": "https://www.peppercarrot.com/0_sources/episodes.json",
+                "headers": {
+                    "user-agent": "tyba-official-extensions/1.0.0 (pepper-carrot; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
+                    "accept": "application/json"
+                }
+            },
+            "response": {
+                "url": "https://www.peppercarrot.com/0_sources/episodes.json",
+                "status": 200,
+                "headers": {
+                    "accept-ranges": "bytes",
+                    "age": "0",
+                    "content-type": "application/json",
+                    "date": "Wed, 09 Dec 2026 16:45:34 GMT",
+                    "last-modified": "Fri, 04 Dec 2026 14:05:35 GMT",
+                    "x-cdn-cache": "MISS",
+                    "x-cdn-pop": "bhs",
+                    "x-cdn-request-id": "567125027"
+                },
+                "body": "[\n    {\n        \"name\": \"ep01_Potion-of-Flight\",\n        \"total_pages\": 4,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"he\",\n            \"hg\",\n            \"hi\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"ie\",\n            \"io\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"jz\",\n            \"kh\",\n            \"kr\",\n            \"kt\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"ml\",\n            \"ms\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"rc\",\n            \"ro\",\n            \"ru\",\n            \"sb\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"su\",\n            \"sv\",\n            \"sz\",\n            \"ta\",\n            \"tp\",\n            \"tr\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep02_Rainbow-potions\",\n        \"total_pages\": 6,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hi\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"ie\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kh\",\n            \"kr\",\n            \"kt\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"ml\",\n            \"ms\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sb\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"sz\",\n            \"ta\",\n            \"tp\",\n            \"tr\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep03_The-secret-ingredients\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"ie\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kh\",\n            \"kr\",\n            \"kt\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"sz\",\n            \"ta\",\n            \"tp\",\n            \"tr\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep04_Stroke-of-genius\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"ie\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kh\",\n            \"kr\",\n            \"kt\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"ta\",\n            \"tp\",\n            \"tr\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep05_Special-holiday-episode\",\n        \"total_pages\": 5,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kh\",\n            \"kr\",\n            \"kt\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"ta\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep06_The-Potion-Contest\",\n        \"total_pages\": 10,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"jz\",\n            \"kh\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"ta\",\n            \"tp\",\n            \"tr\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep07_The-Wish\",\n        \"total_pages\": 6,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"si\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"ta\",\n            \"tp\",\n            \"tr\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep08_Pepper-s-Birthday-Party\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"ar\",\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"ta\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep09_The-Remedy\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep10_Summer-Special\",\n        \"total_pages\": 6,\n        \"translated_languages\": [\n            \"at\",\n            \"bn\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"ga\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nm\",\n            \"nn\",\n            \"no\",\n            \"ns\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep11_The-Witches-of-Chaosah\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"ls\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sp\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep12_Autumn-Clearout\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gb\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep13_The-Pyjama-Party\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep14_The-Dragon-s-Tooth\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep15_The-Crystal-Ball\",\n        \"total_pages\": 9,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"ld\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep16_The-Sage-of-the-Mountain\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep17_A-Fresh-Start\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"at\",\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hg\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"la\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep18_The-Encounter\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep19_Pollution\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep20_The-Picnic\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"io\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"ld\",\n            \"lf\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sr\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep21_The-Magic-Contest\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"io\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep22_The-Voting-System\",\n        \"total_pages\": 11,\n        \"translated_languages\": [\n            \"br\",\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep23_Take-a-Chance\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"sv\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep24_The-Unity-Tree\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sk\",\n            \"sl\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep25_There-are-no-Shortcuts\",\n        \"total_pages\": 10,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"ld\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep26_Books-Are-Great\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"ld\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep27_Coriander-s-Invention\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"el\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"uk\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep28_The-Festivities\",\n        \"total_pages\": 10,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep29_Destroyer-of-Worlds\",\n        \"total_pages\": 9,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep30_Need-a-Hug\",\n        \"total_pages\": 7,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"ld\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep31_The-Fight\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"ph\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep32_The-Battlefield\",\n        \"total_pages\": 8,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"tr\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep33_Spell-of-War\",\n        \"total_pages\": 9,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"cs\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"jb\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"oc\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"tr\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep34_The-Knighting-of-Shichimi\",\n        \"total_pages\": 11,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"hu\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep35_The-Reflection\",\n        \"total_pages\": 13,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fa\",\n            \"fi\",\n            \"fr\",\n            \"gd\",\n            \"go\",\n            \"hr\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"no\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"ru\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep36_The-Surprise-Attack\",\n        \"total_pages\": 16,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fi\",\n            \"fr\",\n            \"go\",\n            \"hr\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep37_The-Tears-of-the-Phoenix\",\n        \"total_pages\": 9,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fi\",\n            \"fr\",\n            \"go\",\n            \"hr\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"kr\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep38_The-Healer\",\n        \"total_pages\": 9,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"da\",\n            \"de\",\n            \"en\",\n            \"eo\",\n            \"es\",\n            \"fi\",\n            \"fr\",\n            \"go\",\n            \"hr\",\n            \"id\",\n            \"it\",\n            \"ja\",\n            \"kw\",\n            \"lt\",\n            \"mx\",\n            \"nl\",\n            \"nn\",\n            \"pl\",\n            \"pt\",\n            \"ro\",\n            \"sl\",\n            \"tp\",\n            \"vi\"\n        ]\n    },\n    {\n        \"name\": \"ep39_The-Tavern\",\n        \"total_pages\": 12,\n        \"translated_languages\": [\n            \"ca\",\n            \"cn\",\n            \"de\",\n            \"en\",\n            \"es\",\n            \"fi\",\n            \"fr\",\n            \"hr\",\n            \"ja\",\n            \"kw\",\n            \"lt\",\n            \"nl\",\n            \"nn\",\n            \"pt\",\n            \"sl\",\n            \"tp\"\n        ]\n    }\n]"
+            }
+        }
+    ],
+    "output": {
+        "items": [
+            {
+                "id": "ep39_The-Tavern:en",
+                "type": "comic",
+                "title": "Episode 39: The Tavern",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep39_The-Tavern.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep39_The-Tavern/low-res/en_Pepper-and-Carrot_by-David-Revoy_E39.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 39.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep38_The-Healer:en",
+                "type": "comic",
+                "title": "Episode 38: The Healer",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep38_The-Healer.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep38_The-Healer/low-res/en_Pepper-and-Carrot_by-David-Revoy_E38.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 38.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep37_The-Tears-of-the-Phoenix:en",
+                "type": "comic",
+                "title": "Episode 37: The Tears of the Phoenix",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep37_The-Tears-of-the-Phoenix.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep37_The-Tears-of-the-Phoenix/low-res/en_Pepper-and-Carrot_by-David-Revoy_E37.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 37.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep36_The-Surprise-Attack:en",
+                "type": "comic",
+                "title": "Episode 36: The Surprise Attack",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep36_The-Surprise-Attack.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep36_The-Surprise-Attack/low-res/en_Pepper-and-Carrot_by-David-Revoy_E36.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 36.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep35_The-Reflection:en",
+                "type": "comic",
+                "title": "Episode 35: The Reflection",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep35_The-Reflection.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep35_The-Reflection/low-res/en_Pepper-and-Carrot_by-David-Revoy_E35.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 35.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep34_The-Knighting-of-Shichimi:en",
+                "type": "comic",
+                "title": "Episode 34: The Knighting of Shichimi",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep34_The-Knighting-of-Shichimi.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep34_The-Knighting-of-Shichimi/low-res/en_Pepper-and-Carrot_by-David-Revoy_E34.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 34.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep33_Spell-of-War:en",
+                "type": "comic",
+                "title": "Episode 33: Spell of War",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep33_Spell-of-War.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep33_Spell-of-War/low-res/en_Pepper-and-Carrot_by-David-Revoy_E33.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 33.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep32_The-Battlefield:en",
+                "type": "comic",
+                "title": "Episode 32: The Battlefield",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep32_The-Battlefield.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep32_The-Battlefield/low-res/en_Pepper-and-Carrot_by-David-Revoy_E32.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 32.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep31_The-Fight:en",
+                "type": "comic",
+                "title": "Episode 31: The Fight",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep31_The-Fight.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep31_The-Fight/low-res/en_Pepper-and-Carrot_by-David-Revoy_E31.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 31.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep30_Need-a-Hug:en",
+                "type": "comic",
+                "title": "Episode 30: Need a Hug",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep30_Need-a-Hug.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep30_Need-a-Hug/low-res/en_Pepper-and-Carrot_by-David-Revoy_E30.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 30.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep29_Destroyer-of-Worlds:en",
+                "type": "comic",
+                "title": "Episode 29: Destroyer of Worlds",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep29_Destroyer-of-Worlds.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep29_Destroyer-of-Worlds/low-res/en_Pepper-and-Carrot_by-David-Revoy_E29.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 29.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep28_The-Festivities:en",
+                "type": "comic",
+                "title": "Episode 28: The Festivities",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep28_The-Festivities.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep28_The-Festivities/low-res/en_Pepper-and-Carrot_by-David-Revoy_E28.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 28.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep27_Coriander-s-Invention:en",
+                "type": "comic",
+                "title": "Episode 27: Coriander's Invention",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep27_Coriander-s-Invention.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep27_Coriander-s-Invention/low-res/en_Pepper-and-Carrot_by-David-Revoy_E27.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 27.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep26_Books-Are-Great:en",
+                "type": "comic",
+                "title": "Episode 26: Books Are Great",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep26_Books-Are-Great.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep26_Books-Are-Great/low-res/en_Pepper-and-Carrot_by-David-Revoy_E26.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 26.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep25_There-are-no-Shortcuts:en",
+                "type": "comic",
+                "title": "Episode 25: There are no Shortcuts",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep25_There-are-no-Shortcuts.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep25_There-are-no-Shortcuts/low-res/en_Pepper-and-Carrot_by-David-Revoy_E25.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 25.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep24_The-Unity-Tree:en",
+                "type": "comic",
+                "title": "Episode 24: The Unity Tree",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep24_The-Unity-Tree.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep24_The-Unity-Tree/low-res/en_Pepper-and-Carrot_by-David-Revoy_E24.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 24.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep23_Take-a-Chance:en",
+                "type": "comic",
+                "title": "Episode 23: Take a Chance",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep23_Take-a-Chance.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep23_Take-a-Chance/low-res/en_Pepper-and-Carrot_by-David-Revoy_E23.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 23.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep22_The-Voting-System:en",
+                "type": "comic",
+                "title": "Episode 22: The Voting System",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep22_The-Voting-System.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep22_The-Voting-System/low-res/en_Pepper-and-Carrot_by-David-Revoy_E22.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 22.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep21_The-Magic-Contest:en",
+                "type": "comic",
+                "title": "Episode 21: The Magic Contest",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep21_The-Magic-Contest.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep21_The-Magic-Contest/low-res/en_Pepper-and-Carrot_by-David-Revoy_E21.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 21.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            },
+            {
+                "id": "ep20_The-Picnic:en",
+                "type": "comic",
+                "title": "Episode 20: The Picnic",
+                "url": "https://www.peppercarrot.com/en/webcomic/ep20_The-Picnic.html",
+                "creator": {
+                    "id": "david-revoy",
+                    "name": "David Revoy"
+                },
+                "thumbnail": "https://www.peppercarrot.com/0_sources/ep20_The-Picnic/low-res/en_Pepper-and-Carrot_by-David-Revoy_E20.jpg",
+                "entry": {
+                    "seriesId": "pepper-carrot",
+                    "seriesTitle": "Pepper&Carrot",
+                    "sectionId": "episodes",
+                    "section": 1,
+                    "number": 20.0
+                },
+                "language": "en",
+                "contentRating": "safe"
+            }
+        ],
+        "nextCursor": "20"
+    },
+    "grants": [
+        "peppercarrot.com"
+    ]
+}

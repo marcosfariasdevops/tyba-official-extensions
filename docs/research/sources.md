@@ -8,6 +8,46 @@ tyba content types: video, live, podcast, music, comic, book (planned, EPUB), au
 
 ---
 
+## Re-check on 2026-12-09
+
+The candidates below were re-read against their live docs and terms on 2026-12-09. The tables further down keep the first survey (2026-11-27).
+
+### Shipped
+
+Project Gutenberg, Standard Ebooks, Wikisource, Internet Archive (books), Open Library, Jellyfin and Plex; see the README.
+
+### Being built
+
+| Source | Issue | What the re-check found |
+|---|---|---|
+| OpenSubsonic (Navidrome, gonic, Ampache, LMS) | #32 | API key auth (`apiKeyAuthentication` extension) or salted token; Navidrome's latest release fixes ten security bugs, so name a minimum version. "LMS" here is Lightweight Music Server, not Lyrion. |
+| Generic OPDS (Calibre-Web, Calibre, Komga, Kavita, Stump) | #33 | Komga serves OPDS 1.2 and 2; Calibre's OPDS 2 streams CBZ pages; Kavita puts its key in the URL; Stump is OPDS-only (no public REST). |
+| PeerTube | #34 | `licenceOneOf` (1-7 = CC and public domain), `isLocal`, `nsfw`; the default licence is null, so unlabelled videos are dropped; default limit 50 requests per 10 s. The user picks the instance. |
+| NASA Image and Video Library | #35 | `images-api.nasa.gov` answers without a key; NASA media is not copyrighted in the US except insignia and third-party items. |
+| Wikimedia Commons | #36 | Licence from `extmetadata.LicenseShortName`; identified clients get 200 requests a minute, anonymous IPs 10 (limits phased in from 2026-03-12); descriptive User-Agent required. |
+| Pepper&Carrot | #37 | Official static JSON (`0_sources/episodes.json`), CC BY 4.0, translations per episode. |
+| Internet Archive films and audio | #38 | `prelinger` and `librivoxaudio`; `oldtimeradio` only per item with an open licence. IA's bot policy requires a descriptive User-Agent and 429/Retry-After backoff. |
+| Owncast | #39 | Public `/api/status` and `/api/config`, HLS stream. |
+| Generic podcast RSS (Castopod and any public feed) | #40 | Widens the admission rule to feeds publishers offer to any podcast app; no directory (Podcast Index forbids credentials in open-source code). |
+
+### Waiting for the app
+
+LibriVox (#30) and Audiobookshelf (#31) wait for audiobook support in tyba (tyba#537, milestone Audiobooks). LibriVox's API caps `limit` at 500 and may add 429s.
+
+### Needs a decision
+
+- Non-commercial licences: xkcd (CC BY-NC 2.5), Jamendo (API free for non-commercial use only, no caching or offline, per-app `client_id`), the Internet Archive's Live Music Archive (`etree`, non-commercial, permission per band). "Openly licensed" usually excludes NC.
+- A key the user brings: Europeana (`wskey`), Jamendo, Smithsonian (api.data.gov), Podcast Index (its terms forbid embedding credentials in open-source projects).
+- Third-party content on the user's server or directory: Tube Archivist (downloaded YouTube videos), Radio Browser (broadcast streams).
+- Emby: terms are silent on the API and it duplicates the Jellyfin extension; at most a flavour of it.
+- Openverse (anonymous 1,000 requests a day, "made with Openverse" credit), ccMixter (filter by `lic=`), Library of Congress (Cloudflare challenge to bot clients, 20 requests a minute), Gallica (changing API, tight quotas), Blender open movies (no API, a fixed list).
+
+### Out
+
+Free Music Archive (API shut down), Feedbooks (closed in 2024), Digital Comic Museum and Comic Book Plus (no API, automated access blocked), HathiTrust (EPUB for members only), Musopen (no documented API), Kodi (a player, not a source), Smithsonian video and audio (media filter returns nothing).
+
+---
+
 ## Part A. Self-hosted servers (user brings content)
 
 All of these need a user-supplied base URL (often `http://192.168.x.y:port`, sometimes self-signed https) and credentials. None is a fixed public host (PeerTube and Owncast instances are public hosts the user picks).
