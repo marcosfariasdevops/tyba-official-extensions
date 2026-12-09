@@ -18,8 +18,10 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Pepper&Carrot](docs/extensions/pepper-carrot.md) | Comics | The CC BY webcomic by David Revoy: episodes as pages, translations in your reading languages | 1.34.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 1.34.0 |
 | [NASA Image and Video Library](docs/extensions/nasa.md) | Video, podcasts | NASA videos and audio without third-party credits: search, Videos and Audio feeds, captions | 1.31.0 |
+| [Wikimedia Commons](docs/extensions/wikimedia-commons.md) | Video, audio | Free files only (public domain, CC0, CC BY, CC BY-SA): search, New videos and New audio feeds, attribution | 1.31.0 |
 | [PeerTube](docs/extensions/peertube.md) | Video, live | One PeerTube instance you enter: CC BY, CC BY-SA and public-domain videos only, search, feeds, channels, HLS | 1.33.0 |
 | [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 1.33.0 |
+| [OpenSubsonic](docs/extensions/opensubsonic.md) | Music | Your own Navidrome, gonic, Ampache or LMS: newest, recent, random and starred albums, search, artists, playback | 1.33.0 |
 | [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, search, playback | 1.33.0 |
 
 Each extension's page says what it serves, how it filters and why it belongs here. [`STATE.md`](STATE.md) lists what works today and what is missing.

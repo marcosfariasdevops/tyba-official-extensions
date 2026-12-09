@@ -1,0 +1,355 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 6,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 87730521,
+    "ns": 6,
+    "title": "File:Sinfonia No.11 - 3Ps Invention, Bach, JMC,Han.ogg",
+    "index": 2,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 1478996,
+      "width": 0,
+      "height": 0,
+      "duration": 121.96281179138322,
+      "thumburl": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "thumbwidth": 320,
+      "thumbheight": 320,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Sinfonia_No.11_-_3Ps_Invention%2C_Bach%2C_JMC%2CHan.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Sinfonia_No.11_-_3Ps_Invention,_Bach,_JMC,Han.ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/87730521",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2020-03-06 03:45:12",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Sinfonia No.11 - 3Ps Invention, Bach, JMC,Han",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "It's one Sinfonia - 3 parts Invention of my most favorites since childhood LIVE-recorded (Fine Mobile-recorder)in my piano room. Now, no other students but myself to do so, because of COVID-19 Defence. \n<p>This piece of Bach's 15 Sinfonias is much closed to my nature. I can remember the time of my childhood firstly hearing it, but I didn't have chance to touch it. Now, I can have time. Some books said the musicality of it is a little bit sad, or to say, sorrow, like to go through a tragedic hero's heart-road. However, I through it's like to sing a small carol in a small church, praying for people's life, health and peace. The words sung might about a legend of a past hero - his life, dream and time... It's andantino - not too fast or too slow like a peaceful walk in Baroque music...\nOh, it's also in the new coming teaching book of Chinese National Piano Grade-Test examination. I opened it and found the much near-me one, as before, to play. It's in seventh gade, and not brilliant... but, the little one carved in my heart and my road... Short time preparation and just one time light recording, I got this my little one... Hopefully, students would feel easy and relaxable to set in... \n</p>\nI am praying for the health and peace of piano kids, young teenagers, teachers and students, and all people... Let us listen to a little brave hero's legends in this small church of Sir Bach...",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2020-03-06",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jason_M._C.,_Han\" title=\"User:Jason M. C., Han\">Jason M. C., Han</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg",
+      "mediatype": "AUDIO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/Sinfonia_No.11_-_3Ps_Invention%2C_Bach%2C_JMC%2CHan.ogg/Sinfonia_No.11_-_3Ps_Invention%2C_Bach%2C_JMC%2CHan.ogg.mp3",
+        "type": "audio/mpeg",
+        "transcodekey": "mp3",
+        "width": 0,
+        "height": 0,
+        "bandwidth": 161336
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pageid": 89075197,
+    "ns": 6,
+    "title": "File:Primary Bach No. 16 March, Player JMC, Han.ogg",
+    "index": 4,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 2493635,
+      "width": 0,
+      "height": 0,
+      "duration": 206.59229024943312,
+      "thumburl": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "thumbwidth": 320,
+      "thumbheight": 320,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Primary_Bach_No._16_March%2C_Player_JMC%2C_Han.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Primary_Bach_No._16_March,_Player_JMC,_Han.ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/89075197",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2020-04-12 08:14:27",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Primary Bach No. 16 March, Player JMC, Han",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Back to my Earlier Years, the teaching book 'Primary Level Bach' used to be one of the beginning several ones I touched, coming me closed to my life-long good peer - Piano... \n<p>On these COVID-19 days, opening new era exam-collection book made me see No.16 piece there, for primary level... Memory-door opened:\nIn my little eyes those days, Bach was very hard, but world in Bach Music was quite in 'Good manners', peaceful (comfortable when getting one) and rational... like watching a magnificent palace or church, and a well-behaved dance in.\nI can remember my hands in those days weren't so\nskillful, as today. However, my attitude was very respectful, careful and earnest to learn his language in those tasks... because that I would like to see more peaceful things...Therefore, to teachers, I used to be a good student having learnt many Bach pieces...\nAfterwards, I have brought this Primary-Bach willing to many other fields, till now... \nThis was in an approach among three, I learnt from Sir Bach...One day, if changing to good situation, I wish to play out in a easy piano presentation...\nI made it a slower but graceful edition. It's for kids' learning 'stay at home... with notation'... \n</p>\nBut hopefully, to adults, hearing it can relax our hard-minds, as a small self-meditation... (Yes, you can dance body to...)",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2020-04-12",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jason_M._C.,_Han\" title=\"User:Jason M. C., Han\">Jason M. C., Han</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg",
+      "mediatype": "AUDIO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Primary_Bach_No._16_March%2C_Player_JMC%2C_Han.ogg/Primary_Bach_No._16_March%2C_Player_JMC%2C_Han.ogg.mp3",
+        "type": "audio/mpeg",
+        "transcodekey": "mp3",
+        "width": 0,
+        "height": 0,
+        "bandwidth": 157616
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pageid": 98679376,
+    "ns": 6,
+    "title": "File:VIVALDI-BACH; Concerto in D Major 3.Allegretto, BWV. 972.ogg",
+    "index": 3,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 999514,
+      "width": 0,
+      "height": 0,
+      "duration": 172.50684807256235,
+      "thumburl": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "thumbwidth": 320,
+      "thumbheight": 320,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/VIVALDI-BACH%3B_Concerto_in_D_Major_3.Allegretto%2C_BWV._972.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:VIVALDI-BACH;_Concerto_in_D_Major_3.Allegretto,_BWV._972.ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/98679376",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2022-02-10 04:07:16",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "VIVALDI-BACH; Concerto in D Major 3.Allegretto, BWV. 972",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "VIVALDI-BACH; Concerto in D Major 3.Allegretto, BWV. 972",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1948-01-01",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://archive.org/details/Vivaldi-bachConcertoInDMajor/\">https://archive.org/details/Vivaldi-bachConcertoInDMajor/</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Wanda Landowska",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg",
+      "mediatype": "AUDIO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/VIVALDI-BACH%3B_Concerto_in_D_Major_3.Allegretto%2C_BWV._972.ogg/VIVALDI-BACH%3B_Concerto_in_D_Major_3.Allegretto%2C_BWV._972.ogg.mp3",
+        "type": "audio/mpeg",
+        "transcodekey": "mp3",
+        "width": 0,
+        "height": 0,
+        "bandwidth": 126656
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pageid": 98679377,
+    "ns": 6,
+    "title": "File:VIVALDI-BACH; Concerto in D Major 1. Allegro, BWV. 972.ogg",
+    "index": 1,
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "size": 841718,
+      "width": 0,
+      "height": 0,
+      "duration": 142.8956009070295,
+      "thumburl": "https://commons.wikimedia.org/w/resources/assets/file-type-icons/fileicon-ogg.png",
+      "thumbwidth": 320,
+      "thumbheight": 320,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/VIVALDI-BACH%3B_Concerto_in_D_Major_1._Allegro%2C_BWV._972.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:VIVALDI-BACH;_Concerto_in_D_Major_1._Allegro,_BWV._972.ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/98679377",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2022-02-10 04:07:04",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "VIVALDI-BACH; Concerto in D Major 1. Allegro, BWV. 972",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "VIVALDI-BACH; Concerto in D Major 1. Allegro, BWV. 972",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1948-01-01",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://archive.org/details/Vivaldi-bachConcertoInDMajor/\">https://archive.org/details/Vivaldi-bachConcertoInDMajor/</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Wanda Landowska",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg",
+      "mediatype": "AUDIO",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/VIVALDI-BACH%3B_Concerto_in_D_Major_1._Allegro%2C_BWV._972.ogg/VIVALDI-BACH%3B_Concerto_in_D_Major_1._Allegro%2C_BWV._972.ogg.mp3",
+        "type": "audio/mpeg",
+        "transcodekey": "mp3",
+        "width": 0,
+        "height": 0,
+        "bandwidth": 129760
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
