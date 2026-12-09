@@ -234,7 +234,8 @@ test("plain strips nested tags until none is left, and lone brackets", () => {
   assert.equal(lib.plain("<scr<script>ipt>"), "ipt");
   assert.ok(!/[<>]|<script/i.test(lib.plain("<scr<script>ipt>alert(1)</scr</script>ipt>")));
   assert.equal(lib.plain("&lt;scr&lt;script&gt;ipt&gt;x"), "iptx");
-  assert.equal(lib.plain("a < b > c"), "a b c");
+  assert.equal(lib.plain("a < b > c"), "a c");
+  assert.equal(lib.plain("I <3 cats"), "I 3 cats");
   assert.equal(lib.plain("<p>one</p><p>two</p>"), "one\ntwo");
 });
 
