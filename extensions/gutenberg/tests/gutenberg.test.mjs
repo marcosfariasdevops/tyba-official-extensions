@@ -33,7 +33,7 @@ test("search lists only the book entries, as books with mirror covers, and pages
   const { x, log, missed } = run({ [SEARCH]: [200, fixture("search.opds")] });
   const page = await x.search(" jane austen ", null);
   assert.deepEqual(missed, []);
-  assert.match(log[0].headers["user-agent"], /^tyba-official-extensions\/1\.0\.0 \(gutenberg\)$/);
+  assert.match(log[0].headers["user-agent"], /^tyba-official-extensions\/1\.1\.0 \(gutenberg\)$/);
   assert.deepEqual(page.items, [
     { id: "1342", type: "book", title: "Pride and Prejudice", url: "https://www.gutenberg.org/ebooks/1342", thumbnail: "https://gutenberg.pglaf.org/cache/epub/1342/pg1342.cover.medium.jpg", creator: { id: "Jane Austen", name: "Jane Austen" } },
     { id: "17797", type: "book", title: "Orgueil et Prévention (French)", url: "https://www.gutenberg.org/ebooks/17797", thumbnail: "https://gutenberg.pglaf.org/cache/epub/17797/pg17797.cover.medium.jpg", creator: { id: "Jane Austen & others", name: "Jane Austen & others" } },
@@ -92,7 +92,7 @@ test("detail refuses a bad id before any request and says when the book or the s
 
 test("book hands the host the EPUB 3 with images on the PGLAF mirror, without a request", async () => {
   const { x, log } = run();
-  assert.deepEqual(await x.book("1342"), { epub: "https://gutenberg.pglaf.org/cache/epub/1342/pg1342-images-3.epub", headers: { "user-agent": "tyba-official-extensions/1.0.0 (gutenberg)" } });
+  assert.deepEqual(await x.book("1342"), { epub: "https://gutenberg.pglaf.org/cache/epub/1342/pg1342-images-3.epub", headers: { "user-agent": "tyba-official-extensions/1.1.0 (gutenberg)" } });
   assert.equal(log.length, 0);
   await assert.rejects(x.book("1342/../1"), /bad book id/);
 });

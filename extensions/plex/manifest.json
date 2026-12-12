@@ -1,8 +1,8 @@
 {
   "id": "plex",
   "name": "Plex",
-  "version": "0.1.1",
-  "minApi": "1.33.0",
+  "version": "0.2.0",
+  "minApi": "2.0.0",
   "domains": [
     "plex.tv",
     "plex.direct"
@@ -19,6 +19,7 @@
     "detail",
     "streams"
   ],
+  "audience": "mixed",
   "settings": [
     {
       "key": "token",
