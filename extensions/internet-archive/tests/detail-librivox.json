@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://archive.org/metadata/art_of_war_librivox",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },
@@ -35,7 +35,7 @@
     "output": {
         "item": {
             "id": "art_of_war_librivox",
-            "type": "music",
+            "type": "audiobook",
             "title": "The Art of War",
             "url": "https://archive.org/details/art_of_war_librivox",
             "creator": {

@@ -176,7 +176,8 @@ globalThis.extension = {
   async feeds() {
     const t = await target();
     const dirs = (await api(t, "/library/sections")).Directory ?? [];
-    return [{ id: CONTINUE, title: "Continue watching" }, ...dirs.filter((d) => BROWSABLE.has(d.type)).map((d) => ({ id: LIB + d.key, title: d.title }))];
+    // why: a music library lists music, every other one video (FeedSection.type), so Browse files each library under its tab
+    return [{ id: CONTINUE, title: "Continue watching", type: "video" as const }, ...dirs.filter((d) => BROWSABLE.has(d.type)).map((d) => ({ id: LIB + d.key, title: d.title, type: d.type === "artist" ? ("music" as const) : ("video" as const) }))];
   },
 
   async feed(cursor, section) {

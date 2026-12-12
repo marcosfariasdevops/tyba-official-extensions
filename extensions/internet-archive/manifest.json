@@ -1,14 +1,15 @@
 {
   "id": "internet-archive",
   "name": "Internet Archive",
-  "version": "1.1.0",
-  "minApi": "1.34.0",
+  "version": "1.2.0",
+  "minApi": "1.35.0",
   "domains": [
     "archive.org"
   ],
   "types": [
     "book",
     "video",
+    "audiobook",
     "music"
   ],
   "capabilities": [

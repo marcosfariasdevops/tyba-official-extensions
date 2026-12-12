@@ -191,11 +191,11 @@ function openMeta(m: Meta): Raw {
 
 // ---- video and audio from curated open collections ----
 type MediaKey = "prelinger" | "librivox" | "oldtimeradio";
-interface MediaSource { collection: string; mediatype: "movies" | "audio"; type: "video" | "music"; title: string; fields: string; lang: boolean; strict: boolean }
+interface MediaSource { collection: string; mediatype: "movies" | "audio"; type: "video" | "music" | "audiobook"; title: string; fields: string; lang: boolean; strict: boolean }
 // why: the scrape API answers a sorted request from a cache keyed on sort, fields and count, not on q (seen 2026-12-09: Popular of one collection came back for another), so every source asks for its own field order
 const MEDIA: Record<MediaKey, MediaSource> = {
   prelinger: { collection: "prelinger", mediatype: "movies", type: "video", title: "Prelinger Archives films", fields: "identifier,title,creator,date,licenseurl,mediatype,runtime,collection", lang: false, strict: false },
-  librivox: { collection: "librivoxaudio", mediatype: "audio", type: "music", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", lang: true, strict: false },
+  librivox: { collection: "librivoxaudio", mediatype: "audio", type: "audiobook", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", lang: true, strict: false },
   // why: oldtimeradio is uploaded by anyone, so an item needs an open licenseurl or a rights note saying public domain
   oldtimeradio: { collection: "oldtimeradio", mediatype: "audio", type: "music", title: "Old Time Radio", fields: "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", lang: false, strict: true },
 };
@@ -306,11 +306,11 @@ async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> 
     category: first(meta.subject) ?? null,
     views: null,
   };
-  if (src.type === "music") {
+  if (src.type !== "video") {
     const files = audioFiles(m.files ?? []);
     if (!files.length) throw new Error("Internet Archive: this item has no MP3");
-    // why: a LibriVox book is one file per chapter; until audiobooks exist in tyba (#537) it plays as a list of plain audio parts
-    if (files.length > 1) {
+    // why: an audiobook's chapters are its parts even when there is only one; a recording with one file plays as the item itself
+    if (files.length > 1 || src.type === "audiobook") {
       detail.parts = files.map((f, i) => ({ id: `${id}/${f.name as string}`, title: first(f.title) ?? `Part ${i + 1}`, durationSeconds: runtimeSeconds(f.length) }));
       detail.partsKind = "parts";
     }
@@ -320,12 +320,13 @@ async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> 
 
 const ITEM_LINK = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|download|stream|embed)\/([^/?#]+)/i;
 
-const SECTIONS: { id: string; title: string; key: MediaKey | null; sort: string }[] = [
-  { id: "popular", title: "Popular", key: null, sort: SORTS.popular },
-  { id: "recent", title: "Recently added", key: null, sort: SORTS.recent },
+// why: one extension, four kinds of item; each feed says its own type (FeedSection.type, API 1.31.0) so Browse files it under Books, Videos, Audiobooks or Music before any item is loaded
+const SECTIONS: { id: string; title: string; type: ContentType; key: MediaKey | null; sort: string }[] = [
+  { id: "popular", title: "Popular", type: "book", key: null, sort: SORTS.popular },
+  { id: "recent", title: "Recently added", type: "book", key: null, sort: SORTS.recent },
   ...MEDIA_KEYS.flatMap((k) => [
-    { id: k, title: MEDIA[k].title, key: k, sort: SORTS.popular },
-    { id: `${k}-recent`, title: `${MEDIA[k].title} (recently added)`, key: k, sort: SORTS.recent },
+    { id: k, title: MEDIA[k].title, type: MEDIA[k].type, key: k, sort: SORTS.popular },
+    { id: `${k}-recent`, title: `${MEDIA[k].title} (recently added)`, type: MEDIA[k].type, key: k, sort: SORTS.recent },
   ]),
 ];
 
@@ -343,7 +344,7 @@ function kindOf(m: Meta): MediaKey | null {
 
 const extension: Extension = {
   async feeds() {
-    return SECTIONS.map(({ id, title }) => ({ id, title }));
+    return SECTIONS.map(({ id, title, type }) => ({ id, title, type }));
   },
   async feed(cursor, section) {
     const c = checkCursor(cursor);
@@ -377,7 +378,7 @@ const extension: Extension = {
       const file = id.slice(slash + 1);
       const m = await itemMeta(item);
       const key = kindOf(m);
-      if (!key || MEDIA[key].type !== "music" || !audioFiles(m.files ?? []).some((f) => f.name === file)) throw new Error("Internet Archive: unknown part");
+      if (!key || MEDIA[key].type === "video" || !audioFiles(m.files ?? []).some((f) => f.name === file)) throw new Error("Internet Archive: unknown part");
       return { streams: [audioStream(item, file)], playerHeaders: { "user-agent": UA } };
     }
     const m = await itemMeta(id);
