@@ -1,8 +1,8 @@
 {
   "id": "rss",
   "name": "Podcast feeds",
-  "version": "1.0.0",
-  "minApi": "1.33.0",
+  "version": "1.1.0",
+  "minApi": "2.0.0",
   "domains": [],
   "userDomains": true,
   "types": [
@@ -15,6 +15,7 @@
     "detail",
     "streams"
   ],
+  "audience": "mixed",
   "settings": [
     {
       "key": "feed",

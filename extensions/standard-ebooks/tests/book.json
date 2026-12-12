@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://standardebooks.org/feeds/atom/new-releases",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (standard-ebooks)",
+                    "user-agent": "tyba-official-extensions/1.1.0 (standard-ebooks)",
                     "accept": "application/atom+xml"
                 }
             },
@@ -38,7 +38,7 @@
     "output": {
         "epub": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-the-principles-of-morals/downloads/david-hume_an-enquiry-concerning-the-principles-of-morals.epub?source=feed",
         "headers": {
-            "user-agent": "tyba-official-extensions/1.0.0 (standard-ebooks)"
+            "user-agent": "tyba-official-extensions/1.1.0 (standard-ebooks)"
         }
     }
 }

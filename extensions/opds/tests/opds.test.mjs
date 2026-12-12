@@ -11,7 +11,7 @@ const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url),
 
 const K = "http://komga.test:25600";
 const CAT = K + "/opds/v1.2/catalog";
-const UA = "tyba-official-extensions/1.0.0 (opds)";
+const UA = "tyba-official-extensions/1.1.0 (opds)";
 const BASIC = "Basic " + Buffer.from("reader:s3cret").toString("base64");
 const SETTINGS = { server: CAT, username: "reader", password: "s3cret" };
 
