@@ -14,7 +14,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Project Gutenberg](docs/extensions/gutenberg.md) | Books | Search, Popular and Latest feeds, EPUBs from the PGLAF mirror | 1.34.0 |
 | [Standard Ebooks](docs/extensions/standard-ebooks.md) | Books | New Releases feed; search and the full catalog with a Patrons Circle email | 1.34.0 |
 | [Wikisource](docs/extensions/wikisource.md) | Books | Search in your reading languages, EPUBs from WS Export | 1.34.0 |
-| [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audio | Open texts with an EPUB, Prelinger films, LibriVox recordings and licence-filtered Old Time Radio: search (books), Popular and Recently added feeds per collection | 1.34.0 |
+| [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audiobooks, music | Open texts with an EPUB, Prelinger films, LibriVox audiobooks and licence-filtered Old Time Radio: search (books), Popular and Recently added feeds per collection, each feed with its own type | 1.35.0 |
 | [Pepper&Carrot](docs/extensions/pepper-carrot.md) | Comics | The CC BY webcomic by David Revoy: episodes as pages, translations in your reading languages | 1.34.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 1.34.0 |
 | [OPDS catalog](docs/extensions/opds.md) | Books, comics | Your own OPDS catalog (Calibre-Web, Calibre, Komga, Kavita, Stump): feeds, search, EPUBs, comics page by page | 1.34.0 |
@@ -29,9 +29,19 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 
 Each extension's page says what it serves, how it filters and why it belongs here. [`STATE.md`](STATE.md) lists what works today and what is missing.
 
+## Build your own
+
+This repo is also the public example for extension authors. Everything in it works the same in a repo of your own:
+
+- [`docs/writing-an-extension.md`](docs/writing-an-extension.md): the manifest, the sandbox, content types per item, feed and source, sources, WebView, tests, and what each API version added.
+- [`templates/`](templates): `starter` (a JSON API with two sources, a type per item and per feed, audiobook chapters as parts) and `webview` (a page that builds its media address in the browser). `sh scripts/new-extension.sh <id> [starter|webview]` copies one to `extensions/<id>`; the gate builds and tests both, so they follow the SDK.
+- [`docs/own-repo.md`](docs/own-repo.md): which files to copy, the signing key, the signed `index.json`, releasing to GitHub Pages and what to tell users.
+- [`sdk/tyba.d.ts`](sdk/tyba.d.ts): every type and call, mirrored from tyba's extension API 1.39.0, each marked with the version that added it.
+- The extensions here are the reference for each feature: [Jellyfin](docs/extensions/jellyfin.md) and [Plex](docs/extensions/plex.md) for a server the user enters, [Owncast](docs/extensions/owncast.md) for live and chat, [Pepper&Carrot](docs/extensions/pepper-carrot.md) for comics, [Gutenberg](docs/extensions/gutenberg.md) for books, [Internet Archive](docs/extensions/internet-archive.md) for several types in one extension.
+
 ## What belongs here
 
-Only three kinds of source:
+The rule is for this repo. A repo of your own decides its own; the sandbox and signing are the same everywhere. Only three kinds of source here:
 
 1. **Servers you run with your own content**: Jellyfin, Plex, Subsonic-family music servers, Audiobookshelf, OPDS catalogs (Calibre-Web, Komga, Kavita) and the like. The extension holds no content and points at no host of its own; you add your server.
 2. **Public-domain or openly licensed media** from the publisher's own API or feed: Project Gutenberg, LibriVox, the public-domain collections of the Internet Archive and so on. When a source mixes licences, the extension filters to the open ones and its page says how.
@@ -59,7 +69,7 @@ sh scripts/check.sh    # typecheck, node tests, bundle, replay every recording o
 sh scripts/build.sh    # bundle every extension into extensions/<name>/dist/index.js
 ```
 
-An extension is `extensions/<name>/`: `manifest.json`, `src/index.ts` and `tests/` (recorded HTTP exchanges plus node tests). `sdk/tyba.d.ts` declares what an extension sees. [`ARCHITECTURE.md`](ARCHITECTURE.md) has the layout and [`AGENTS.md`](AGENTS.md) the workflow and the rules for recording.
+An extension is `extensions/<name>/`: `manifest.json`, `src/index.ts` and `tests/` (recorded HTTP exchanges plus node tests); `sh scripts/new-extension.sh <id>` starts one from a template. `sdk/tyba.d.ts` declares what an extension sees. [`ARCHITECTURE.md`](ARCHITECTURE.md) has the layout and [`AGENTS.md`](AGENTS.md) the workflow and the rules for recording.
 
 ## Releases
 

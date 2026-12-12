@@ -191,7 +191,7 @@ declare global {
   /**
    * manifest.json. The signature covers it, so a repo cannot widen domains without signing again.
    * minApi must be the newest API any field or call you use needs: "audiobook" in types or "progress" in capabilities 1.35.0, "book" in types 1.34.0, "webview" in capabilities or webViewUrl 1.39.0.
-   * domains: the hosts the extension may reach (a leading "*." matches subdomains); empty is allowed only with userDomains, when the user adds hosts or enters a "server" setting.
+   * domains: the hosts the extension may reach, each also covering its subdomains; empty is allowed only with userDomains, when the user adds hosts or enters a "server" setting.
    * types (API 1.31.0): the content types offered, empty when unsaid. languages (API 1.28.0): BCP 47 tags the source publishes in. nsfw (API 1.28.0): mostly adult, hidden unless the user's age rating allows it.
    * strings: per language tag, English text to translated text, for the texts the host shows (section titles, setting labels, source names). idSpace: extensions with the same one share item ids.
    * icon: data:image/png;base64,..., square, at most 64 KiB decoded (API 1.3.0). origin: informative, "From name" with a link (a port of another project).

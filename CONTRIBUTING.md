@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with tyba's official extensions. Bugs and requests for a new source go in the [issues](https://github.com/marcosfariasdevops/tyba-official-extensions/issues); security problems go through [SECURITY.md](SECURITY.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). A problem with the tyba app itself (the reader, the player, how extensions are loaded or sandboxed) goes to [tyba](https://github.com/marcosfariasdevops/tyba/issues).
+Thanks for helping with tyba's official extensions. Want to publish extensions of your own instead? Copy this repo's tooling: [docs/own-repo.md](docs/own-repo.md). Bugs and requests for a new source go in the [issues](https://github.com/marcosfariasdevops/tyba-official-extensions/issues); security problems go through [SECURITY.md](SECURITY.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). A problem with the tyba app itself (the reader, the player, how extensions are loaded or sandboxed) goes to [tyba](https://github.com/marcosfariasdevops/tyba/issues).
 
 ## Before you start
 
@@ -27,7 +27,7 @@ Tests replay recorded HTTP exchanges. Record only against your own server or a t
 
 ## Adding an extension
 
-An extension is `extensions/<name>/`: `manifest.json`, `src/index.ts` and `tests/`. `sdk/tyba.d.ts` declares what it sees. Ask in the manifest for only the domains the source needs. A new extension also adds a row to the table in [README.md](README.md), a page in `docs/extensions/` (what it serves, how it filters, why it belongs here) and a line in [STATE.md](STATE.md).
+Start with `sh scripts/new-extension.sh <id>` and read [docs/writing-an-extension.md](docs/writing-an-extension.md). An extension is `extensions/<name>/`: `manifest.json`, `src/index.ts` and `tests/`. `sdk/tyba.d.ts` declares what it sees. Ask in the manifest for only the domains the source needs. A new extension also adds a row to the table in [README.md](README.md), a page in `docs/extensions/` (what it serves, how it filters, why it belongs here) and a line in [STATE.md](STATE.md).
 
 ## Commits and pull requests
 
