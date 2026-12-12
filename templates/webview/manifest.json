@@ -1,0 +1,20 @@
+{
+  "id": "example-webview",
+  "name": "Example WebView",
+  "version": "0.1.0",
+  "minApi": "2.0.0",
+  "domains": [
+    "player.example.org",
+    "cdn.example.org"
+  ],
+  "webViewUrl": "https://player.example.org/",
+  "types": [
+    "video"
+  ],
+  "capabilities": [
+    "detail",
+    "streams",
+    "webview"
+  ],
+  "audience": "general"
+}

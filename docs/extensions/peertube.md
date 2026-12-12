@@ -2,7 +2,7 @@
 
 Code: [`extensions/peertube`](../../extensions/peertube).
 
-Serves videos and live streams from one [PeerTube](https://joinpeertube.org) instance the user enters; it holds no content and has no default instance. Needs tyba API 1.33.0 (the `server` setting; saving the address grants its host). Tested on responses trimmed from framatube.org (2026-12-09).
+Serves videos and live streams from one [PeerTube](https://joinpeertube.org) instance the user enters; it holds no content and has no default instance. Needs tyba API 2.0.0 (the `server` setting; saving the address grants its host). Audience `general`: videos marked sensitive are never served. Tested on responses trimmed from framatube.org (2026-12-09).
 
 - Settings: instance address (`https://peertube.example.org`).
 - Why it belongs here: PeerTube is a self-hostable server, and the extension only lists openly licensed videos, so it fits both kinds of source in the README's admission rule.

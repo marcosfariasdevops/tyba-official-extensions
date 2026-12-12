@@ -2,7 +2,7 @@
 
 Code: [`extensions/jellyfin`](../../extensions/jellyfin).
 
-Serves the user's own [Jellyfin](https://jellyfin.org) server; it holds no content and points at no host of its own. Needs tyba API 1.33.0 (ADR 0121: `server`, `text` and `secret` settings; saving the server address grants its host). Recorded against Jellyfin 12.4.0.
+Serves the user's own [Jellyfin](https://jellyfin.org) server; it holds no content and points at no host of its own. Needs tyba API 2.0.0 (`server`, `text` and `secret` settings; saving the server address grants its host). Audience `mixed`: the user's own library can hold anything, and items are not rated yet. Recorded against Jellyfin 12.4.0.
 
 - Settings: server address (`http://192.168.1.10:8096`), user name, password. Sign-in is `POST /Users/AuthenticateByName`; only the access token and user id are stored (per server and user), never the password. A 401 signs in again once.
 - Browse: "Continue watching" (when not empty), then one section per user view (movies, shows, music, music videos, home videos, live TV), newest first.

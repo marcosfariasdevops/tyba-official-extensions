@@ -131,9 +131,10 @@ async function find(query: string, cursor: string | null | undefined, sort = "")
   return { items: items(reply.query?.pages ?? []), nextCursor: typeof next === "number" ? String(next) : null };
 }
 
-const FEEDS: Record<string, { title: string; query: string }> = {
-  video: { title: "New videos", query: "filetype:video" },
-  audio: { title: "New audio", query: "filetype:audio" },
+// why: type is what each feed lists (FeedSection.type), so Browse files New videos under video and New audio under music
+const FEEDS: Record<string, { title: string; query: string; type: ContentType }> = {
+  video: { title: "New videos", query: "filetype:video", type: "video" },
+  audio: { title: "New audio", query: "filetype:audio", type: "music" },
 };
 
 function checkName(name: string): boolean {
@@ -223,7 +224,7 @@ const extension: Extension = {
     return q ? find(`${q} filetype:audio|video`, cursor) : { items: [], nextCursor: null };
   },
   async feeds() {
-    return Object.entries(FEEDS).map(([id, f]) => ({ id, title: f.title }));
+    return Object.entries(FEEDS).map(([id, f]) => ({ id, title: f.title, type: f.type }));
   },
   async feed(cursor, section) {
     const f = FEEDS[section ?? "video"];

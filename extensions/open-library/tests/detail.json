@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://openlibrary.org/books/OL20510238M.json",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (open-library)",
+                    "user-agent": "tyba-official-extensions/1.1.0 (open-library)",
                     "accept": "application/json"
                 }
             },
@@ -33,7 +33,7 @@
             "request": {
                 "url": "https://openlibrary.org/search.json?q=edition_key%3AOL20510238M&fields=key,author_name,subject,editions,editions.key,editions.ebook_access&limit=1",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (open-library)",
+                    "user-agent": "tyba-official-extensions/1.1.0 (open-library)",
                     "accept": "application/json"
                 }
             },
