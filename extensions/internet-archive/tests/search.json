@@ -9,7 +9,7 @@
             "request": {
                 "url": "https://archive.org/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3AEPUB%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20collection%3Aamericana)%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },

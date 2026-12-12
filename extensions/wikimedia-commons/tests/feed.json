@@ -9,7 +9,7 @@
             "request": {
                 "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo&gsrnamespace=6&gsrlimit=30&gsroffset=0&gsrsort=create_timestamp_desc&prop=videoinfo&viprop=url|mediatype|mime|size|extmetadata|derivatives&viurlwidth=320&format=json&formatversion=2&maxlag=5",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
+                    "user-agent": "tyba-official-extensions/1.0.1 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },

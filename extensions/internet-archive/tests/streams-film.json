@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://archive.org/metadata/AboutBan1935",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },
@@ -54,7 +54,7 @@
             }
         ],
         "playerHeaders": {
-            "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)"
+            "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)"
         }
     },
     "grants": [

@@ -169,9 +169,10 @@ export function searchUrl(extra: Record<string, string>, page: number, types = "
 
 const thisYear = () => new Date().getUTCFullYear();
 // why: the search API has no sort parameter (it answers "Unacceptable search parameter: sort", checked 2026-12-09), so the feeds are not "newest first": they list one year's items in the API's own order
-const FEEDS: Record<string, { title: string; types: string }> = {
-  videos: { title: "Videos", types: "video" },
-  audio: { title: "Audio", types: "audio" },
+// why: type is what each feed lists (FeedSection.type), so Browse files Videos under video and Audio under podcast
+const FEEDS: Record<string, { title: string; types: string; type: ContentType }> = {
+  videos: { title: "Videos", types: "video", type: "video" },
+  audio: { title: "Audio", types: "audio", type: "podcast" },
 };
 const MAX_EMPTY_PAGES = 3;
 
@@ -226,7 +227,7 @@ const ITEM_LINK = /^https?:\/\/images\.nasa\.gov\/(?:details\/|details-)([^?#]+)
 
 const extension: Extension = {
   async feeds() {
-    return Object.entries(FEEDS).map(([id, f]) => ({ id, title: f.title }));
+    return Object.entries(FEEDS).map(([id, f]) => ({ id, title: f.title, type: f.type }));
   },
   async feed(cursor, section) {
     const page = checkCursor(cursor);

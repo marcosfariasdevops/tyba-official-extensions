@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8"));
-const UA = "tyba-official-extensions/1.0.0 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.0.1 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 
 function run(answer = () => [404, ""]) {
   const log = [];
@@ -86,7 +86,7 @@ test("files that are neither video nor audio are dropped", async () => {
 
 test("feeds list new videos and new audio, newest first", async () => {
   const { x, log } = run(() => [200, fixture("search-audio.json")]);
-  assert.deepEqual(await x.feeds(), [{ id: "video", title: "New videos" }, { id: "audio", title: "New audio" }]);
+  assert.deepEqual(await x.feeds(), [{ id: "video", title: "New videos", type: "video" }, { id: "audio", title: "New audio", type: "music" }]);
   await x.feed(null, "audio");
   assert.match(log[0].url, /gsrsearch=filetype%3Aaudio&.*&gsrsort=create_timestamp_desc&/);
   await assert.rejects(() => x.feed(null, "nope"), /unknown feed/);

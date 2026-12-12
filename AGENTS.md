@@ -20,4 +20,6 @@ GitHub (`marcosfariasdevops/tyba-official-extensions`) holds the issues, pull re
 5. `dev` is merged on GitHub (`gh pr merge --merge <n>`), never locally. `master` gets a pull request from `dev` only when asked.
 6. Remove the worktree with `git worktree remove <path>` once the pull request is merged.
 
-A new extension adds a row to the table in `README.md`, a page in `docs/extensions/` and a line in `STATE.md`.
+A new extension adds a row to the table in `README.md`, a page in `docs/extensions/` and a line in `STATE.md`. Start it with `sh scripts/new-extension.sh <id> [starter|webview]`.
+
+This repo is also the public example third parties copy (`docs/writing-an-extension.md`, `docs/own-repo.md`, `templates/`). When tyba's extension API gains a version, mirror it in `sdk/tyba.d.ts` (first line, and `API x.y.z` on each new field), add it to the version table in `docs/writing-an-extension.md`, and change a template if the new feature is what authors should use. The templates are part of the gate: keep them building and tested. Declare content types per item, per feed and per source (`Item.type`, `FeedSection.type`, `SourceSpec.types`) in every extension that serves more than one type. A changed extension needs a higher `version`; recordings carry the version in the User-Agent, so update them with it.

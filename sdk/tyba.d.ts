@@ -1,20 +1,40 @@
-// shortcut: hand-written mirror of tyba :extension-api 1.34.0; replace with the npm SDK generated from it (ADR 0002) once that exists
+// shortcut: hand-written mirror of tyba :extension-api 1.39.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
+// How to read it: "API x.y.z" says when the host added a field or call. A field the host does not know is ignored, so an older host still loads the extension, except where the note says the manifest's minApi must be raised.
+// Every call of an extension is optional; the manifest's capabilities and minApi say which ones the host may ask for (docs/writing-an-extension.md).
 
 declare global {
-  /** API 1.26.0: "comic" is a work made of page images (manga, manhwa, webtoons, comics). API 1.34.0: "book" is a work of reflowable text. */
-  type ContentType = "video" | "live" | "podcast" | "music" | "comic" | "book";
+  /**
+   * What an item is, and so which Browse tab, player or reader opens it. API 1.26.0: "comic" is a work made of page images (manga, manhwa, webtoons, comics).
+   * API 1.34.0: "book" is a work of reflowable text. API 1.35.0: "audiobook" is a book read aloud: its chapters are Detail.parts, played as one continuous work.
+   * Declare it per item in Item.type; Manifest.types, SourceSpec.types and FeedSection.type (API 1.31.0) only tell the host what to list before it has an item.
+   * An unknown name reads as "video" on an older host.
+   */
+  type ContentType = "video" | "live" | "podcast" | "music" | "comic" | "book" | "audiobook";
   type CreatorTab = "videos" | "shorts" | "live" | "playlists" | "community";
   type StreamKind = "progressive" | "hls" | "dash" | "video-only" | "audio-only";
 
   interface Page<T> { items: T[]; nextCursor?: string | null }
-  interface CreatorRef { id: string; name: string; avatar?: string | null }
+  /** API 1.16.0: one size of an image; width and height in pixels when known. */
+  interface SizedImage { url: string; width?: number | null; height?: number | null }
+  /** avatars (API 1.16.0): sizes of avatar; the host picks one by the user's setting. */
+  interface CreatorRef { id: string; name: string; avatar?: string | null; avatars?: SizedImage[] }
+  /** API 1.38.0: one distinct thumbnail of an item (an A/B-tested image, a service's alternative); images are its resolutions. */
+  interface ThumbnailVariant { id: string; images?: SizedImage[]; label?: string | null }
+  /** API 1.29.0: the counts a source shows for an item; null is a count it does not show. */
+  interface ItemStats { views?: number | null; likes?: number | null; comments?: number | null }
   interface Item {
     id: string;
     type: ContentType;
     title: string;
     url: string;
     creator?: CreatorRef | null;
+    /** API 1.37.0: every channel the source credits (a collaboration's co-authors), the primary creator among them; empty means use creator. */
+    creators?: CreatorRef[];
     thumbnail?: string | null;
+    /** API 1.16.0: sizes of thumbnail. Empty: thumbnail is used. */
+    thumbnails?: SizedImage[];
+    /** API 1.38.0: every distinct thumbnail the source offers; empty means thumbnail and thumbnails are all there is. */
+    thumbnailVariants?: ThumbnailVariant[];
     durationSeconds?: number | null;
     publishedAtMillis?: number | null;
     membersOnly?: boolean;
@@ -30,6 +50,12 @@ declare global {
     group?: string | null;
     /** API 1.28.0: the age rating; a rating the host does not know reads as pornographic. */
     contentRating?: ContentRating | null;
+    /** API 1.29.0 */
+    stats?: ItemStats | null;
+    /** API 1.29.0: why the source lists the item but cannot open it ("" means no reason given); the host keeps it in the list, marks it and never opens it. Null or absent: it opens. */
+    unavailable?: string | null;
+    /** API 1.35.0: who reads an audiobook aloud, shown next to its author (creator). */
+    narrators?: string[];
   }
   /** API 1.28.0: the four levels most catalogues use, least adult first. */
   type ContentRating = "safe" | "suggestive" | "erotica" | "pornographic";
@@ -43,6 +69,8 @@ declare global {
   type ReadingMode = "vertical" | "paged-ltr" | "paged-rtl";
   /** API 1.30.0: a source's tag; id goes to tagged(tagId, cursor). */
   interface Tag { id: string; name: string }
+  /** API 1.27.0: a work's or channel's ids in other catalogues, scheme to id. Known schemes: youtube, twitch, mal, anilist, tmdb, tvdb, imdb, mangaupdates, isbn, wikidata. */
+  type ExternalIds = Record<string, string>;
   /** API 1.25.0: what series(id) returns, sections in order. ongoing: null when the source does not say. */
   interface Series {
     id: string;
@@ -65,6 +93,8 @@ declare global {
     entryLabel?: "episode" | "chapter" | "issue" | "track" | null;
     /** API 1.26.0: the source's reading-mode hint for a comic; null lets the host pick its default. */
     readingMode?: ReadingMode | null;
+    /** API 1.27.0 */
+    externalIds?: ExternalIds;
     /** API 1.28.0: BCP 47 tags the entries come in. */
     languages?: string[];
     /** API 1.28.0 */
@@ -87,15 +117,20 @@ declare global {
     tabs?: CreatorTab[];
     /** API 1.22.0: the source's own tags or keywords for the channel, as it shows them; group rules match on them. */
     tags?: string[];
+    /** API 1.16.0: sizes of avatar and banner. */
+    avatars?: SizedImage[];
+    banners?: SizedImage[];
+    /** API 1.27.0 */
+    externalIds?: ExternalIds;
   }
-  /** API 1.17.0: what a link names. id is what detail/streams (item), creator or playlist take; timeSeconds is the link's start time (t=), items only. */
+  /** API 1.17.0: what a link names (API 1.36.0: or an @handle, see resolveHandle). id is what detail/streams (item), creator, playlist or series take; timeSeconds is the link's start time (t=), items only. An unknown kind reads as a link the host cannot open. */
   type UrlKind = "item" | "creator" | "playlist" | "series";
   interface UrlTarget { kind: UrlKind; id: string; timeSeconds?: number | null }
   interface PlaylistRef { id: string; title: string; url: string; thumbnail?: string | null; thumbnails?: string[]; itemCount?: number | null; creator?: CreatorRef | null }
   interface PollChoice { text: string; votePercent?: number | null; image?: string | null }
   interface Poll { choices: PollChoice[]; totalVotes?: number | null }
   interface Post {
-    id: string; url: string; creator?: CreatorRef | null; text?: string; publishedAtMillis?: number | null;
+    id: string; url: string; creator?: CreatorRef | null; /** API 1.37.0 */ creators?: CreatorRef[]; text?: string; publishedAtMillis?: number | null;
     images?: string[]; likes?: number | null; comments?: number | null; video?: Item | null; poll?: Poll | null; membersOnly?: boolean;
   }
   /** API 1.18.0: a comment below the video. repliesCursor, passed as comments()'s cursor, pages its replies; byCreator: by the video's channel. */
@@ -111,7 +146,11 @@ declare global {
     item: Item; description?: string | null; views?: number | null; likes?: number | null; category?: string | null; chapters?: Chapter[]; related?: Item[];
     parts?: Part[];
     partsKind?: PartsKind;
+    /** API 1.35.0: who reads an audiobook aloud; empty: the host shows Item.narrators. */
+    narrators?: string[];
   }
+  /** API 1.35.0: what progress(itemId) returns, where the source last saw the listening of an audiobook. partId is a Part.id; updatedAtMillis is the source's own write time of this progress and must change whenever the progress does; finishedPartIds are the chapters heard to the end. */
+  interface ListeningProgress { partId?: string | null; positionSeconds?: number; updatedAtMillis?: number; finishedPartIds?: string[] }
   interface Stream {
     url: string;
     kind: StreamKind;
@@ -136,11 +175,34 @@ declare global {
   }
 
   // manifest.json (not typed here) may carry "icon": "data:image/png;base64,..." since API 1.3.0: square PNG, at most 64 KiB decoded
-  /** A browsable feed (API 1.5.0); its id comes back as feed()'s section. */
-  interface FeedSection { id: string; title: string }
+  /** A browsable feed (API 1.5.0); its id comes back as feed()'s section. type (API 1.31.0): what the section's items are, so one source can list a type per feed; absent or unknown, the host infers it. */
+  interface FeedSection { id: string; title: string; type?: ContentType | null }
 
-  // manifest.json "types" (API 1.31.0): the content types the extension offers; naming "book" needs minApi 1.34.0
-  // manifest.json "sources" (API 1.14.0): [{id, name, icon?, capabilities?}], id [a-z][a-z0-9-]{0,31}. The host appends the source id as one extra last argument to every call (the first source when it has no context).
+  // ---- manifest.json ----
+  /** A manifest.json "settings" entry. type "region" | "choice" | "toggle" (options for choice) are older; API 1.33.0 adds "server" (an http(s) URL, needs userDomains; saving it grants its host), "text" (one line) and "secret" (masked, stored on the device, no default). The extension reads a value with settings.get(key) and never writes it. */
+  interface SettingSpec { key: string; type: "region" | "choice" | "toggle" | "server" | "text" | "secret" | (string & {}); title?: string; hint?: string; options?: { value: string; title: string }[]; default?: string }
+  type Capability = "search" | "feed" | "creator" | "detail" | "streams" | "live" | "segments" | "chat" | "timed-comments" | "progress" | "webview";
+  /**
+   * One of several sources an extension offers (API 1.14.0), shown as its own entry in Browse, search and filters. id: [a-z][a-z0-9-]{0,31}, unique in the manifest.
+   * The host appends the source id as one extra last argument to every call (the first source when it has no context).
+   * capabilities is a subset of the manifest's, empty means all of them. types, languages, nsfw and commentSorts override the manifest's for this source; null uses the manifest's.
+   */
+  interface SourceSpec { id: string; name: string; icon?: string; capabilities?: Capability[]; commentSorts?: string[]; languages?: string[]; nsfw?: boolean; types?: ContentType[] }
+  /**
+   * manifest.json. The signature covers it, so a repo cannot widen domains without signing again.
+   * minApi must be the newest API any field or call you use needs: "audiobook" in types or "progress" in capabilities 1.35.0, "book" in types 1.34.0, "webview" in capabilities or webViewUrl 1.39.0.
+   * domains: the hosts the extension may reach, each also covering its subdomains; empty is allowed only with userDomains, when the user adds hosts or enters a "server" setting.
+   * types (API 1.31.0): the content types offered, empty when unsaid. languages (API 1.28.0): BCP 47 tags the source publishes in. nsfw (API 1.28.0): mostly adult, hidden unless the user's age rating allows it.
+   * strings: per language tag, English text to translated text, for the texts the host shows (section titles, setting labels, source names). idSpace: extensions with the same one share item ids.
+   * icon: data:image/png;base64,..., square, at most 64 KiB decoded (API 1.3.0). origin: informative, "From name" with a link (a port of another project).
+   * webViewUrl (API 1.39.0): where the interactive sign-in window starts, a host in domains; default the first domain.
+   */
+  interface Manifest {
+    id: string; name: string; version: string; minApi: string; domains: string[]; capabilities: Capability[];
+    userDomains?: boolean; segmentSources?: string[]; icon?: string; idSpace?: string; settings?: SettingSpec[]; commentSorts?: string[];
+    strings?: Record<string, Record<string, string>>; sources?: SourceSpec[]; languages?: string[]; nsfw?: boolean; types?: ContentType[];
+    origin?: { name: string; url?: string }; webViewUrl?: string;
+  }
   type CommentPosition = "scroll" | "top" | "bottom";
   interface TimedComment { id: string; text: string; atSeconds: number; color?: string | null; author?: string | null; position?: CommentPosition }
   interface TimedComments { comments?: TimedComment[]; untilSeconds?: number | null }
@@ -167,8 +229,8 @@ declare global {
     chatParse?(frames: string[], source?: string | null): Promise<ChatBatch>;
     /** API 1.14.0 (capability "timed-comments", minApi 1.14.0): comments in [fromSeconds, untilSeconds); id is the played part's id. */
     timedComments?(id: string, fromSeconds: number, source?: string | null): Promise<TimedComments>;
-    /** API 1.18.0, no capability: the host checks it exists. cursor null is the first page; a Comment.repliesCursor pages that comment's replies. */
-    comments?(id: string, cursor: string | null, source?: string | null): Promise<Page<Comment>>;
+    /** API 1.18.0, no capability: the host checks it exists. cursor null is the first page; a Comment.repliesCursor pages that comment's replies. API 1.21.0: sort is passed (before source) only when the manifest's commentSorts lists orders, "top" being the source's ranking and "newest" the latest first. */
+    comments?(id: string, cursor: string | null, sort?: "top" | "newest" | null, source?: string | null): Promise<Page<Comment>>;
     /** API 1.20.0, no capability: the host checks it exists. What the source would complete the typed text to, best first; the host asks for 2+ characters after a pause, waits 3 s, shows at most 8 across sources. A throw shows nothing. */
     suggestions?(query: string, source?: string | null): Promise<string[]>;
     /** API 1.24.0, no capability: the host checks it exists. The series page; entries come from section(). */
@@ -181,6 +243,12 @@ declare global {
     pages?(itemId: string, source?: string | null): Promise<Pages>;
     /** API 1.34.0, no capability: called only when the manifest's minApi is 1.34.0 or later. A book entry's text. */
     book?(itemId: string, source?: string | null): Promise<BookContent>;
+    /** API 1.36.0, no capability: the host checks it exists. An @handle tapped in a description, comment or post -> the channel, item, playlist or series it names; null means not this source's. Without an answer the host opens Browse search for the handle. */
+    resolveHandle?(handle: string, source?: string | null): Promise<UrlTarget | null>;
+    /** API 1.35.0, capability "progress" (minApi 1.35.0), called only when setProgress exists too. Where the source last saw the listening of an audiobook; null when it has no place for it. */
+    progress?(itemId: string, source?: string | null): Promise<ListeningProgress | null>;
+    /** API 1.35.0, capability "progress". Pushes where the listening stands: the chapter (a Part.id), the seconds into it, and finished when it was heard to the end. The host calls it at most once a minute while playing, and on pause, stop, a chapter's end and a heard mark; a failure never blocks playback. */
+    setProgress?(itemId: string, partId: string, positionSeconds: number, finished: boolean, source?: string | null): Promise<void>;
   }
 
   /** Live chat (API 1.9.0, manifest capability "chat", minApi 1.9.0): the host opens `url` (wss, host in `domains`), sends `send`, and feeds received text frames to chatParse. */
@@ -215,6 +283,26 @@ declare global {
   const readingLanguages: readonly string[] | undefined;
   // API 1.28.0: the ratings the user allows, least adult first; undefined on older hosts
   const contentRatings: readonly ContentRating[] | undefined;
+
+  // ---- WebView (API 1.39.0) ----
+  // Only exists when the manifest declares the capability "webview" with minApi 1.39.0 (test `typeof webview !== "undefined"`), and only where the device has a WebView engine (Android WebView, WebKitGTK on Linux, WebView2 on Windows, WKWebView on macOS); load() throws otherwise.
+  // Every layer holds to the manifest's domains plus the user's grants: the page URL, every redirect, every sub-resource and every cookie. A redirect or an intercepted request off the list is dropped, and the page is capped at 8 MiB of HTML and 500 intercepted requests.
+  // The cookies and the User-Agent a page earns (a Cloudflare clearance, a sign-in) are kept per extension on the device, never synced or backed up, and http.fetch sends them to the host they belong to, so load() once and then call http.get for the rest.
+  // A source that needs a person to sign in shows a sign-in window from the extension's settings page, starting at the manifest's webViewUrl.
+  /** What webview.load takes. waitForSelector: a CSS selector to wait for before reading the page. script: JavaScript run in the page after that, its string result in scriptResult. intercept: URL patterns (a case-insensitive substring, or /regex/ or /regex/i) of sub-resource requests to report, such as a ".m3u8" a player asks for. timeoutMillis: capped by the host's call timeout. */
+  interface WebViewOptions { headers?: Record<string, string>; waitForSelector?: string | null; script?: string | null; intercept?: string[]; timeoutMillis?: number | null }
+  interface InterceptedRequest { url: string; method?: string; headers?: Record<string, string> }
+  /** url: where the page ended up, after redirects. html: its DOM when it was read. userAgent: what the engine sent. */
+  interface WebViewResult { url: string; html: string; scriptResult?: string | null; intercepted: InterceptedRequest[]; userAgent?: string | null }
+  interface WebViewCookie { name: string; value: string; domain: string; path?: string; expiresAtMillis?: number | null; secure?: boolean; httpOnly?: boolean }
+  const webview: {
+    load(url: string, opts?: WebViewOptions): Promise<WebViewResult>;
+    /** The cookies this extension holds for a URL's host. */
+    cookies(url: string): WebViewCookie[];
+    userAgent(): string | null;
+    /** Forgets every cookie and the User-Agent this extension holds. */
+    clearCookies(): void;
+  };
   // manifest.json (API 1.28.0): "languages": BCP 47 tags the source covers; "nsfw": true for an adult source (SourceSpec.languages and .nsfw override per source)
 
   var extension: Extension;

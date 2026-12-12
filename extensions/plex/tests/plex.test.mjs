@@ -100,10 +100,10 @@ test("missing token is an error before any request", async () => {
 test("feeds: continue watching plus the movie, show and music libraries", async () => {
   const { ext } = run(direct);
   assert.deepEqual(await ext.feeds(), [
-    { id: "continue", title: "Continue watching" },
-    { id: "lib:1", title: "Movies" },
-    { id: "lib:2", title: "TV Shows" },
-    { id: "lib:3", title: "Music" },
+    { id: "continue", title: "Continue watching", type: "video" },
+    { id: "lib:1", title: "Movies", type: "video" },
+    { id: "lib:2", title: "TV Shows", type: "video" },
+    { id: "lib:3", title: "Music", type: "music" },
   ]);
 });
 

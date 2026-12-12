@@ -1,7 +1,7 @@
 {
   "id": "wikimedia-commons",
   "name": "Wikimedia Commons",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minApi": "1.31.0",
   "domains": [
     "wikimedia.org"

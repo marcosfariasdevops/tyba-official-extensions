@@ -9,7 +9,7 @@
             "request": {
                 "url": "https://archive.org/services/search/v1/scrape?q=collection%3Aprelinger%20AND%20mediatype%3Amovies%20AND%20NOT%20access-restricted-item%3Atrue&fields=identifier,title,creator,date,licenseurl,mediatype,runtime,collection&count=100&sorts=downloads%20desc",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },

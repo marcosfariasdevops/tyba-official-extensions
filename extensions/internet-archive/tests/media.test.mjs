@@ -10,7 +10,7 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.1.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.2.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
@@ -44,6 +44,10 @@ test("feeds list the book feeds and one popular and one recent feed per collecti
   const { x } = run();
   const f = await x.feeds();
   assert.deepEqual(f.map((s) => s.id), ["popular", "recent", "prelinger", "prelinger-recent", "librivox", "librivox-recent", "oldtimeradio", "oldtimeradio-recent"]);
+  // each feed names its own type, so one extension fills the Books, Videos, Audiobooks and Music tabs
+  assert.deepEqual(Object.fromEntries(f.map((s) => [s.id, s.type])), {
+    popular: "book", recent: "book", prelinger: "video", "prelinger-recent": "video", librivox: "audiobook", "librivox-recent": "audiobook", oldtimeradio: "music", "oldtimeradio-recent": "music",
+  });
 });
 
 test("the Prelinger feed lists films with duration, creator and a cursor, sorted by downloads", async () => {
@@ -68,12 +72,12 @@ test("the recent feed sorts by publicdate and passes the cursor on", async () =>
   assert.deepEqual(missed, []);
 });
 
-test("the LibriVox feed is plain music items filtered to the reading languages", async () => {
+test("the LibriVox feed is audiobook items filtered to the reading languages", async () => {
   const { x, missed } = run({ [LIB()]: [200, fixture("feed-librivox.json")] });
   const page = await x.feed(null, "librivox");
   assert.deepEqual(missed, []);
   assert.deepEqual(page.items.map((i) => i.id), ["art_of_war_librivox", "alice_in_wonderland_librivox", "tom_sawyer_librivox", "adventures_holmes"]);
-  assert.equal(page.items[0].type, "music");
+  assert.equal(page.items[0].type, "audiobook");
   assert.equal(page.items[0].durationSeconds, 4334);
   assert.equal(page.items[0].language, "en");
   const none = run({ [LIB("downloads desc", "")]: [200, fixture("feed-librivox.json")] }, { langs: [] });
@@ -137,10 +141,10 @@ test("video streams are progressive MP4 first, tallest first, then OGV, from /do
   assert.equal(s.playerHeaders["user-agent"], UA);
 });
 
-test("a LibriVox book is a list of MP3 parts in order, one format only", async () => {
+test("a LibriVox audiobook is a list of MP3 chapters in order, one format only", async () => {
   const { x } = run({ [meta("art_of_war_librivox")]: [200, fixture("metadata-librivox.json")] });
   const d = await x.detail("art_of_war_librivox");
-  assert.equal(d.item.type, "music");
+  assert.equal(d.item.type, "audiobook");
   assert.equal(d.partsKind, "parts");
   assert.deepEqual(d.parts.map((p) => p.id), [
     "art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3",
