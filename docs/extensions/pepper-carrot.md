@@ -2,7 +2,7 @@
 
 Code: [`extensions/pepper-carrot`](../../extensions/pepper-carrot).
 
-The webcomic [Pepper&Carrot](https://www.peppercarrot.com) by David Revoy, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with its community translations. Needs tyba with comics and series (API 1.34.0 as the repo's floor).
+The webcomic [Pepper&Carrot](https://www.peppercarrot.com) by David Revoy, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with its community translations. Needs tyba API 2.0.0. Audience `general`: the comic is all-ages, and the series and every episode are rated `safe`.
 
 - One series, "Pepper&Carrot", with every episode as one entry of a single "Episodes" section, oldest first; a Browse feed lists the latest first. Search finds the series by name and episodes by title or number. Each episode opens as its page images (`pages()`), read page by page left to right.
 - Translations follow the user's reading languages: each episode comes in the first reading language it is translated to, English when none is. The site's own language codes are mapped to ISO ones (`cn` is `zh`, `no` is `nb`); the few codes without an ISO tag (Gallo, Globasa, Hinglish, Sambahsa) are not offered. Pasted episode links (`peppercarrot.com/<lang>/webcomic/<episode>.html`) open the episode.

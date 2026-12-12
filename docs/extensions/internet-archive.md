@@ -1,6 +1,6 @@
 # Internet Archive
 
-Code: [`extensions/internet-archive`](../../extensions/internet-archive). Needs tyba API 1.35.0 or later (audiobooks).
+Code: [`extensions/internet-archive`](../../extensions/internet-archive). Needs tyba API 2.0.0 or later. Audience `general`: the collections it serves hold no adult works.
 
 Books, films and audio from [archive.org](https://archive.org). Search covers books only; films and recordings are browsed through their own feeds.
 

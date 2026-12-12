@@ -37,7 +37,7 @@ Put the file's contents in the repository secret `EXT_REPO_KEY`. The release wor
 `scripts/sign.mjs` writes `index.json`:
 
 ```json
-{ "publicKey": "<base64>", "extensions": [{ "id": "...", "name": "...", "version": "...", "manifest": "<id>/manifest.json", "bundle": "<id>/index.js", "signature": "<base64>" }] }
+{ "publicKey": "<base64>", "extensions": [{ "id": "...", "name": "...", "version": "...", "manifest": "<id>/manifest.json", "bundle": "<id>/index.js", "signature": "<base64>", "audience": "general" }] }
 ```
 
 The signature covers `sha256(manifest.json) || sha256(index.js)`, so a change to either, including a wider `domains`, needs signing again, and an update that asks for more domains needs the user's approval again. The index is at most 1 MiB. The app offers an update when `version` is higher and refuses a lower one, so **bump `version` in every release that changes an extension** (a changed manifest or bundle with the same version is not offered).

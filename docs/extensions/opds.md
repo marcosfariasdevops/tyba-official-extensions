@@ -1,6 +1,6 @@
 # OPDS catalog
 
-Code: [`extensions/opds`](../../extensions/opds). Needs tyba API 1.34.0 or later (the `server`, `text` and `secret` settings, ADR 0121, and `book()`).
+Code: [`extensions/opds`](../../extensions/opds). Needs tyba API 2.0.0 or later. Audience `mixed`: the user's own catalog can hold anything and OPDS rates nothing.
 
 One extension for the user's own OPDS catalog: Calibre-Web, the Calibre content server, Komga, Kavita and Stump. It holds no content and points at no host of its own; you add your server. It reads OPDS 1.x (Atom) and OPDS 2.0 (JSON), told apart by the body.
 

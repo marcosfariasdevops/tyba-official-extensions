@@ -2,7 +2,7 @@
 
 Code: [`extensions/gutenberg`](../../extensions/gutenberg).
 
-Books from [Project Gutenberg](https://www.gutenberg.org), the public-domain library of some 75,000 ebooks. Needs tyba with books (API 1.34.0).
+Books from [Project Gutenberg](https://www.gutenberg.org), the public-domain library of some 75,000 ebooks. Needs tyba API 2.0.0. Audience `general`: it hosts no adult works.
 
 - Search, and two feeds: Popular (by downloads) and Latest (by release date). A book's page shows its author, language, release date, summary, download count and first subject. Pasted `gutenberg.org/ebooks/<n>` links open the book.
 - Each book is one entry that opens in tyba's reader as the EPUB 3 with images.

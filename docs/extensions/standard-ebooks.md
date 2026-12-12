@@ -1,6 +1,6 @@
 # Standard Ebooks
 
-Code: [`extensions/standard-ebooks`](../../extensions/standard-ebooks). Needs tyba API 1.34.0 or later.
+Code: [`extensions/standard-ebooks`](../../extensions/standard-ebooks). Needs tyba API 2.0.0 or later. Audience `general`: it hosts no adult works.
 
 Books from [Standard Ebooks](https://standardebooks.org): the New Releases feed (the 15 newest) and, with a Patrons Circle email set in the extension settings, search and the All ebooks feed. Each book opens in the reader as the EPUB linked from the feed. English only.
 

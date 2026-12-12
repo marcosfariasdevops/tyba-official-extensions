@@ -1,6 +1,6 @@
 # Open Library
 
-Code: [`extensions/open-library`](../../extensions/open-library). Needs tyba API 1.34.0 or later.
+Code: [`extensions/open-library`](../../extensions/open-library). Needs tyba API 2.0.0 or later. Audience `general`: it hosts no adult works.
 
 Search and a Popular feed of public editions, details, and EPUBs of their Internet Archive scans, filtered to the user's reading languages.
 
