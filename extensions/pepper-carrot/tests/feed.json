@@ -9,7 +9,7 @@
             "request": {
                 "url": "https://www.peppercarrot.com/0_sources/episodes.json",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (pepper-carrot; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
+                    "user-agent": "tyba-official-extensions/1.1.0 (pepper-carrot; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },

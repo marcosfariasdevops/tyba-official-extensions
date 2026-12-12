@@ -2,7 +2,7 @@
 
 Code: [`extensions/owncast`](../../extensions/owncast).
 
-Serves the live stream of one [Owncast](https://owncast.online) server the user enters, with its chat; it holds no content and has no default server. Needs tyba API 1.33.0 (the `server` setting; saving the address grants its host). Tested on answers recorded from a throwaway Owncast 0.3.0 in podman (2026-12-09).
+Serves the live stream of one [Owncast](https://owncast.online) server the user enters, with its chat; it holds no content and has no default server. Needs tyba API 2.0.0 (the `server` setting; saving the address grants its host). Audience `general`: a server marked nsfw is never served. Tested on answers recorded from a throwaway Owncast 0.3.0 in podman (2026-12-09).
 
 - Settings: server address (`https://live.example.org`).
 - Why it belongs here: Owncast is a self-hosted streaming server. The extension serves either your own Owncast server (the first kind in the README's admission rule), or a streamer's own Owncast server that publishes its stream openly to any viewer (the public-feed kind that PR #52 adds to that rule: feeds a publisher offers to any app). It holds no content and points at no host of its own; the owner of the server decides what it streams.

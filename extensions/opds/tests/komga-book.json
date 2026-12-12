@@ -8,7 +8,7 @@
             "request": {
                 "url": "http://127.0.0.1:15600/opds/v1.2/books/latest",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+                    "user-agent": "tyba-official-extensions/1.1.0 (opds)",
                     "accept": "application/atom+xml, application/opds+json;q=0.9, application/xml;q=0.8, */*;q=0.5",
                     "authorization": "Basic cmVhZGVyOg=="
                 }
@@ -34,7 +34,7 @@
     "output": {
         "epub": "http://127.0.0.1:15600/opds/v1.2/books/0SFTJ4CKXS79F/file/Blank%20Book.epub",
         "headers": {
-            "user-agent": "tyba-official-extensions/1.0.0 (opds)",
+            "user-agent": "tyba-official-extensions/1.1.0 (opds)",
             "authorization": "Basic cmVhZGVyOg=="
         }
     },

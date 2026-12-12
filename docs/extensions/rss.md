@@ -2,7 +2,7 @@
 
 Code: [`extensions/rss`](../../extensions/rss).
 
-Serves the podcasts the user adds by feed address: any RSS 2.0 feed with iTunes and Podcasting 2.0 tags, such as a [Castopod](https://castopod.org) show or a publisher's public feed. It holds no content and has no default feed. Needs tyba API 1.33.0 (the `server` and `text` settings). Tested on hand-written feeds that follow the shape of real ones.
+Serves the podcasts the user adds by feed address: any RSS 2.0 feed with iTunes and Podcasting 2.0 tags, such as a [Castopod](https://castopod.org) show or a publisher's public feed. It holds no content and has no default feed. Needs tyba API 2.0.0 (the `server` and `text` settings). Audience `mixed`: the feeds are the user's choice and can hold anything. Tested on hand-written feeds that follow the shape of real ones.
 
 - Settings: **Feed address** (the first feed; saving it grants its host) and **More feeds** (further addresses on one line, separated by spaces; each host needs a user grant under the extension's domains, tyba ADR 0005, or that feed fails and is skipped in Latest).
 - **Query strings:** a `server` setting drops the query string and fragment (tyba ADR 0121), so the first feed is always fetched without one. A feed that needs a query string goes in More feeds, which keeps the address as typed. Ids and `resolveUrl` use the stored address: a pasted link to the first feed matches with or without its query; a feed in More feeds matches only as typed.

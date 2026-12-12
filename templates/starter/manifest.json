@@ -2,7 +2,7 @@
   "id": "example-library",
   "name": "Example Library",
   "version": "0.1.0",
-  "minApi": "1.35.0",
+  "minApi": "2.0.0",
   "domains": [
     "api.example.org",
     "media.example.org"
@@ -17,6 +17,7 @@
     "detail",
     "streams"
   ],
+  "audience": "general",
   "settings": [
     {
       "key": "quality",

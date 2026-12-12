@@ -1,6 +1,6 @@
 # NASA Image and Video Library
 
-Code: [`extensions/nasa`](../../extensions/nasa). Needs tyba API 1.31.0 or later.
+Code: [`extensions/nasa`](../../extensions/nasa). Needs tyba API 2.0.0 or later. Audience `general`: it hosts no adult works.
 
 Search, Videos and Audio feeds, details, playback and captions for the videos and audio (mostly the Johnson Space Center's "Houston, We Have a Podcast") of the [NASA Image and Video Library](https://images.nasa.gov). Audio shows as a podcast.
 

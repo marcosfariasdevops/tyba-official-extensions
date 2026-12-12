@@ -9,7 +9,7 @@
             "request": {
                 "url": "https://openlibrary.org/search.json?q=frankenstein%20ebook_access%3Apublic&fields=key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i&limit=20&page=1",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (open-library)",
+                    "user-agent": "tyba-official-extensions/1.1.0 (open-library)",
                     "accept": "application/json"
                 }
             },

@@ -45,17 +45,18 @@ There is no `fetch`, no timers, no DOM, no Node. A `manifest.json` import is the
   "id": "example-library",
   "name": "Example Library",
   "version": "0.1.0",
-  "minApi": "1.35.0",
+  "minApi": "2.0.0",
   "domains": ["api.example.org", "media.example.org"],
   "types": ["video", "audiobook"],
   "capabilities": ["search", "feed", "detail", "streams"],
+  "audience": "general",
   "settings": [{ "key": "quality", "type": "choice", "title": "Preferred quality", "options": [{ "value": "720", "title": "720p" }, { "value": "1080", "title": "1080p" }], "default": "720" }],
   "sources": [{ "id": "films", "name": "Films", "types": ["video"] }, { "id": "audiobooks", "name": "Audiobooks", "types": ["audiobook"] }],
   "strings": { "pt-BR": { "Films": "Filmes", "Audiobooks": "Audiolivros" } }
 }
 ```
 
-- **`minApi`** is the newest API any field or call you use needs. The app refuses an extension whose `minApi` is newer than its own API, with an update prompt. Raise it only as far as you must; the table under [API versions](#api-versions) says where each feature starts. `minApi` is not a promise about calls: a call the host can check for (`resolveUrl`, `comments`, `series`, `pages`, `book`, `resolveHandle`) needs no capability.
+- **`minApi`** is the newest API any field or call you use needs, and at least `2.0.0`: a 2.x app refuses a 1.x extension and asks for an update of the extension, and refuses one whose `minApi` is newer than its own API with an update prompt for the app. The table under [API versions](#api-versions) says where each feature starts. `minApi` is not a promise about calls: a call the host can check for (`resolveUrl`, `comments`, `series`, `pages`, `book`, `resolveHandle`) needs no capability.
 - **`domains`** are the only hosts the extension may reach, signed with it, so a repo cannot widen them without signing again. A domain also covers its subdomains (`archive.org` covers `ia800.us.archive.org`), so name the registrable domain, not a wildcard. A version that asks for more domains needs the user's approval again. Ask for as few as you can.
 - **`userDomains: true`** is for a source on a host only the user knows (a self-hosted server, a federated instance). `domains` may then be empty. The user adds hosts, or enters a `server` setting, and the host is granted when they save it. See Jellyfin, Plex, Owncast and PeerTube.
 - **`capabilities`**: `search`, `feed`, `creator`, `detail`, `streams`, `live`, `segments`, `chat`, `timed-comments`, `progress`, `webview`. A capability promises the calls it names.
@@ -63,7 +64,8 @@ There is no `fetch`, no timers, no DOM, no Node. A `manifest.json` import is the
 - **`strings`**: the bundle and the manifest stay in English; this maps a language tag to translations of the texts the host shows (section titles, setting labels, source names).
 - **`icon`**: a square PNG as a `data:image/png;base64,...` URI, at most 64 KiB. `scripts/icon.mjs` draws the ones in this repo; the host never fetches icons.
 - **`idSpace`**: extensions with the same one use the same item ids, so the host shows one result per id (two front ends of one service).
-- **`languages`**, **`nsfw`** (API 1.28.0): the languages the source publishes in, and whether it is mostly adult (hidden unless the user's age rating allows it). `origin` (`{name, url}`) credits an upstream project.
+- **`audience`** (API 2.0.0, required): who the source is for. `general`: no adult works; an unrated item counts as `safe`. `mixed`: a general source that also hosts adult works, rated per item; an unrated item counts as `suggestive`, and the app labels the extension "Mixed content". `adult`: mostly adult works; an unrated item counts as `erotica`, and the source is listed only when the user's age limit allows erotica and SFW mode is off. A source can override it with its own `audience`. An unknown value reads as `adult`, and a manifest without one is refused.
+- **`languages`** (API 1.28.0): the languages the source publishes in. `origin` (`{name, url}`) credits an upstream project.
 
 ## What each item is: content types
 
@@ -93,7 +95,7 @@ How each type is served:
 
 ## Sources
 
-A manifest with `sources` is several sources in one extension, each its own entry in Browse, search and filters, with its own name, icon, capabilities, `types`, `languages` and `nsfw`. The host then passes the source id as **one extra last argument of every call** (`search(query, cursor, source)`, `feed(cursor, section, source)`, `detail(id, source)`); with no source in context it is `null`, which means the first. When the manifest lists `commentSorts`, `comments` takes the sort before the source. Use sources when the same code serves distinct catalogues a user would browse separately (a mirror family, a site with a films and a books section); use one source with several feeds when they are the same catalogue. `templates/starter` shows both ways of declaring the type: per source and per feed, and per item in the code.
+A manifest with `sources` is several sources in one extension, each its own entry in Browse, search and filters, with its own name, icon, capabilities, `types`, `languages` and `audience`. The host then passes the source id as **one extra last argument of every call** (`search(query, cursor, source)`, `feed(cursor, section, source)`, `detail(id, source)`); with no source in context it is `null`, which means the first. When the manifest lists `commentSorts`, `comments` takes the sort before the source. Use sources when the same code serves distinct catalogues a user would browse separately (a mirror family, a site with a films and a books section); use one source with several feeds when they are the same catalogue. `templates/starter` shows both ways of declaring the type: per source and per feed, and per item in the code.
 
 ## The calls
 
@@ -113,6 +115,8 @@ Every call is optional and returns plain JSON. The ones most extensions need:
 | `progress`, `setProgress` | `ListeningProgress`, nothing | Listening position of an audiobook, synced both ways (capability `progress`, 1.35.0). |
 
 `sdk/tyba.d.ts` has the exact shape of each, with the API version a field arrived in. A field the host does not know is ignored, and an unknown enum value reads as the safest one (an unknown `ContentType` as `video`, an unknown `ContentRating` as `pornographic`).
+
+**Content rating.** Rate what you can: `Item.contentRating` and `Series.contentRating` are `safe`, `suggestive`, `erotica` or `pornographic`. The host uses the item's own rating first, then, for an entry listed in a series section, the series' rating (API 2.0.0), then the source audience's default. So rate a series once and leave its entries unrated unless one differs. Items above the user's limit are dropped from every list, and `contentRatings` tells you which ratings the user allows, so you can filter at the source too.
 
 ## WebView
 
@@ -155,7 +159,7 @@ Use trimmed real responses as fixtures, and say in the test's first lines where 
 
 ## API versions
 
-The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 1.39.0). Within a major version changes only add. What each version brought, from the ones the extensions here rely on:
+The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.0.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
 
 | API | Adds |
 |---|---|
@@ -163,13 +167,19 @@ The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyb
 | 1.17.0 / 1.18.0 | `resolveUrl` / `comments` |
 | 1.24.0 – 1.25.0 | `series`, `section`, entries and sections |
 | 1.26.0 | `comic`, `pages` |
-| 1.27.0 – 1.30.0 | `externalIds`, languages, `nsfw` and content rating, item stats and `unavailable`, `tags` and `tagged` |
+| 1.27.0 – 1.30.0 | `externalIds`, languages, `nsfw` (removed in 2.0.0) and content rating, item stats and `unavailable`, `tags` and `tagged` |
 | 1.31.0 | content `types` on the manifest, a source and a feed |
 | 1.33.0 | settings `server`, `text`, `secret` |
 | 1.34.0 | `book` |
 | 1.35.0 | `audiobook`, `narrators`, `progress` |
 | 1.36.0 / 1.37.0 / 1.38.0 | `resolveHandle` / `creators` / `thumbnailVariants` |
 | 1.39.0 | `webview` |
+| 1.40.0 | optional `audience` (replaced by 2.0.0) |
+| 2.0.0 | `audience` required, `nsfw` removed, 1.x manifests refused; unrated series entries take the series' rating |
+
+### Moving from 1.x
+
+A 2.x app refuses an extension that targets 1.x. To move one: set `"minApi": "2.0.0"`, add an `audience` (`nsfw: true` becomes `adult`; otherwise `general`, or `mixed` when the source also hosts adult works), remove `nsfw` from the manifest and its sources, raise `version`, and update the User-Agent in your recordings to the new version. Nothing else changed in the calls.
 
 ## Before you open a pull request here
 

@@ -12,7 +12,7 @@ const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url),
 const SITE = "https://standardebooks.org";
 const NEW = SITE + "/feeds/atom/new-releases";
 const OPDS = SITE + "/feeds/opds/all";
-const UA = "tyba-official-extensions/1.0.0 (standard-ebooks)";
+const UA = "tyba-official-extensions/1.1.0 (standard-ebooks)";
 const HUME = "david-hume/an-enquiry-concerning-the-principles-of-morals";
 const HUME_EPUB = `${SITE}/ebooks/${HUME}/downloads/david-hume_an-enquiry-concerning-the-principles-of-morals.epub?source=feed`;
 const atom = fixture("new-releases.atom");

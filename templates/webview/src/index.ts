@@ -5,7 +5,7 @@ import manifest from "../manifest.json";
 // and it is not a way past a paywall, DRM or a sign-in the user did not do themselves.
 //
 // The source below is made up: https://player.example.org/watch/<id> shows <h1 id="title"> and a <video> whose script requests a .m3u8.
-// The capability "webview" and minApi 1.39.0 in the manifest are what make the global `webview` exist; the manifest's domains bound it:
+// The capability "webview" in the manifest (minApi 2.0.0) is what make the global `webview` exist; the manifest's domains bound it:
 // the page, every redirect, every sub-resource and every cookie must be on them, or they are dropped.
 
 const SITE = "https://player.example.org";

@@ -46,7 +46,7 @@ test("signs in once with the MediaBrowser header, keeps only token and user id, 
   assert.equal(logins.length, 1);
   assert.equal(logins[0].method, "POST");
   assert.deepEqual(JSON.parse(logins[0].body), { Username: "tyba", Pw: "secret-pw" });
-  assert.equal(logins[0].headers.Authorization, 'MediaBrowser Client="tyba", Device="tyba", DeviceId="' + data.get("deviceId") + '", Version="1.0.0"');
+  assert.equal(logins[0].headers.Authorization, 'MediaBrowser Client="tyba", Device="tyba", DeviceId="' + data.get("deviceId") + '", Version="1.1.0"');
   assert.match(data.get("deviceId"), /^[0-9a-f]{32}$/);
   const saved = data.get(`auth:${SERVER}|tyba`);
   assert.deepEqual(JSON.parse(saved), { token: "TESTTOKEN", userId: "a2e87b79f1a6428bb1c376ed4e0d04a6" });

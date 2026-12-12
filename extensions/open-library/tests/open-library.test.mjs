@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
-const UA = "tyba-official-extensions/1.0.0 (open-library)";
+const UA = "tyba-official-extensions/1.1.0 (open-library)";
 
 const FIELDS = "key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i";
 const url = (q, extra = "") => `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&fields=${FIELDS}&limit=20${extra}`;

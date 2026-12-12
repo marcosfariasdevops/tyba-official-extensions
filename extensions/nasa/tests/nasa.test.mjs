@@ -9,7 +9,7 @@ const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.0.1 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.1.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 const API = "https://images-api.nasa.gov";
 const search = (extra, page = 1, types = "video,audio") =>
   API + "/search?" + extra + (extra ? "&" : "") + "media_type=" + encodeURIComponent(types) + "&page_size=50&page=" + page;

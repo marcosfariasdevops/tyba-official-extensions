@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8"));
-const UA = "tyba-official-extensions/1.0.1 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.1.0 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 
 function run(answer = () => [404, ""]) {
   const log = [];

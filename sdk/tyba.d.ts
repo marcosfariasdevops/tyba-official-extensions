@@ -1,5 +1,5 @@
-// shortcut: hand-written mirror of tyba :extension-api 1.39.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
-// How to read it: "API x.y.z" says when the host added a field or call. A field the host does not know is ignored, so an older host still loads the extension, except where the note says the manifest's minApi must be raised.
+// shortcut: hand-written mirror of tyba :extension-api 2.0.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
+// How to read it: "API x.y.z" says when the host added a field or call. A 2.x host refuses a manifest whose minApi is 1.x, so every manifest says "minApi": "2.0.0" (or newer) and has an "audience"; within 2.x a field the host does not know is ignored.
 // Every call of an extension is optional; the manifest's capabilities and minApi say which ones the host may ask for (docs/writing-an-extension.md).
 
 declare global {
@@ -48,7 +48,7 @@ declare global {
     language?: string | null;
     /** API 1.28.0: who released this version (a scanlation or fansub group). */
     group?: string | null;
-    /** API 1.28.0: the age rating; a rating the host does not know reads as pornographic. */
+    /** API 1.28.0: the age rating; a rating the host does not know reads as pornographic. Unrated: the series' rating for an entry listed in a series section (API 2.0.0), else the source audience's default (safe, suggestive or erotica). */
     contentRating?: ContentRating | null;
     /** API 1.29.0 */
     stats?: ItemStats | null;
@@ -97,7 +97,7 @@ declare global {
     externalIds?: ExternalIds;
     /** API 1.28.0: BCP 47 tags the entries come in. */
     languages?: string[];
-    /** API 1.28.0 */
+    /** API 1.28.0. From API 2.0.0 the host gives it to every entry of the series' sections that has no contentRating of its own, before the source audience's default. */
     contentRating?: ContentRating | null;
   }
   /** API 1.26.0: one page image of a chapter; width/height in pixels when known. */
@@ -185,23 +185,28 @@ declare global {
   /**
    * One of several sources an extension offers (API 1.14.0), shown as its own entry in Browse, search and filters. id: [a-z][a-z0-9-]{0,31}, unique in the manifest.
    * The host appends the source id as one extra last argument to every call (the first source when it has no context).
-   * capabilities is a subset of the manifest's, empty means all of them. types, languages, nsfw and commentSorts override the manifest's for this source; null uses the manifest's.
+   * capabilities is a subset of the manifest's, empty means all of them. types, languages, audience and commentSorts override the manifest's for this source; null uses the manifest's.
    */
-  interface SourceSpec { id: string; name: string; icon?: string; capabilities?: Capability[]; commentSorts?: string[]; languages?: string[]; nsfw?: boolean; types?: ContentType[] }
+  interface SourceSpec { id: string; name: string; icon?: string; capabilities?: Capability[]; commentSorts?: string[]; languages?: string[]; types?: ContentType[]; audience?: Audience }
+  /**
+   * API 2.0.0: who a source is for, required on the manifest (SourceSpec.audience overrides it per source). An audience the host does not know reads as "adult".
+   * general: no adult works; unrated items count as safe. mixed: a general source that also hosts adult works, rated per item; unrated items count as suggestive and the app labels it "Mixed content".
+   * adult: mostly adult works; unrated items count as erotica, and the source is listed only when the user's age limit allows erotica and SFW mode is off. Replaces nsfw (API 1.28.0, removed in 2.0.0).
+   */
+  type Audience = "general" | "mixed" | "adult";
   /**
    * manifest.json. The signature covers it, so a repo cannot widen domains without signing again.
-   * minApi must be the newest API any field or call you use needs: "audiobook" in types or "progress" in capabilities 1.35.0, "book" in types 1.34.0, "webview" in capabilities or webViewUrl 1.39.0.
+   * minApi: "2.0.0" or newer; a 2.x host refuses a 1.x one ("update the extension"). audience (API 2.0.0, required): see Audience; a manifest without it is refused.
    * domains: the hosts the extension may reach, each also covering its subdomains; empty is allowed only with userDomains, when the user adds hosts or enters a "server" setting.
-   * types (API 1.31.0): the content types offered, empty when unsaid. languages (API 1.28.0): BCP 47 tags the source publishes in. nsfw (API 1.28.0): mostly adult, hidden unless the user's age rating allows it.
-   * strings: per language tag, English text to translated text, for the texts the host shows (section titles, setting labels, source names). idSpace: extensions with the same one share item ids.
+   * types (API 1.31.0): the content types offered, empty when unsaid. languages (API 1.28.0): BCP 47 tags the source publishes in.   * strings: per language tag, English text to translated text, for the texts the host shows (section titles, setting labels, source names). idSpace: extensions with the same one share item ids.
    * icon: data:image/png;base64,..., square, at most 64 KiB decoded (API 1.3.0). origin: informative, "From name" with a link (a port of another project).
    * webViewUrl (API 1.39.0): where the interactive sign-in window starts, a host in domains; default the first domain.
    */
   interface Manifest {
     id: string; name: string; version: string; minApi: string; domains: string[]; capabilities: Capability[];
     userDomains?: boolean; segmentSources?: string[]; icon?: string; idSpace?: string; settings?: SettingSpec[]; commentSorts?: string[];
-    strings?: Record<string, Record<string, string>>; sources?: SourceSpec[]; languages?: string[]; nsfw?: boolean; types?: ContentType[];
-    origin?: { name: string; url?: string }; webViewUrl?: string;
+    strings?: Record<string, Record<string, string>>; sources?: SourceSpec[]; languages?: string[]; types?: ContentType[];
+    origin?: { name: string; url?: string }; webViewUrl?: string; audience: Audience;
   }
   type CommentPosition = "scroll" | "top" | "bottom";
   interface TimedComment { id: string; text: string; atSeconds: number; color?: string | null; author?: string | null; position?: CommentPosition }
@@ -227,7 +232,7 @@ declare global {
     /** API 1.9.0: live items only; one runtime per chat session, so state set in chat() is visible to chatParse(). */
     chat?(id: string, source?: string | null): Promise<ChatEndpoint>;
     chatParse?(frames: string[], source?: string | null): Promise<ChatBatch>;
-    /** API 1.14.0 (capability "timed-comments", minApi 1.14.0): comments in [fromSeconds, untilSeconds); id is the played part's id. */
+    /** API 1.14.0 (capability "timed-comments"): comments in [fromSeconds, untilSeconds); id is the played part's id. */
     timedComments?(id: string, fromSeconds: number, source?: string | null): Promise<TimedComments>;
     /** API 1.18.0, no capability: the host checks it exists. cursor null is the first page; a Comment.repliesCursor pages that comment's replies. API 1.21.0: sort is passed (before source) only when the manifest's commentSorts lists orders, "top" being the source's ranking and "newest" the latest first. */
     comments?(id: string, cursor: string | null, sort?: "top" | "newest" | null, source?: string | null): Promise<Page<Comment>>;
@@ -241,17 +246,17 @@ declare global {
     section?(seriesId: string, sectionId: string, cursor: string | null, source?: string | null): Promise<Page<Item>>;
     /** API 1.26.0, no capability: the host checks it exists. A comic chapter's page images in reading order. */
     pages?(itemId: string, source?: string | null): Promise<Pages>;
-    /** API 1.34.0, no capability: called only when the manifest's minApi is 1.34.0 or later. A book entry's text. */
+    /** API 1.34.0, no capability: called whenever the bundle exports it. A book entry's text. */
     book?(itemId: string, source?: string | null): Promise<BookContent>;
     /** API 1.36.0, no capability: the host checks it exists. An @handle tapped in a description, comment or post -> the channel, item, playlist or series it names; null means not this source's. Without an answer the host opens Browse search for the handle. */
     resolveHandle?(handle: string, source?: string | null): Promise<UrlTarget | null>;
-    /** API 1.35.0, capability "progress" (minApi 1.35.0), called only when setProgress exists too. Where the source last saw the listening of an audiobook; null when it has no place for it. */
+    /** API 1.35.0, capability "progress", called only when setProgress exists too. Where the source last saw the listening of an audiobook; null when it has no place for it. */
     progress?(itemId: string, source?: string | null): Promise<ListeningProgress | null>;
     /** API 1.35.0, capability "progress". Pushes where the listening stands: the chapter (a Part.id), the seconds into it, and finished when it was heard to the end. The host calls it at most once a minute while playing, and on pause, stop, a chapter's end and a heard mark; a failure never blocks playback. */
     setProgress?(itemId: string, partId: string, positionSeconds: number, finished: boolean, source?: string | null): Promise<void>;
   }
 
-  /** Live chat (API 1.9.0, manifest capability "chat", minApi 1.9.0): the host opens `url` (wss, host in `domains`), sends `send`, and feeds received text frames to chatParse. */
+  /** Live chat (API 1.9.0, manifest capability "chat"): the host opens `url` (wss, host in `domains`), sends `send`, and feeds received text frames to chatParse. */
   // unavailable = chat is declared but switched off; the host shows the reason and opens no socket
   /** binary (API 1.14.0): every received frame reaches chatParse base64-encoded, every send/reply entry is base64 sent as a binary frame. */
   interface ChatEndpoint { url?: string; send?: string[]; unavailable?: string; binary?: boolean }
@@ -285,7 +290,7 @@ declare global {
   const contentRatings: readonly ContentRating[] | undefined;
 
   // ---- WebView (API 1.39.0) ----
-  // Only exists when the manifest declares the capability "webview" with minApi 1.39.0 (test `typeof webview !== "undefined"`), and only where the device has a WebView engine (Android WebView, WebKitGTK on Linux, WebView2 on Windows, WKWebView on macOS); load() throws otherwise.
+  // Only exists when the manifest declares the capability "webview" (test `typeof webview !== "undefined"`), and only where the device has a WebView engine (Android WebView, WebKitGTK on Linux, WebView2 on Windows, WKWebView on macOS); load() throws otherwise.
   // Every layer holds to the manifest's domains plus the user's grants: the page URL, every redirect, every sub-resource and every cookie. A redirect or an intercepted request off the list is dropped, and the page is capped at 8 MiB of HTML and 500 intercepted requests.
   // The cookies and the User-Agent a page earns (a Cloudflare clearance, a sign-in) are kept per extension on the device, never synced or backed up, and http.fetch sends them to the host they belong to, so load() once and then call http.get for the rest.
   // A source that needs a person to sign in shows a sign-in window from the extension's settings page, starting at the manifest's webViewUrl.
@@ -303,7 +308,7 @@ declare global {
     /** Forgets every cookie and the User-Agent this extension holds. */
     clearCookies(): void;
   };
-  // manifest.json (API 1.28.0): "languages": BCP 47 tags the source covers; "nsfw": true for an adult source (SourceSpec.languages and .nsfw override per source)
+  // manifest.json: "languages" (API 1.28.0): BCP 47 tags the source covers; "audience" (API 2.0.0, required): "general", "mixed" or "adult" (SourceSpec.languages and .audience override per source)
 
   var extension: Extension;
 }
