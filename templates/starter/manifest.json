@@ -1,0 +1,63 @@
+{
+  "id": "example-library",
+  "name": "Example Library",
+  "version": "0.1.0",
+  "minApi": "1.35.0",
+  "domains": [
+    "api.example.org",
+    "media.example.org"
+  ],
+  "types": [
+    "video",
+    "audiobook"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail",
+    "streams"
+  ],
+  "settings": [
+    {
+      "key": "quality",
+      "type": "choice",
+      "title": "Preferred quality",
+      "options": [
+        {
+          "value": "720",
+          "title": "720p"
+        },
+        {
+          "value": "1080",
+          "title": "1080p"
+        }
+      ],
+      "default": "720"
+    }
+  ],
+  "sources": [
+    {
+      "id": "films",
+      "name": "Films",
+      "types": [
+        "video"
+      ]
+    },
+    {
+      "id": "audiobooks",
+      "name": "Audiobooks",
+      "types": [
+        "audiobook"
+      ]
+    }
+  ],
+  "strings": {
+    "pt-BR": {
+      "Films": "Filmes",
+      "Audiobooks": "Audiolivros",
+      "Preferred quality": "Qualidade preferida",
+      "Popular": "Populares",
+      "New": "Novos"
+    }
+  }
+}

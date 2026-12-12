@@ -1,13 +1,17 @@
 {
   "id": "plex",
   "name": "Plex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minApi": "1.33.0",
   "domains": [
     "plex.tv",
     "plex.direct"
   ],
   "userDomains": true,
+  "types": [
+    "video",
+    "music"
+  ],
   "capabilities": [
     "search",
     "feed",

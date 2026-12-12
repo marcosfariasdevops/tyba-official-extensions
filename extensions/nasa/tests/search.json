@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://images-api.nasa.gov/search?q=Remembering%20Apollo%2015%20Astronaut%20Al%20Worden&media_type=video%2Caudio&page_size=50&page=1",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
+                    "user-agent": "tyba-official-extensions/1.0.1 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)",
                     "accept": "application/json"
                 }
             },

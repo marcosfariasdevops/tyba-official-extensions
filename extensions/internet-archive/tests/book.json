@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://archive.org/metadata/aliceinwonderlan00carriala",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },
@@ -35,7 +35,7 @@
     "output": {
         "epub": "https://archive.org/download/aliceinwonderlan00carriala/aliceinwonderlan00carriala.epub",
         "headers": {
-            "user-agent": "tyba-official-extensions/1.1.0 (internet-archive)"
+            "user-agent": "tyba-official-extensions/1.2.0 (internet-archive)"
         }
     },
     "grants": [

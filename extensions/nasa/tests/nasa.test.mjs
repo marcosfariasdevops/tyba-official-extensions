@@ -9,7 +9,7 @@ const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.0.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.0.1 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 const API = "https://images-api.nasa.gov";
 const search = (extra, page = 1, types = "video,audio") =>
   API + "/search?" + extra + (extra ? "&" : "") + "media_type=" + encodeURIComponent(types) + "&page_size=50&page=" + page;
@@ -111,7 +111,7 @@ const yearly = (y, page, types) => search("year_start=" + y + "&year_end=" + y, 
 test("feeds are Videos and Audio, one year each, in the API's own order", async () => {
   const year = new Date().getUTCFullYear();
   const { x, missed } = run({ [yearly(year, 1, "video")]: [200, fixture("search.json")] });
-  assert.deepEqual((await x.feeds()).map((f) => f.title), ["Videos", "Audio"]);
+  assert.deepEqual((await x.feeds()).map((f) => [f.title, f.type]), [["Videos", "video"], ["Audio", "podcast"]]);
   const page = await x.feed(null, "videos");
   assert.deepEqual(missed, []);
   // no sorting: the order is the response's, minus the hidden items
