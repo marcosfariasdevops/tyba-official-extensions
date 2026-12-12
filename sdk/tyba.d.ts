@@ -232,7 +232,7 @@ declare global {
     /** API 1.9.0: live items only; one runtime per chat session, so state set in chat() is visible to chatParse(). */
     chat?(id: string, source?: string | null): Promise<ChatEndpoint>;
     chatParse?(frames: string[], source?: string | null): Promise<ChatBatch>;
-    /** API 1.14.0 (capability "timed-comments", minApi 1.14.0): comments in [fromSeconds, untilSeconds); id is the played part's id. */
+    /** API 1.14.0 (capability "timed-comments"): comments in [fromSeconds, untilSeconds); id is the played part's id. */
     timedComments?(id: string, fromSeconds: number, source?: string | null): Promise<TimedComments>;
     /** API 1.18.0, no capability: the host checks it exists. cursor null is the first page; a Comment.repliesCursor pages that comment's replies. API 1.21.0: sort is passed (before source) only when the manifest's commentSorts lists orders, "top" being the source's ranking and "newest" the latest first. */
     comments?(id: string, cursor: string | null, sort?: "top" | "newest" | null, source?: string | null): Promise<Page<Comment>>;
@@ -246,17 +246,17 @@ declare global {
     section?(seriesId: string, sectionId: string, cursor: string | null, source?: string | null): Promise<Page<Item>>;
     /** API 1.26.0, no capability: the host checks it exists. A comic chapter's page images in reading order. */
     pages?(itemId: string, source?: string | null): Promise<Pages>;
-    /** API 1.34.0, no capability: called only when the manifest's minApi is 1.34.0 or later. A book entry's text. */
+    /** API 1.34.0, no capability: called whenever the bundle exports it. A book entry's text. */
     book?(itemId: string, source?: string | null): Promise<BookContent>;
     /** API 1.36.0, no capability: the host checks it exists. An @handle tapped in a description, comment or post -> the channel, item, playlist or series it names; null means not this source's. Without an answer the host opens Browse search for the handle. */
     resolveHandle?(handle: string, source?: string | null): Promise<UrlTarget | null>;
-    /** API 1.35.0, capability "progress" (minApi 1.35.0), called only when setProgress exists too. Where the source last saw the listening of an audiobook; null when it has no place for it. */
+    /** API 1.35.0, capability "progress", called only when setProgress exists too. Where the source last saw the listening of an audiobook; null when it has no place for it. */
     progress?(itemId: string, source?: string | null): Promise<ListeningProgress | null>;
     /** API 1.35.0, capability "progress". Pushes where the listening stands: the chapter (a Part.id), the seconds into it, and finished when it was heard to the end. The host calls it at most once a minute while playing, and on pause, stop, a chapter's end and a heard mark; a failure never blocks playback. */
     setProgress?(itemId: string, partId: string, positionSeconds: number, finished: boolean, source?: string | null): Promise<void>;
   }
 
-  /** Live chat (API 1.9.0, manifest capability "chat", minApi 1.9.0): the host opens `url` (wss, host in `domains`), sends `send`, and feeds received text frames to chatParse. */
+  /** Live chat (API 1.9.0, manifest capability "chat"): the host opens `url` (wss, host in `domains`), sends `send`, and feeds received text frames to chatParse. */
   // unavailable = chat is declared but switched off; the host shows the reason and opens no socket
   /** binary (API 1.14.0): every received frame reaches chatParse base64-encoded, every send/reply entry is base64 sent as a binary frame. */
   interface ChatEndpoint { url?: string; send?: string[]; unavailable?: string; binary?: boolean }
