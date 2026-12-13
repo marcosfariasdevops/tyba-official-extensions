@@ -9,7 +9,7 @@ const FIELDS = "identifier,title,creator,date,language,licenseurl,possible-copyr
 const COUNT = 100;
 // why: uploaders set licenseurl themselves and it is not trusted, so only IA's own copyright status or the curated americana collection count as open
 const OPEN =
-  "mediatype:texts AND format:EPUB AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
+  "mediatype:texts AND format:DjVuTXT AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
 const LENDING = ["inlibrary", "printdisabled", "lendinglibrary"];
 
 /** BCP 47 primary subtag -> [MARC code, English name], the two spellings uploaders use in the free-text language field. */
@@ -120,11 +120,11 @@ export function listing(body: { items?: Raw[]; cursor?: string }): Page<Item> {
   return { items, nextCursor: body.cursor ?? null };
 }
 
-async function get(url: string): Promise<any> {
+async function getBody(url: string, accept: string): Promise<string> {
   const until = Number(store.get("backoffUntil") ?? 0);
   const wait = Math.ceil((until - Date.now()) / 1000);
   if (wait > 0) throw new Error(`Internet Archive asks to wait; try again in ${wait} s`);
-  const r = await http.get(url, { headers: { "user-agent": UA, accept: "application/json" } });
+  const r = await http.get(url, { headers: { "user-agent": UA, accept } });
   if (r.status === 429 || r.status === 503) {
     const h = r.headers["retry-after"] ?? r.headers["Retry-After"];
     let secs = 60;
@@ -139,7 +139,11 @@ async function get(url: string): Promise<any> {
   }
   if (r.status === 404) throw new Error("Internet Archive: not found");
   if (r.status !== 200) throw new Error(`Internet Archive: HTTP ${r.status}`);
-  const body = JSON.parse(r.body);
+  return r.body;
+}
+
+async function get(url: string): Promise<any> {
+  const body = JSON.parse(await getBody(url, "application/json"));
   if (body && typeof body === "object" && typeof body.error === "string") throw new Error(`Internet Archive: ${body.error}`);
   return body;
 }
@@ -156,8 +160,82 @@ async function itemMeta(id: string): Promise<Meta> {
 
 /** The EPUB of an item: IA's derivative (<id>.epub) when listed, else the first public EPUB; null when there is none. */
 export function epubFile(files: Raw[], id: string): string | null {
-  const epubs = files.filter((f) => f.format === "EPUB" && f.private !== "true" && typeof f.name === "string").map((f) => f.name as string);
+  const epubs = publicFiles(files).filter((f) => f.format === "EPUB").map((f) => f.name);
   return epubs.find((n) => n === `${id}.epub`) ?? epubs[0] ?? null;
+}
+
+const djvuTextFile = (files: Raw[]) => publicFiles(files).find((f) => f.format === "DjVuTXT")?.name;
+const NO_READABLE_TEXT = "Internet Archive: this item has no readable text";
+
+interface OcrParagraph { text: string; singleLine: boolean }
+
+function joinOcrLines(before: string, after: string): string {
+  return before.endsWith("-") && /^\p{Ll}/u.test(after) ? before.slice(0, -1) + after : before + " " + after;
+}
+
+function ocrParagraph(raw: string): OcrParagraph {
+  const lines = raw.trim().split("\n").map((line) => line.trim());
+  const text = lines.reduce(joinOcrLines)
+    .replace(/\s+/g, " ")
+    .replace(/ +([,.;:!?)\]])/g, "$1")
+    .replace(/([(\[]) +/g, "$1")
+    .replace(/^(["“]) +| +(["”])$/g, "$1$2")
+    .trim();
+  return { text, singleLine: lines.length === 1 };
+}
+
+function readableOcrParagraph(text: string): boolean {
+  if (!text || /^[\divxlcdm]+\.?$/i.test(text.replace(/ /g, "")) || /digitized by|archive\.org\/details/i.test(text)) return false;
+  const tokens = text.split(" ");
+  if (tokens.length <= 2) return /\p{L}{2}/u.test(text);
+  const wordLike = /^["'“‘(\[{]*\p{L}{2}[\p{L}'’-]*[,.;:!?…"'”’)\]}]*$/u;
+  return tokens.filter((token) => wordLike.test(token)).length * 2 >= tokens.length;
+}
+
+function runningHeadKey(paragraph: OcrParagraph | undefined): string {
+  if (!paragraph?.singleLine || paragraph.text.length > 60) return "";
+  // why: OCR reads a page number as "lo" or "I9" and roman numerals number the front matter, so an edge token like that is not part of the head
+  return paragraph.text.replace(/^[\dlIoOS|ivxlcIVXLC]{1,5}\.?\s+|\s+[\dlIoOS|ivxlcIVXLC]{1,5}\.?$/g, "").replace(/\d/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+export function ocrHtml(text: string): string {
+  const pages = text.replace(/\r\n/g, "\n").replace(/\f/g, "").split(/\n{3,}/)
+    .map((page) => page.split("\n\n").map(ocrParagraph));
+  // why: a head can only be recognised as repeated after seeing the later pages
+  const headCounts = new Map<string, number>();
+  for (const [first] of pages) {
+    const key = runningHeadKey(first);
+    if (key) headCounts.set(key, (headCounts.get(key) ?? 0) + 1);
+  }
+
+  const paragraphs: OcrParagraph[] = [];
+  let previous: OcrParagraph | undefined;
+  for (const page of pages) {
+    const [head] = page;
+    const key = runningHeadKey(head);
+    const dropHead = key && (/^\d+\s+\S|\S\s+\d+$/.test(head.text) || (headCounts.get(key) ?? 0) >= 3);
+    const kept = (dropHead ? page.slice(1) : page).filter(({ text }) => readableOcrParagraph(text));
+    const first = kept[0];
+    if (first && previous && !/[.!?:"')\]”’]$/.test(previous.text) &&
+        (/^\p{Ll}/u.test(first.text) || previous.text.endsWith("-"))) {
+      previous.text = joinOcrLines(previous.text, first.text);
+      previous.singleLine = false;
+      kept.shift();
+    }
+    for (const paragraph of kept) paragraphs.push(paragraph);
+    // why: a blank or plate page between two halves of a paragraph keeps the join
+    previous = kept[kept.length - 1] ?? previous;
+  }
+
+  return paragraphs.map(({ text, singleLine }) => {
+    const allCaps = singleLine && /\p{L}.*\p{L}/u.test(text) && !/\p{Ll}/u.test(text);
+    const chapter = /^(chapter|book|part|canto|act|scene|section)\s+([\divxlc]+|[a-z]+)\b/i.test(text);
+    // why: one-word lines such as "AND" or "PAGE" on a title page, and contents lines ending in a page number, are not headings
+    const heading = text.length <= 80 && (allCaps || chapter) && (text.match(/\p{L}/gu) ?? []).length >= 4 && !/\s\d+$/.test(text) && !/^page\.?$/i.test(text);
+    const tag = heading ? "h2" : "p";
+    const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return `<${tag}>${escaped}</${tag}>`;
+  }).join("\n");
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
@@ -263,7 +341,7 @@ export function mediaKeyOf(meta: Raw): MediaKey | null {
 
 const encPath = (name: string) => name.split("/").map(encodeURIComponent).join("/");
 const downloadUrl = (id: string, name: string) => `${SITE}/download/${id}/${encPath(name)}`;
-const publicFiles = (files: Raw[]) => files.filter((f) => f.private !== "true" && typeof f.name === "string");
+const publicFiles = (files: Raw[]) => files.filter((f): f is Raw & { name: string } => f.private !== "true" && typeof f.name === "string");
 const AUDIO_FORMATS = ["64Kbps MP3", "VBR MP3", "128Kbps MP3", "32Kbps MP3", "24Kbps MP3", "MP3"];
 const VIDEO_FORMATS = ["h.264", "MPEG4", "512Kb MPEG4", "h.264 HD", "Ogg Video"];
 
@@ -361,7 +439,8 @@ const extension: Extension = {
     const key = kindOf(m);
     if (key) return mediaDetail(id, m, key);
     const meta = m.metadata ?? {};
-    if (!epubFile(m.files ?? [], id)) throw new Error("Internet Archive: this item has no EPUB");
+    const files = m.files ?? [];
+    if (!djvuTextFile(files) && !epubFile(files, id)) throw new Error(NO_READABLE_TEXT);
     const description = list(meta.description).join("\n\n");
     return {
       item: toItem(id, meta),
@@ -393,13 +472,21 @@ const extension: Extension = {
     if (!file) throw new Error("Internet Archive: this item has no MP3");
     return { streams: [audioStream(id, file.name as string)], playerHeaders: { "user-agent": UA } };
   },
-  // why: the EPUB's name is only known from the file list, so a book costs one metadata request
   async book(id) {
     const m = await itemMeta(id);
     openMeta(m);
-    const file = epubFile(m.files ?? [], id);
-    if (!file) throw new Error("Internet Archive: this item has no EPUB");
-    return { epub: `${SITE}/download/${id}/${file.split("/").map(encodeURIComponent).join("/")}`, headers: { "user-agent": UA } };
+    const files = m.files ?? [];
+    const headers = { "user-agent": UA };
+    const original = publicFiles(files).find((f) => f.format === "EPUB" && f.source === "original");
+    if (original) return { epub: downloadUrl(id, original.name), headers };
+    const textFile = djvuTextFile(files);
+    if (textFile) {
+      const html = ocrHtml(await getBody(downloadUrl(id, textFile), "text/plain"));
+      if (html) return { html, baseUrl: `${SITE}/details/${id}`, headers };
+    }
+    const file = epubFile(files, id);
+    if (file) return { epub: downloadUrl(id, file), headers };
+    throw new Error(NO_READABLE_TEXT);
   },
   async resolveUrl(url) {
     const id = ITEM_LINK.exec(url.trim())?.[1];

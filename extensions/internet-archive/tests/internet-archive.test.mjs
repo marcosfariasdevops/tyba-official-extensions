@@ -6,12 +6,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 const src = new URL("../src/index.ts", import.meta.url).pathname;
-const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
+const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", globalName: "archive", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.3.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.4.0 (internet-archive)";
 const OPEN =
-  "mediatype:texts AND format:EPUB AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
+  "mediatype:texts AND format:DjVuTXT AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
 const FIELDS = "identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection";
 const scrape = (q, { sort, cursor } = {}) =>
   "https://archive.org/services/search/v1/scrape?q=" + encodeURIComponent(q) + "&fields=" + FIELDS + "&count=100" +
@@ -20,6 +20,16 @@ const EN = OPEN + " AND language:(eng OR English)";
 const SEARCH = scrape(EN + " AND (alice wonderland)");
 const CURSOR = "W3sic29ydCI6IlRFU1RDVVJTT1IifV0=";
 const meta = (id) => "https://archive.org/metadata/" + id;
+const BOOK_ID = "aliceinwonderlan00carriala";
+const DOWNLOAD = "https://archive.org/download/" + BOOK_ID + "/";
+const OCR_URL = DOWNLOAD + BOOK_ID + "_djvu.txt";
+const NO_READABLE_TEXT = { message: "Internet Archive: this item has no readable text" };
+
+function bookMetadata(updateFiles) {
+  const metadata = JSON.parse(fixture("metadata-open.json"));
+  metadata.files = updateFiles(metadata.files);
+  return JSON.stringify(metadata);
+}
 
 /** Answers http from a URL -> [status, body, headers?] table; anything else is a 404 listed in "missed". */
 function run(table = {}, opts = {}) {
@@ -39,9 +49,56 @@ function run(table = {}, opts = {}) {
       return { url, status: hit ? hit[0] : 404, headers: hit?.[2] ?? {}, body: hit ? hit[1] : "" };
     },
   };
-  new Function(code)();
-  return { x: globalThis.extension, log, missed, kv };
+  const { ocrHtml } = new Function(code + "\nreturn archive;")();
+  return { x: globalThis.extension, ocrHtml, log, missed, kv };
 }
+
+test("White Nights OCR keeps readable lines and repairs line and page breaks", () => {
+  const { ocrHtml } = run();
+  const html = ocrHtml(fixture("djvu-whitenights.txt"));
+  assert.doesNotMatch(html, /6 WHITE NIGHTS|WHITE NIGHTS 5|<p>\d+<\/p>/);
+  assert.match(html, /still trembling with excitement and terror/);
+  assert.match(html, /her eyes and slipped by me along the embankment\./);
+  // The clipped cover text still contains runs of two letters.
+  assert.match(html, /^<p>ersity of<\/p>\n<p>\)uthern Regio<\/p>/);
+  assert.match(html, /<h2>VOLUME X<\/h2>\n<h2>NOVELS BY FYODOR DOSTOEVSKY<\/h2>/);
+});
+
+test("OCR normalises line endings, joins hyphens before lowercase letters and tidies punctuation", () => {
+  const { ocrHtml } = run();
+  assert.equal(ocrHtml("“  An  excite- \r\nment   ( at  last )  [ yes ] ,  at  the  cross- \r\nRoad !   ”\f\r\n"),
+    "<p>“An excitement (at last) [yes], at the cross- Road!”</p>");
+  assert.equal(ocrHtml("The éclair was dé-\nlicieux."), "<p>The éclair was délicieux.</p>");
+});
+
+test("OCR joins pages across numbered heads and unfinished hyphens, and respects closing punctuation", () => {
+  const { ocrHtml } = run();
+  assert.equal(ocrHtml("The story continues\n\n\n6 WHITE NIGHTS\n\nonto the next page.\n\n\nWHITE NIGHTS 29\n\nthen stops."),
+    "<p>The story continues onto the next page.</p>\n<p>then stops.</p>");
+  assert.equal(ocrHtml("The book is care-\n\n\nfully bound.\n\nThe cross-\n\n\nRoad was empty."),
+    "<p>The book is carefully bound.</p>\n<p>The cross- Road was empty.</p>");
+  assert.equal(ocrHtml("She said “Enough.”\n\n\nhe left."), "<p>She said “Enough.”</p>\n<p>he left.</p>");
+});
+
+test("OCR drops short repeated running heads from three pages", () => {
+  const { ocrHtml } = run();
+  const pages = ["The 1 Book\n\nFirst page.", "the  2  book\n\nSecond page.", "THE 3 BOOK\n\nThird page."];
+  assert.equal(ocrHtml(pages.slice(0, 2).join("\n\n\n")), "<p>The 1 Book</p>\n<p>First page.</p>\n<p>the 2 book</p>\n<p>Second page.</p>");
+  assert.equal(ocrHtml(pages.join("\n\n\n")), "<p>First page.</p>\n<p>Second page.</p>\n<p>Third page.</p>");
+});
+
+test("OCR drops page numbers, scan boilerplate and noise", () => {
+  const { ocrHtml } = run();
+  assert.equal(ocrHtml("xvii.\n\n1 82\n\nDIGITIZED BY the library\n\nSee ARCHIVE.ORG/details/book\n\n| ~ some 4\n\n7 ?\n\n“Hello,”  [friend]  7  ?"), "<p>“Hello,” [friend] 7?</p>");
+  assert.equal(ocrHtml("\r\n\f\n29\n\n@ x !"), "");
+});
+
+test("OCR escapes HTML and recognises short headings", () => {
+  const { ocrHtml } = run();
+  const long = "THE LONG HEADING ".repeat(5).trim();
+  assert.equal(ocrHtml('THE NIGHT\n\nChapter IV\nThe return\n\nBook Two\n\n' + long + '\n\n"  Read <this> & that.  "'),
+    "<h2>THE NIGHT</h2>\n<h2>Chapter IV The return</h2>\n<h2>Book Two</h2>\n<p>" + long + "</p>\n<p>&quot;Read &lt;this&gt; &amp; that.&quot;</p>");
+});
 
 test("search builds the scrape URL with the open filter and the reading-language clause", async () => {
   const { x, log, missed } = run({ [SEARCH]: [200, fixture("scrape.json")] });
@@ -137,11 +194,11 @@ test("detail of the open item: description, category, date and language", async 
   });
 });
 
-test("lending and no-EPUB items throw their messages from detail and book", async () => {
+test("lending and unreadable items throw their messages from detail and book", async () => {
   const { x } = run({ [meta("frankensteinormo0000shel_g7b4")]: [200, fixture("metadata-lending.json")], [meta("aliceinwonderla00carrgoog")]: [200, fixture("metadata-noepub.json")] });
   for (const call of [x.detail, x.book]) {
     await assert.rejects(call("frankensteinormo0000shel_g7b4"), /not an open book/);
-    await assert.rejects(call("aliceinwonderla00carrgoog"), /no EPUB/);
+    await assert.rejects(call("aliceinwonderla00carrgoog"), NO_READABLE_TEXT);
   }
   await assert.rejects(x.detail("../etc"), /bad item id/);
 });
@@ -151,13 +208,85 @@ test("an empty metadata object is not found", async () => {
   await assert.rejects(x.detail("nothing"), /not found/);
 });
 
-test("book is the EPUB under /download with the User-Agent", async () => {
-  const { x, log } = run({ [meta("aliceinwonderlan00carriala")]: [200, fixture("metadata-open.json")] });
-  assert.deepEqual(await x.book("aliceinwonderlan00carriala"), {
-    epub: "https://archive.org/download/aliceinwonderlan00carriala/aliceinwonderlan00carriala.epub",
+test("detail needs a public DjVuTXT or EPUB file", async () => {
+  const encrypted = { name: "locked.epub", format: "ACS Encrypted EPUB" };
+  const privateEpub = { name: "private.epub", format: "EPUB", private: "true" };
+  const privateOcr = { name: "private.txt", format: "DjVuTXT", private: "true" };
+  const blocked = run({ [meta(BOOK_ID)]: [200, bookMetadata(() => [encrypted, privateEpub, privateOcr])] });
+  await assert.rejects(blocked.x.detail(BOOK_ID), NO_READABLE_TEXT);
+  const readable = run({
+    [meta(BOOK_ID)]: [200, bookMetadata((files) => [encrypted, ...files.filter((f) => f.format === "DjVuTXT")])],
+  });
+  assert.equal((await readable.x.detail(BOOK_ID)).item.type, "book");
+  assert.equal(readable.log.length, 1);
+});
+
+test("book prefers the public original EPUB over OCR and the derivative", async () => {
+  const metadata = bookMetadata((files) => [
+    ...files,
+    { name: "private.epub", format: "EPUB", source: "original", private: "true" },
+    { name: "uploaded/Original Book.epub", format: "EPUB", source: "original" },
+  ]);
+  const { x, log } = run({ [meta(BOOK_ID)]: [200, metadata] });
+  assert.deepEqual(await x.book(BOOK_ID), {
+    epub: DOWNLOAD + "uploaded/Original%20Book.epub",
     headers: { "user-agent": UA },
   });
-  assert.equal(log.length, 1);
+  assert.deepEqual(log.map(({ url }) => url), [meta(BOOK_ID)]);
+});
+
+test("book fetches public DjVuTXT as text and returns HTML with the details URL", async () => {
+  const url = DOWNLOAD + "ocr/Scan%20Text%20%231.txt";
+  const metadata = bookMetadata((files) => [
+    { name: "private.txt", format: "DjVuTXT", private: "true" },
+    ...files.map((f) => f.format === "DjVuTXT" ? { ...f, name: "ocr/Scan Text #1.txt" } : f),
+  ]);
+  const { x, log } = run({ [meta(BOOK_ID)]: [200, metadata], [url]: [200, "It was a fine day."] });
+  assert.deepEqual(await x.book(BOOK_ID), {
+    html: "<p>It was a fine day.</p>",
+    baseUrl: "https://archive.org/details/" + BOOK_ID,
+    headers: { "user-agent": UA },
+  });
+  assert.deepEqual(log, [
+    { url: meta(BOOK_ID), headers: { "user-agent": UA, accept: "application/json" } },
+    { url, headers: { "user-agent": UA, accept: "text/plain" } },
+  ]);
+});
+
+test("book falls back to the derived EPUB when the OCR has no readable text", async () => {
+  const { x, log } = run({ [meta(BOOK_ID)]: [200, fixture("metadata-open.json")], [OCR_URL]: [200, "29"] });
+  assert.deepEqual(await x.book(BOOK_ID), {
+    epub: DOWNLOAD + BOOK_ID + ".epub",
+    headers: { "user-agent": UA },
+  });
+  assert.deepEqual(log.map(({ url }) => url), [meta(BOOK_ID), OCR_URL]);
+});
+
+test("book uses the derived EPUB without a text request when there is no public DjVuTXT", async () => {
+  const metadata = bookMetadata((files) => files.map((f) => f.format === "DjVuTXT" ? { ...f, private: "true" } : f));
+  const { x, log } = run({ [meta(BOOK_ID)]: [200, metadata] });
+  assert.deepEqual(await x.book(BOOK_ID), {
+    epub: DOWNLOAD + BOOK_ID + ".epub",
+    headers: { "user-agent": UA },
+  });
+  assert.deepEqual(log.map(({ url }) => url), [meta(BOOK_ID)]);
+});
+
+test("book reports no readable text when OCR cleans to empty and there is no EPUB", async () => {
+  const metadata = bookMetadata((files) => files.filter((f) => f.format !== "EPUB"));
+  const { x } = run({ [meta(BOOK_ID)]: [200, metadata], [OCR_URL]: [200, "Digitized by the library"] });
+  await assert.rejects(x.book(BOOK_ID), NO_READABLE_TEXT);
+});
+
+test("a 429 on the DjVuTXT request stores the backoff for subsequent calls", async () => {
+  const { x, log, kv } = run({
+    [meta(BOOK_ID)]: [200, fixture("metadata-open.json")],
+    [OCR_URL]: [429, "", { "retry-after": "30" }],
+  });
+  await assert.rejects(x.book(BOOK_ID), /try again in 30 s/);
+  assert.ok(Number(kv.get("backoffUntil")) > Date.now());
+  await assert.rejects(x.detail(BOOK_ID), /asks to wait/);
+  assert.deepEqual(log.map(({ url }) => url), [meta(BOOK_ID), OCR_URL]);
 });
 
 test("a 429 stores the backoff and the next call throws without a request", async () => {
@@ -192,11 +321,25 @@ test("resolveUrl handles details, download, stream and embed links; other hosts 
   assert.equal(log.length, 0);
 });
 
-test("every request carries the User-Agent and accepts JSON", async () => {
+test("JSON requests carry the User-Agent and accept JSON", async () => {
   const { x, log } = run({ [SEARCH]: [200, fixture("scrape.json")], [meta("aliceinwonderlan00carriala")]: [200, fixture("metadata-open.json")] });
   await x.search("alice wonderland", null);
   await x.detail("aliceinwonderlan00carriala");
-  await x.book("aliceinwonderlan00carriala");
-  assert.equal(log.length, 3);
+  assert.equal(log.length, 2);
   for (const l of log) assert.deepEqual(l.headers, { "user-agent": UA, accept: "application/json" });
+});
+
+test("ocrHtml: one-word title lines, PAGE and contents lines with a page number stay paragraphs; a head with an OCR'd page number is dropped", () => {
+  const { ocrHtml } = run();
+  const page = (head, body) => head + " \n\n" + body + " \n";
+  const text = [
+    "AND \n\nPAGE \n\nTHE POOL OF TEARS 10 \n\nCONTENTS",
+    page("lo MEDITATIONS.", "One thought."),
+    page("MEDITATIONS. II", "Another thought."),
+    page("12 MEDITATIONS.", "A third thought."),
+  ].join("\n\n\n");
+  assert.equal(ocrHtml(text), [
+    "<p>AND</p>", "<p>PAGE</p>", "<p>THE POOL OF TEARS 10</p>", "<h2>CONTENTS</h2>",
+    "<p>One thought.</p>", "<p>Another thought.</p>", "<p>A third thought.</p>",
+  ].join("\n"));
 });

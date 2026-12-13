@@ -10,7 +10,7 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.3.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.4.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
