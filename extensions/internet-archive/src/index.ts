@@ -7,10 +7,19 @@ const UA = `tyba-official-extensions/${manifest.version} (internet-archive)`;
 const FIELDS = "identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection";
 // why: the scrape API refuses count below 100 ("min count=100", checked 2026-11-30)
 const COUNT = 100;
-// why: uploaders set licenseurl themselves and it is not trusted, so only IA's own copyright status or the curated americana collection count as open
-const OPEN =
-  "mediatype:texts AND format:EPUB AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
-const LENDING = ["inlibrary", "printdisabled", "lendinglibrary"];
+const EXCLUDED_BOOK_COLLECTIONS = ["inlibrary", "printdisabled", "lendinglibrary", "dlarc"];
+
+/** Latest publication year in the US public domain under the 95-year term. */
+export function pdYear(now = Date.now()): number {
+  return new Date(now).getUTCFullYear() - 96;
+}
+
+// why: uploader licences are not trusted for books; use IA's copyright status or the publication date in Americana
+function openQuery(): string {
+  return "mediatype:texts AND format:DjVuTXT AND imagecount:[24 TO 100000] AND NOT access-restricted-item:true" +
+    " AND NOT collection:(" + EXCLUDED_BOOK_COLLECTIONS.join(" OR ") + ")" +
+    " AND (possible-copyright-status:NOT_IN_COPYRIGHT OR (collection:americana AND date:[* TO " + pdYear() + "-12-31]))";
+}
 
 /** BCP 47 primary subtag -> [MARC code, English name], the two spellings uploaders use in the free-text language field. */
 const LANGS: Record<string, [string, string]> = {
@@ -46,20 +55,72 @@ type Raw = Record<string, unknown>;
 const list = (v: unknown): string[] => (Array.isArray(v) ? v : v === undefined || v === null ? [] : [v]).map((x) => String(x));
 const first = (v: unknown): string | undefined => list(v)[0];
 
-/** Whether an item may be shown: IA marks it out of copyright (or it is in americana), and it is no lending or restricted item. Works on a scrape doc or a metadata object. */
+/** Check access and copyright on a scrape document or metadata object. */
 export function isOpen(m: Raw, metadata = false): boolean {
   if (metadata && first(m.mediatype) !== "texts") return false;
   if (first(m["access-restricted-item"]) === "true") return false;
   const collections = list(m.collection);
-  if (collections.some((c) => LENDING.includes(c))) return false;
-  return first(m["possible-copyright-status"]) === "NOT_IN_COPYRIGHT" || collections.includes("americana");
+  if (collections.some((c) => EXCLUDED_BOOK_COLLECTIONS.includes(c))) return false;
+  if (first(m["possible-copyright-status"]) === "NOT_IN_COPYRIGHT") return true;
+  const published = /\b\d{4}\b/.exec(first(m.date) ?? "")?.[0];
+  return collections.includes("americana") && published !== undefined && Number(published) <= pdYear();
 }
 
-/** "Carroll, Lewis, 1832-1898" reads as "Lewis Carroll"; a trailing life-date range is dropped first. */
+const GENERIC_SUBJECTS = new Set([
+  "librivox", "audiobook", "audiobooks", "audio book", "audio books", "old time radio", "otr", "radio",
+  "ephemeral films", "prelinger", "public domain", "texts", "text", "book", "books", "ebook", "americana",
+  "subject yearbooks", "juvenile literature", "par",
+]);
+
+/** The first subject that can serve as a short library category. */
+export function categoryOf(subject: unknown): string | null {
+  const values = Array.isArray(subject) ? subject : [subject];
+  for (const value of values) {
+    if (typeof value !== "string") continue;
+    for (const entry of value.split(";")) {
+      const topic = entry.split(/ -- |:/, 1)[0].trim().replace(/\.$/, "").trimEnd();
+      if (topic.length > 40 || /\d/.test(topic) || (topic.match(/\p{L}/gu)?.length ?? 0) < 3 ||
+          GENERIC_SUBJECTS.has(topic.toLowerCase())) continue;
+      return topic.replace(/\p{L}/u, (letter) => letter.toUpperCase());
+    }
+  }
+  return null;
+}
+
+const NAME_ROLE = /^(?:author|editor|ed\.?|ill\.?|illustrator|translator|tr\.?|joint ed\.?|compiler|comp\.?)$/i;
+const LIFE_DATE = /^(?:(?:b|d|fl)\.\s*\d{3,4}\??|(?:ca\.\s*)?(?:\d{3,4}\??(?:\s+or\s+\d{1,4}\??)?\s*-\s*(?:\d{3,4})?\??|-\s*\d{3,4}\??))$/i;
+const HONORIFIC = /^(?:Sir|Lady|Dame|Lord|Saint|Rev\.?|Dr\.?|Mrs\.?|Mr\.?)$/i;
+const NAME_SUFFIX = /^(?:Jr|Sr)\.?$/i;
+
+/** Turn catalogue headings such as "Carroll, Lewis, 1832-1898" into display names. */
 export function prettyName(name: string): string {
-  const n = name.trim().replace(/,\s*(?:ca\.\s*)?\d{3,4}\??\s*-\s*(?:\d{3,4})?\??\s*$/, "");
-  const m = /^([^,]+),\s*([^,]+)$/.exec(n);
-  return m ? `${m[2]} ${m[1]}` : n;
+  // why: a comma inside parentheses belongs to a qualifier ("High School (Oxford, N.C.)"), not to the inverted name
+  const parts = name.replace(/\[from old catalog\]/gi, "").split(/,(?![^()]*\))/).map((part) => part.trim());
+  while (parts.length > 1) {
+    const last = parts[parts.length - 1];
+    if (last && !NAME_ROLE.test(last) && !LIFE_DATE.test(last)) break;
+    parts.pop();
+  }
+  const [surname, given, qualifier] = parts;
+  if (parts.slice(1).some((part) => /\s+of\s+/i.test(part))) return surname;
+  if (!surname || !given) return parts.join(", ");
+  const personalName = given.replace(/\s+\([^()]*\)$/, "").trimEnd() + " " + surname;
+  if (parts.length === 2) return personalName;
+  if (parts.length === 3 && HONORIFIC.test(qualifier)) return qualifier + " " + personalName;
+  if (parts.length === 3 && NAME_SUFFIX.test(qualifier)) return personalName + " " + qualifier;
+  return parts.join(", ");
+}
+
+/** Remove catalogue formatting from an item title. */
+export function cleanTitle(title: string): string {
+  return title
+    .replace(/\[(?:microform|electronic resource|microfiche|manuscript|sound recording|videorecording)\]/gi, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/ ([;:]) /g, "$1 ")
+    .replace(/(?: \.{1,2}|[ ;:,/=])+$/, "")
+    .replace(/^(.+), (the|an?)$/i, (_, text: string, article: string) =>
+      article[0].toUpperCase() + article.slice(1).toLowerCase() + " " + text);
 }
 
 const enc = encodeURIComponent;
@@ -80,7 +141,7 @@ export function sanitize(query: string): string {
 
 /** The scrape URL for an optional user query, an optional sort and an optional cursor. */
 export function scrapeUrl(q: string | null, sort: string | null, cursor: string | null): string {
-  const query = OPEN + langClause() + (q ? ` AND (${q})` : "");
+  const query = openQuery() + langClause() + (q ? ` AND (${q})` : "");
   return `${SCRAPE}?q=${enc(query)}&fields=${FIELDS}&count=${COUNT}` + (sort ? `&sorts=${enc(sort)}` : "") + (cursor ? `&cursor=${enc(cursor)}` : "");
 }
 
@@ -96,15 +157,15 @@ const year = (date: unknown): number | null => {
 };
 
 function toItem(id: string, m: Raw): Item {
-  const name = first(m.creator);
+  const name = prettyName(first(m.creator) ?? "");
   return {
     id,
     type: "book",
-    title: first(m.title) ?? id,
+    title: cleanTitle(first(m.title) ?? "") || id,
     url: `${SITE}/details/${id}`,
     thumbnail: `${SITE}/services/img/${id}`,
     // why: the author has no page of its own here (no creator capability), so the id is the name
-    creator: name ? { id: prettyName(name), name: prettyName(name) } : null,
+    creator: name ? { id: name, name } : null,
     publishedAtMillis: year(m.date),
     language: bcp47Of(first(m.language)),
   };
@@ -120,11 +181,11 @@ export function listing(body: { items?: Raw[]; cursor?: string }): Page<Item> {
   return { items, nextCursor: body.cursor ?? null };
 }
 
-async function get(url: string): Promise<any> {
+async function getBody(url: string, accept: string): Promise<string> {
   const until = Number(store.get("backoffUntil") ?? 0);
   const wait = Math.ceil((until - Date.now()) / 1000);
   if (wait > 0) throw new Error(`Internet Archive asks to wait; try again in ${wait} s`);
-  const r = await http.get(url, { headers: { "user-agent": UA, accept: "application/json" } });
+  const r = await http.get(url, { headers: { "user-agent": UA, accept } });
   if (r.status === 429 || r.status === 503) {
     const h = r.headers["retry-after"] ?? r.headers["Retry-After"];
     let secs = 60;
@@ -139,7 +200,11 @@ async function get(url: string): Promise<any> {
   }
   if (r.status === 404) throw new Error("Internet Archive: not found");
   if (r.status !== 200) throw new Error(`Internet Archive: HTTP ${r.status}`);
-  const body = JSON.parse(r.body);
+  return r.body;
+}
+
+async function get(url: string): Promise<any> {
+  const body = JSON.parse(await getBody(url, "application/json"));
   if (body && typeof body === "object" && typeof body.error === "string") throw new Error(`Internet Archive: ${body.error}`);
   return body;
 }
@@ -156,14 +221,88 @@ async function itemMeta(id: string): Promise<Meta> {
 
 /** The EPUB of an item: IA's derivative (<id>.epub) when listed, else the first public EPUB; null when there is none. */
 export function epubFile(files: Raw[], id: string): string | null {
-  const epubs = files.filter((f) => f.format === "EPUB" && f.private !== "true" && typeof f.name === "string").map((f) => f.name as string);
+  const epubs = publicFiles(files).filter((f) => f.format === "EPUB").map((f) => f.name);
   return epubs.find((n) => n === `${id}.epub`) ?? epubs[0] ?? null;
+}
+
+const djvuTextFile = (files: Raw[]) => publicFiles(files).find((f) => f.format === "DjVuTXT")?.name;
+const NO_READABLE_TEXT = "Internet Archive: this item has no readable text";
+
+interface OcrParagraph { text: string; singleLine: boolean }
+
+function joinOcrLines(before: string, after: string): string {
+  return before.endsWith("-") && /^\p{Ll}/u.test(after) ? before.slice(0, -1) + after : before + " " + after;
+}
+
+function ocrParagraph(raw: string): OcrParagraph {
+  const lines = raw.trim().split("\n").map((line) => line.trim());
+  const text = lines.reduce(joinOcrLines)
+    .replace(/\s+/g, " ")
+    .replace(/ +([,.;:!?)\]])/g, "$1")
+    .replace(/([(\[]) +/g, "$1")
+    .replace(/^(["“]) +| +(["”])$/g, "$1$2")
+    .trim();
+  return { text, singleLine: lines.length === 1 };
+}
+
+function readableOcrParagraph(text: string): boolean {
+  if (!text || /^[\divxlcdm]+\.?$/i.test(text.replace(/ /g, "")) || /digitized by|archive\.org\/details/i.test(text)) return false;
+  const tokens = text.split(" ");
+  if (tokens.length <= 2) return /\p{L}{2}/u.test(text);
+  const wordLike = /^["'“‘(\[{]*\p{L}{2}[\p{L}'’-]*[,.;:!?…"'”’)\]}]*$/u;
+  return tokens.filter((token) => wordLike.test(token)).length * 2 >= tokens.length;
+}
+
+function runningHeadKey(paragraph: OcrParagraph | undefined): string {
+  if (!paragraph?.singleLine || paragraph.text.length > 60) return "";
+  // why: OCR reads a page number as "lo" or "I9" and roman numerals number the front matter, so an edge token like that is not part of the head
+  return paragraph.text.replace(/^[\dlIoOS|ivxlcIVXLC]{1,5}\.?\s+|\s+[\dlIoOS|ivxlcIVXLC]{1,5}\.?$/g, "").replace(/\d/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+export function ocrHtml(text: string): string {
+  const pages = text.replace(/\r\n/g, "\n").replace(/\f/g, "").split(/\n{3,}/)
+    .map((page) => page.split("\n\n").map(ocrParagraph));
+  // why: a head can only be recognised as repeated after seeing the later pages
+  const headCounts = new Map<string, number>();
+  for (const [first] of pages) {
+    const key = runningHeadKey(first);
+    if (key) headCounts.set(key, (headCounts.get(key) ?? 0) + 1);
+  }
+
+  const paragraphs: OcrParagraph[] = [];
+  let previous: OcrParagraph | undefined;
+  for (const page of pages) {
+    const [head] = page;
+    const key = runningHeadKey(head);
+    const dropHead = key && (/^\d+\s+\S|\S\s+\d+$/.test(head.text) || (headCounts.get(key) ?? 0) >= 3);
+    const kept = (dropHead ? page.slice(1) : page).filter(({ text }) => readableOcrParagraph(text));
+    const first = kept[0];
+    if (first && previous && !/[.!?:"')\]”’]$/.test(previous.text) &&
+        (/^\p{Ll}/u.test(first.text) || previous.text.endsWith("-"))) {
+      previous.text = joinOcrLines(previous.text, first.text);
+      previous.singleLine = false;
+      kept.shift();
+    }
+    for (const paragraph of kept) paragraphs.push(paragraph);
+    // why: a blank or plate page between two halves of a paragraph keeps the join
+    previous = kept[kept.length - 1] ?? previous;
+  }
+
+  return paragraphs.map(({ text, singleLine }) => {
+    const allCaps = singleLine && /\p{L}.*\p{L}/u.test(text) && !/\p{Ll}/u.test(text);
+    const chapter = /^(chapter|book|part|canto|act|scene|section)\s+([\divxlc]+|[a-z]+)\b/i.test(text);
+    // why: one-word lines such as "AND" or "PAGE" on a title page, and contents lines ending in a page number, are not headings
+    const heading = text.length <= 80 && (allCaps || chapter) && (text.match(/\p{L}/gu) ?? []).length >= 4 && !/\s\d+$/.test(text) && !/^page\.?$/i.test(text);
+    const tag = heading ? "h2" : "p";
+    const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return `<${tag}>${escaped}</${tag}>`;
+  }).join("\n");
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 function plain(s: string): string {
   // why: one pass of the tag regex can leave a tag behind ("<scr<script>ipt>"), so strip until the text stops changing, then drop lone angle brackets
-  let text = s.replace(/<br\s*\/?>|<\/p>/gi, "\n");
+  let text = s.replace(/\r\n?/g, "\n").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n\n");
   for (let prev = ""; prev !== text; ) {
     prev = text;
     text = text.replace(/<[^<>]*>/g, "");
@@ -180,6 +319,14 @@ function plain(s: string): string {
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();
+}
+
+function descriptionOf(value: unknown): string | null {
+  const paragraphs = plain(list(value).join("\n\n")).split(/\n[^\S\n]*\n/);
+  return paragraphs.map((p) => p.trim()).filter((p) =>
+    !/^(?:Book digitized by Google|Digitized by)\b/i.test(p) &&
+    !(p.length <= 120 && /\b\d+(?:\.\d+)?\s*cm\.?$/i.test(p)),
+  ).join("\n\n") || null;
 }
 
 function openMeta(m: Meta): Raw {
@@ -222,7 +369,9 @@ export function runtimeSeconds(v: unknown): number | null {
 /** The scrape URL of a media source; sort is "downloads desc" or "publicdate desc". */
 export function mediaUrl(key: MediaKey, sort: string, cursor: string | null): string {
   const src = MEDIA[key];
-  const query = `collection:${src.collection} AND mediatype:${src.mediatype} AND NOT access-restricted-item:true` + (src.lang ? langClause() : "");
+  const query = `collection:${src.collection} AND mediatype:${src.mediatype} AND NOT access-restricted-item:true` +
+    (src.lang ? langClause() : "") +
+    (key === "oldtimeradio" ? ' AND (licenseurl:*publicdomain* OR licenseurl:*licenses\\/by\\/* OR licenseurl:*licenses\\/by-sa\\/* OR rights:"public domain")' : "");
   return `${SCRAPE}?q=${enc(query)}&fields=${src.fields}&count=${COUNT}&sorts=${enc(sort)}` + (cursor ? `&cursor=${enc(cursor)}` : "");
 }
 
@@ -232,7 +381,7 @@ function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
   return {
     id,
     type: src.type,
-    title: first(m.title) ?? id,
+    title: cleanTitle(first(m.title) ?? "") || id,
     url: `${SITE}/details/${id}`,
     thumbnail: `${SITE}/services/img/${id}`,
     creator: who ? { id: who, name: who } : null,
@@ -263,7 +412,7 @@ export function mediaKeyOf(meta: Raw): MediaKey | null {
 
 const encPath = (name: string) => name.split("/").map(encodeURIComponent).join("/");
 const downloadUrl = (id: string, name: string) => `${SITE}/download/${id}/${encPath(name)}`;
-const publicFiles = (files: Raw[]) => files.filter((f) => f.private !== "true" && typeof f.name === "string");
+const publicFiles = (files: Raw[]) => files.filter((f): f is Raw & { name: string } => f.private !== "true" && typeof f.name === "string");
 const AUDIO_FORMATS = ["64Kbps MP3", "VBR MP3", "128Kbps MP3", "32Kbps MP3", "24Kbps MP3", "MP3"];
 const VIDEO_FORMATS = ["h.264", "MPEG4", "512Kb MPEG4", "h.264 HD", "Ogg Video"];
 
@@ -299,11 +448,10 @@ const audioStream = (id: string, name: string): Stream => ({
 async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> {
   const meta = m.metadata ?? {};
   const src = MEDIA[key];
-  const description = list(meta.description).join("\n\n");
   const detail: Detail = {
     item: toMediaItem(id, meta, src),
-    description: description ? plain(description) || null : null,
-    category: first(meta.subject) ?? null,
+    description: descriptionOf(meta.description),
+    category: categoryOf(meta.subject),
     views: null,
   };
   if (src.type !== "video") {
@@ -361,12 +509,12 @@ const extension: Extension = {
     const key = kindOf(m);
     if (key) return mediaDetail(id, m, key);
     const meta = m.metadata ?? {};
-    if (!epubFile(m.files ?? [], id)) throw new Error("Internet Archive: this item has no EPUB");
-    const description = list(meta.description).join("\n\n");
+    const files = m.files ?? [];
+    if (!djvuTextFile(files) && !epubFile(files, id)) throw new Error(NO_READABLE_TEXT);
     return {
       item: toItem(id, meta),
-      description: description ? plain(description) || null : null,
-      category: first(meta.subject) ?? null,
+      description: descriptionOf(meta.description),
+      category: categoryOf(meta.subject),
       views: null,
     };
   },
@@ -393,13 +541,21 @@ const extension: Extension = {
     if (!file) throw new Error("Internet Archive: this item has no MP3");
     return { streams: [audioStream(id, file.name as string)], playerHeaders: { "user-agent": UA } };
   },
-  // why: the EPUB's name is only known from the file list, so a book costs one metadata request
   async book(id) {
     const m = await itemMeta(id);
     openMeta(m);
-    const file = epubFile(m.files ?? [], id);
-    if (!file) throw new Error("Internet Archive: this item has no EPUB");
-    return { epub: `${SITE}/download/${id}/${file.split("/").map(encodeURIComponent).join("/")}`, headers: { "user-agent": UA } };
+    const files = m.files ?? [];
+    const headers = { "user-agent": UA };
+    const original = publicFiles(files).find((f) => f.format === "EPUB" && f.source === "original");
+    if (original) return { epub: downloadUrl(id, original.name), headers };
+    const textFile = djvuTextFile(files);
+    if (textFile) {
+      const html = ocrHtml(await getBody(downloadUrl(id, textFile), "text/plain"));
+      if (html) return { html, baseUrl: `${SITE}/details/${id}`, headers };
+    }
+    const file = epubFile(files, id);
+    if (file) return { epub: downloadUrl(id, file), headers };
+    throw new Error(NO_READABLE_TEXT);
   },
   async resolveUrl(url) {
     const id = ITEM_LINK.exec(url.trim())?.[1];
