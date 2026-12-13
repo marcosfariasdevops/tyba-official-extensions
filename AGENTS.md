@@ -11,7 +11,7 @@ Read `README.md` first: its "What belongs here" rule decides whether an extensio
 
 ## Workflow
 
-GitHub (`marcosfariasdevops/tyba-official-extensions`) holds the issues, pull requests, CI and releases; `gh` reaches them. Integration branch `dev`, default `master`.
+GitHub (`marcosfariasdevops/tyba-official-extensions`) holds the issues, pull requests, CI and releases; `gh` reaches them. Integration branch and default branch `dev`, so a pull request into `dev` closes its issue on merge; `master` holds releases.
 
 1. File an issue if there is none (`gh issue create`).
 2. Branch from `dev` as `<type>/<n>-<slug>`, in a worktree for parallel work: `git worktree add -b <branch> ../tyba-official-extensions.worktrees/<type>-<n>-<slug> origin/dev`.
