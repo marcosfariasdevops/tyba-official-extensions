@@ -11,7 +11,9 @@ const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url),
 
 const UA = "tyba-official-extensions/1.4.0 (internet-archive)";
 const OPEN =
-  "mediatype:texts AND format:DjVuTXT AND NOT access-restricted-item:true AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary) AND (possible-copyright-status:NOT_IN_COPYRIGHT OR collection:americana)";
+  "mediatype:texts AND format:DjVuTXT AND imagecount:[24 TO 100000] AND NOT access-restricted-item:true" +
+  " AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary OR dlarc)" +
+  " AND (possible-copyright-status:NOT_IN_COPYRIGHT OR (collection:americana AND date:[* TO " + (new Date().getUTCFullYear() - 96) + "-12-31]))";
 const FIELDS = "identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection";
 const scrape = (q, { sort, cursor } = {}) =>
   "https://archive.org/services/search/v1/scrape?q=" + encodeURIComponent(q) + "&fields=" + FIELDS + "&count=100" +
@@ -49,8 +51,8 @@ function run(table = {}, opts = {}) {
       return { url, status: hit ? hit[0] : 404, headers: hit?.[2] ?? {}, body: hit ? hit[1] : "" };
     },
   };
-  const { ocrHtml } = new Function(code + "\nreturn archive;")();
-  return { x: globalThis.extension, ocrHtml, log, missed, kv };
+  const archive = new Function(code + "\nreturn archive;")();
+  return { x: globalThis.extension, ...archive, log, missed, kv };
 }
 
 test("White Nights OCR keeps readable lines and repairs line and page breaks", () => {
@@ -108,6 +110,90 @@ test("search builds the scrape URL with the open filter and the reading-language
   assert.ok(!log[0].url.includes("sorts="));
 });
 
+test("the book query advances its US public-domain cutoff at the UTC year boundary", (t) => {
+  const { pdYear, scrapeUrl } = run();
+  const now = t.mock.method(Date, "now", () => Date.UTC(2026, 11, 13));
+  assert.equal(pdYear(Date.UTC(2026, 11, 13)), 1930);
+  const query = () => new URL(scrapeUrl(null, null, null)).searchParams.get("q");
+  assert.match(query(), /imagecount:\[24 TO 100000\]/);
+  assert.match(query(), /NOT collection:\(inlibrary OR printdisabled OR lendinglibrary OR dlarc\)/);
+  assert.match(query(), /collection:americana AND date:\[\* TO 1930-12-31\]/);
+  now.mock.mockImplementation(() => Date.UTC(2027, 0, 1));
+  assert.match(query(), /collection:americana AND date:\[\* TO 1931-12-31\]/);
+});
+
+test("open books need Archive clearance or a qualifying Americana date and cannot be in DLARC", (t) => {
+  const { isOpen } = run();
+  t.mock.method(Date, "now", () => Date.UTC(2026, 11, 13));
+  const americana = { collection: ["americana"] };
+  const cleared = { "possible-copyright-status": "NOT_IN_COPYRIGHT" };
+  assert.equal(isOpen({ ...americana, date: ["1925-01-01"] }), true);
+  assert.equal(isOpen({ ...americana, date: "1930-12-31" }), true);
+  assert.equal(isOpen({ ...americana, date: "2003" }), false);
+  assert.equal(isOpen(americana), false);
+  assert.equal(isOpen({ ...americana, ...cleared, date: "2003" }), true);
+  assert.equal(isOpen(cleared), true);
+  assert.equal(isOpen({ ...cleared, collection: ["americana", "dlarc"], date: "1925" }), false);
+});
+
+test("categories use the first short subject that names a topic", () => {
+  const { categoryOf } = run();
+  for (const [subject, expected] of [
+    ["librivox; audiobook; literature; war", "Literature"],
+    ["Old Time Radio; Detective series; Dragnet", "Detective series"],
+    ["Agriculture: Bananas;Central America", "Agriculture"],
+    [["Needlework -- Textbooks"], "Needlework"],
+    ["par", null],
+    ["Newton, Isaac, Sir, 1642-1727", null],
+    [["A.B.; Ebook", "This subject line is longer than forty characters", "public domain; history."], "History"],
+    [undefined, null],
+  ]) assert.equal(categoryOf(subject), expected, String(subject));
+});
+
+test("catalogue names lose roles, life dates and fuller forms", () => {
+  const { prettyName } = run();
+  for (const [name, expected] of [
+    ["Carroll, Lewis, 1832-1898", "Lewis Carroll"],
+    ["Pearson, John, 1613-1686, author", "John Pearson"],
+    ["Newton, Isaac, Sir, 1642-1727", "Sir Isaac Newton"],
+    ["Smith, John, Jr.", "John Smith Jr."],
+    ["Marcus Aurelius, Emperor of Rome, 121-180", "Marcus Aurelius"],
+    ["Crane, Thomas, b. 1843?", "Thomas Crane"],
+    ["Haydn, Joseph, 1786 or 7-1856", "Joseph Haydn"],
+    ["Thompson, J. T. (Joseph Thomas), -1849", "J. T. Thompson"],
+    ["Petrovits, Joseph J. C. (Joseph Julius Charles), 1886-", "Joseph J. C. Petrovits"],
+    ["Dostoyevsky, Fyodor, 1821-1881", "Fyodor Dostoyevsky"],
+    ["Smith, John, fl. 1850", "John Smith"],
+    ["Smith, John, d. 1730", "John Smith"],
+    ["Smith, John, Sr., translator [from old catalog]", "John Smith Sr."],
+  ]) assert.equal(prettyName(name), expected, name);
+  for (const name of ["Campbell", "Wireless Institute of Australia. Queensland Division", "Castle Films", "Sun Tzu", "Lewis Carroll"]) {
+    assert.equal(prettyName(name), name);
+  }
+  for (const role of ["editor", "ed.", "ill.", "illustrator", "tr.", "joint ed", "compiler", "comp."]) {
+    assert.equal(prettyName("Smith, John, " + role), "John Smith", role);
+  }
+  for (const honorific of ["Lady", "Dame", "Lord", "Saint", "Rev.", "Dr.", "Mrs.", "Mr."]) {
+    assert.equal(prettyName("Smith, Taylor, " + honorific), honorific + " Taylor Smith", honorific);
+  }
+});
+
+test("catalogue titles lose material designations and filing punctuation", () => {
+  const { cleanTitle, listing } = run();
+  for (const [title, expected] of [
+    ["Alice in Sponsor-land [microform] : a chronicle of", "Alice in Sponsor-land: a chronicle of"],
+    ["A dictionary of ... In the roman character;", "A dictionary of ... In the roman character"],
+    ["Mirror, The", "The Mirror"],
+    ["Tale, A", "A Tale"],
+    ["Account, An", "An Account"],
+    [" Title [Electronic Resource] ;  subtitle .. / = ", "Title; subtitle"],
+    ["Title .", "Title"],
+    ["[microfiche] [manuscript] [sound recording] [videorecording]", ""],
+  ]) assert.equal(cleanTitle(title), expected, title);
+  const page = listing({ items: [{ identifier: "no-title", title: "[microform]", "possible-copyright-status": "NOT_IN_COPYRIGHT" }] });
+  assert.equal(page.items[0].title, "no-title");
+});
+
 test("without known reading languages there is no language clause", async () => {
   const url = scrape(OPEN + " AND (alice)");
   for (const langs of [undefined, ["xx", "tlh"], []]) {
@@ -124,11 +210,11 @@ test("several reading languages are all in the clause, codes and names", async (
   assert.deepEqual(missed, []);
 });
 
-test("listing drops the uploader-licensed item, prettifies creators and keeps IA's cursor", async () => {
+test("listing drops post-cutoff Americana and uploader-licensed items, cleans metadata and keeps IA's cursor", async () => {
   const { x } = run({ [SEARCH]: [200, fixture("scrape.json")] });
   const page = await x.search("alice wonderland", null);
-  assert.deepEqual(page.items.map((i) => i.id), ["aliceinsponsorla00nati", "aliceinwonderlan00carriala", "aliceinwonderlan00dela", "aliceinwonderlan00delarich"]);
-  assert.deepEqual(page.items[1], {
+  assert.deepEqual(page.items.map((i) => i.id), ["aliceinwonderlan00carriala", "aliceinwonderlan00dela", "aliceinwonderlan00delarich"]);
+  assert.deepEqual(page.items[0], {
     id: "aliceinwonderlan00carriala",
     type: "book",
     title: "Alice in Wonderland",
@@ -138,7 +224,8 @@ test("listing drops the uploader-licensed item, prettifies creators and keeps IA
     publishedAtMillis: Date.UTC(1921, 0, 1),
     language: "en",
   });
-  assert.equal(page.items[0].creator.name, "National Broadcasting Company");
+  assert.match(page.items[1].title, /^Alice in Wonderland: a play: compiled from/);
+  assert.equal(page.items[1].creator.name, "Emily Prime Delafield");
   assert.equal(page.nextCursor, CURSOR);
 });
 
@@ -188,8 +275,8 @@ test("detail of the open item: description, category, date and language", async 
       publishedAtMillis: Date.UTC(1921, 0, 1),
       language: "en",
     },
-    description: '2 p.l., 154 p. 18 cm\n\n"Shorthand plates written by Georgie Gregg."',
-    category: "Shorthand -- Gregg",
+    description: '"Shorthand plates written by Georgie Gregg."',
+    category: "Shorthand",
     views: null,
   });
 });
@@ -342,4 +429,11 @@ test("ocrHtml: one-word title lines, PAGE and contents lines with a page number 
     "<p>AND</p>", "<p>PAGE</p>", "<p>THE POOL OF TEARS 10</p>", "<h2>CONTENTS</h2>",
     "<p>One thought.</p>", "<p>Another thought.</p>", "<p>A third thought.</p>",
   ].join("\n"));
+});
+
+test("prettyName leaves a comma inside parentheses alone", () => {
+  const { prettyName } = run();
+  assert.equal(prettyName("Mary Potter High School (Oxford, N.C.)"), "Mary Potter High School (Oxford, N.C.)");
+  assert.equal(prettyName("World's Columbian Exposition (1893 : Chicago, Ill.)"), "World's Columbian Exposition (1893 : Chicago, Ill.)");
+  assert.equal(prettyName("Smith, John (John Henry), 1850-1900"), "John Smith");
 });
