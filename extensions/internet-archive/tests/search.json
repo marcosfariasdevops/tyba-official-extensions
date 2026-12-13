@@ -7,46 +7,46 @@
     "exchanges": [
         {
             "request": {
-                "url": "https://archive.org/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3AEPUB%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20collection%3Aamericana)%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
+                "url": "https://archive.org/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3ADjVuTXT%20AND%20imagecount%3A%5B24%20TO%20100000%5D%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary%20OR%20dlarc)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20(collection%3Aamericana%20AND%20date%3A%5B*%20TO%201930-12-31%5D))%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.3.0 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.4.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },
             "response": {
-                "url": "https://archive.org/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3AEPUB%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20collection%3Aamericana)%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
+                "url": "https://archive.org/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3ADjVuTXT%20AND%20imagecount%3A%5B24%20TO%20100000%5D%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary%20OR%20dlarc)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20(collection%3Aamericana%20AND%20date%3A%5B*%20TO%201930-12-31%5D))%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
                 "status": 200,
                 "headers": {
                     "access-control-allow-headers": "Accept-Encoding,Accept-Language,Authorization,Baggage,Cache-Control,Content-Length,Content-Range,DNT,Pragma,Range,Sentry-Trace,X-Requested-With",
                     "access-control-allow-origin": "*",
                     "cache-control": "no-cache",
                     "connection": "keep-alive",
-                    "content-security-policy": "report-uri https://archive.org/services/csp-report; default-src *; img-src * data: blob:; object-src 'none'; media-src * blob:; connect-src * data:; style-src 'unsafe-inline' https://archive.org/ https://archive.org https://esm.archive.org/ https://esm.ext.archive.org/ https://offshoot.prod.archive.org/ https://av.archive.org/css/ https://av.dev.archive.org/css/ https://accounts.google.com/gsi/ https://synerg.adp.com/; script-src 'nonce-26c0acfbffdd36fb430213bffafc6af0' https://archive.org/includes/ https://archive.org/includes/ https://archive.org/components/ https://archive.org/components/ https://archive.org/v/ https://archive.org/v/ https://archive.org/upload/app/ https://archive.org/offshoot_assets/ https://archive.org/offshoot_assets/ https://esm.archive.org/ https://esm.ext.archive.org/ https://polyfill.archive.org/v3/polyfill.min.js https://offshoot.prod.archive.org/ https://av.archive.org/ https://av.dev.archive.org/ https://openlibrary.org/query.json https://emularity-engine.ux-b.archive.org/ https://emularity-config.ux-b.archive.org/ https://emularity-bios.ux-b.archive.org/ https://archive.org/services/emularity/ https://archive.org/services/emularity/ 'wasm-unsafe-eval' 'sha256-CoX53XgCdkM1zegYEEpMUeYIZnv663inNm8bQv2VRbM=' https://accounts.google.com/gsi/ https://www.google.com/recaptcha/ https://www.recaptcha.net/recaptcha/ https://www.gstatic.com/recaptcha/ https://workforcenow.adp.com/ https://synerg.adp.com/ https://apollo.archive.org",
+                    "content-security-policy": "report-uri https://archive.org/services/csp-report; default-src *; img-src * data: blob:; object-src 'none'; media-src * blob:; connect-src * data:; style-src 'unsafe-inline' https://archive.org/ https://archive.org https://esm.archive.org/ https://esm.ext.archive.org/ https://offshoot.prod.archive.org/ https://av.archive.org/css/ https://av.dev.archive.org/css/ https://accounts.google.com/gsi/ https://synerg.adp.com/; script-src 'nonce-f1b847190f2cbf061da54413be722c66' https://archive.org/includes/ https://archive.org/includes/ https://archive.org/components/ https://archive.org/components/ https://archive.org/v/ https://archive.org/v/ https://archive.org/upload/app/ https://archive.org/offshoot_assets/ https://archive.org/offshoot_assets/ https://esm.archive.org/ https://esm.ext.archive.org/ https://polyfill.archive.org/v3/polyfill.min.js https://offshoot.prod.archive.org/ https://av.archive.org/ https://av.dev.archive.org/ https://openlibrary.org/query.json https://emularity-engine.ux-b.archive.org/ https://emularity-config.ux-b.archive.org/ https://emularity-bios.ux-b.archive.org/ https://archive.org/services/emularity/ https://archive.org/services/emularity/ 'wasm-unsafe-eval' 'sha256-CoX53XgCdkM1zegYEEpMUeYIZnv663inNm8bQv2VRbM=' https://accounts.google.com/gsi/ https://www.google.com/recaptcha/ https://www.recaptcha.net/recaptcha/ https://www.gstatic.com/recaptcha/ https://workforcenow.adp.com/ https://synerg.adp.com/ https://apollo.archive.org",
                     "content-type": "application/json; charset=UTF-8",
-                    "date": "Wed, 09 Dec 2026 16:58:37 GMT",
-                    "onion-location": "https://archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3AEPUB%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20collection%3Aamericana)%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
+                    "date": "Sun, 13 Dec 2026 13:09:05 GMT",
+                    "onion-location": "https://archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion/services/search/v1/scrape?q=mediatype%3Atexts%20AND%20format%3ADjVuTXT%20AND%20imagecount%3A%5B24%20TO%20100000%5D%20AND%20NOT%20access-restricted-item%3Atrue%20AND%20NOT%20collection%3A(inlibrary%20OR%20printdisabled%20OR%20lendinglibrary%20OR%20dlarc)%20AND%20(possible-copyright-status%3ANOT_IN_COPYRIGHT%20OR%20(collection%3Aamericana%20AND%20date%3A%5B*%20TO%201930-12-31%5D))%20AND%20(alice%20wonderland)&fields=identifier,title,creator,date,language,licenseurl,possible-copyright-status,collection&count=100",
                     "referrer-policy": "no-referrer-when-downgrade",
                     "server": "nginx/1.26.3",
                     "strict-transport-security": "max-age=15724800",
                     "transfer-encoding": "chunked"
                 },
-                "body": "{\"items\":[{\"title\":\"Alice in Sponsor-land [microform] : a chronicle of the adventures of Alice, the Hatter, the March Hare, and the Dormouse in that twentieth century wonderland on the other side of your radio loud speaker : with a special reference, as they say, to the entertainment offerings of the NBC Red Network\",\"creator\":\"National Broadcasting Company\",\"date\":\"1941-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"last20\",\"transcluding\",\"microfilm\",\"americana\"],\"identifier\":\"aliceinsponsorla00nati\"},{\"title\":\"Alice in Wonderland\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Gregg, Georgie\"],\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"aliceinwonderlan00carriala\",\"collection\":[\"cdl\",\"americana\"]},{\"title\":\"Alice in Wonderland : a play : compiled from Lewis Carroll's stories Alice in Wonderland and Through the looking-glass and what Alice found there\",\"creator\":[\"Delafield, Emily Prime\",\"Carroll, Lewis, 1832-1898\"],\"date\":\"1898-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"library_of_congress\",\"americana\"],\"identifier\":\"aliceinwonderlan00dela\",\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions for this item.\"},{\"title\":\"Alice in wonderland : a Play; Compiled from Lewis Carroll's [pseud.] stories Alice in wonderland and Through the looking-glass, and what Alice found there\",\"creator\":[\"Delafield, Emily Prime\",\"Merrymount Press. (1898) bkp CU-BANC\",\"Carroll, Lewis, 1832-1898\",\"Updike, Daniel Berkeley, 1860-1941\"],\"date\":\"1898-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"aliceinwonderlan00delarich\",\"collection\":[\"cdl\",\"americana\"]},{\"title\":\"Alice in Wonderland; a dramatization of Lewis Carroll's \\\"Alice's adventures in Wonderland\\\" and \\\"Through the looking glass,\\\"\",\"creator\":[\"Gerstenberg, Alice\",\"Carroll, Lewis, 1832-1898. Alice's adventures in Wonderland\",\"Carroll, Lewis, 1832-1898. Through the looking-glass\"],\"date\":\"1915-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"library_of_congress\",\"americana\"],\"identifier\":\"aliceinwonderlan00gers\",\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions for this item.\"},{\"title\":\"Alice in Wonderland; a dramatization of Lewis Carroll's \\\"Alice's adventures in Wonderland\\\" and \\\"Through the looking glass,\\\"\",\"creator\":[\"Gerstenberg, Alice\",\"Carroll, Lewis, 1832-1898\"],\"date\":\"1915-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"aliceinwonderlan00gersrich\",\"collection\":[\"cdl\",\"americana\"]},{\"title\":\"Alice's adventures in Wonderland : and, through the looking-glass & what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914, ill\"],\"date\":\"1911-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\"],\"identifier\":\"alicesadventures00carr\"},{\"title\":\"Alice's adventures in Wonderland\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914\"],\"date\":\"1894-09-29T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"alicesadventures00carrrich\",\"collection\":[\"cdl\",\"americana\"]},{\"title\":\"Alice's adventures in Wonderland ; and, Through the looking-glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914\"],\"date\":\"1901-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"juvenilehistoricalcollection\",\"unclibraries\",\"americana\"],\"identifier\":\"alicesadventures1901carr\"},{\"language\":\"eng\",\"identifier\":\"alicesadventurescarr00carr\",\"title\":\"Alice's adventures in Wonderland\",\"creator\":\"Carroll, Lewis, 1832-1898\",\"date\":\"1900-01-01T00:00:00Z\",\"collection\":[\"internetarchivebooks\",\"americana\",\"openlibrary-d-ol\",\"stmaryscountylibrary\"]},{\"identifier\":\"alicesadventwond00carrrich\",\"title\":\"Alice's adventures in wonderland\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914\"],\"date\":\"1894-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"cdl\",\"americana\"]},{\"title\":\"Alice's adventures in Wonderland\",\"creator\":\"Carroll, Lewis, 1832-1898\",\"language\":\"eng\",\"identifier\":\"alicesadventwonder00carr\",\"collection\":[\"internetarchivebooks\",\"americana\",\"stmaryscountylibrary\"]},{\"identifier\":\"anewaliceinoldw00richgoog\",\"title\":\"A new Alice in the old Wonderland\",\"creator\":\"Richards, Anna M. (Anna Matlack), 1835-1900\",\"collection\":[\"americana\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"1895-01-01T00:00:00Z\",\"language\":\"eng\"},{\"identifier\":\"anewaliceinoldw01richgoog\",\"title\":\"A new Alice in the old Wonderland\",\"creator\":\"Richards, Anna M. (Anna Matlack), 1835-1900\",\"collection\":[\"americana\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"1895-01-01T00:00:00Z\",\"language\":\"eng\"},{\"identifier\":\"boysgirlsofbookl0000smit\",\"collection\":[\"marygrovecollege\",\"internetarchivebooks\",\"americana\"],\"creator\":\"Smith, Nora Archibald, 1859-1934\",\"date\":\"1923-01-01T00:00:00Z\",\"language\":\"eng\",\"title\":\"Boys and girls of bookland\"},{\"identifier\":\"bub_gb_FoUyAQAAMAAJ\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, 1820-1914\",\"Thomson, E. Gertrude (Emily Gertrude)\",\"Carroll, Lewis, 1832-1898. Alice's adventures in Wonderland\"],\"date\":\"1981-01-01T00:00:00Z\",\"language\":\"eng\",\"licenseurl\":\"http://creativecommons.org/publicdomain/mark/1.0/\",\"title\":\"The nursery \\\"Alice\\\" : containing twenty coloured enlargements from Tenniel's illustrations to \\\"Alice's adventures in wonderland\\\" with text adapted to nursery readers\",\"collection\":[\"americana\"]},{\"title\":\"Child life in literature : a fourth reader\",\"creator\":[\"McDonald, Etta Austin Blaisdell, 1872-\",\"Blaisdell, Mary Frances, b. 1874\",\"Gallagher, Sears, 1869-1955\",\"Browne, Gordon, 1858-1932\"],\"date\":\"1900-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"childlifeinliter00mcdorich\",\"collection\":[\"cdl\",\"americana\"]},{\"language\":\"swa\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"elisikatikanchiy00carrrich\",\"collection\":[\"burstein\",\"internetarchivebooks\",\"americana\"],\"title\":\"Elisi katika nchi ya ajabu\",\"creator\":\"Carroll, Lewis, 1832-1898\",\"date\":\"1967-01-01T00:00:00Z\"},{\"language\":\"eng\",\"date\":\"1946-01-01T00:00:00Z\",\"title\":\"The famous original manuscript of Lewis Carroll's \\\"Alice\\\"\",\"creator\":\"Parke-Bernet Galleries\",\"collection\":[\"metmuseumlibraries\",\"americana\"],\"identifier\":\"famousoriginalma00park\"},{\"title\":\"Knight Letter No. 1\",\"creator\":\"The Lewis Carroll Society of North America\",\"date\":\"1974-08-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"knightletters\",\"kahle\",\"americana\"],\"identifier\":\"knightletterno100lewi\"},{\"language\":\"eng\",\"date\":\"1904-01-01T00:00:00Z\",\"title\":\"Looking for Alice\",\"creator\":\"Smith, Walter Burges\",\"collection\":[\"library_of_congress\",\"americana\"],\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions on this item.\",\"identifier\":\"lookingforalice00smit\"},{\"identifier\":\"pressbook-childhood-alice-of-wonderland-in-paris\",\"collection\":[\"mediahistory\",\"americana\"],\"creator\":\"Childhood Pictures\",\"date\":\"1966-01-01T00:00:00Z\",\"language\":\"eng\",\"title\":\"Alice of Wonderland in Paris (Childhood Pictures Pressbook, 1966)\"},{\"title\":\"Six who pass while the lentils boil\",\"creator\":\"Walker, Stuart, d. 1941\",\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\"],\"identifier\":\"sixwhopasswhilel00walk\"},{\"title\":\"Songs from Alice in wonderland and Through the looking-glass\",\"creator\":[\"Broadwood, Lucy Etheldred, d. 1929\",\"Carroll, Lewis, 1832-1898\",\"Folkard, Charles\"],\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"zxx\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\"],\"identifier\":\"songsfromalicein00broa\"},{\"identifier\":\"songsfromalicein36308gut\",\"collection\":[\"gutenberg\"],\"creator\":[\"Lucy Etheldred Broadwood\",\"Lewis Carroll\",\"Charles Folkard\"],\"language\":\"en\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"title\":\"Songs From Alice in Wonderland and Through the Looking-Glass\"},{\"identifier\":\"storydoctordoli00loftgoog\",\"title\":\"The Story of Doctor Dolittle\",\"creator\":\"Lofting, Hugh (Hugh Lofting)\",\"collection\":[\"americana\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"2006-01-01T00:00:00Z\",\"language\":\"eng\"},{\"title\":\"The story of Lewis Carroll, told for young people by the real Alice in Wonderland\",\"creator\":\"Bowman, Isa\",\"date\":\"1899-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"storyoflewiscarr00bowmrich\",\"collection\":[\"cdl\",\"americana\"]},{\"identifier\":\"thetennielillust00114gut\",\"collection\":[\"gutenberg\"],\"creator\":\"John Tenniel\",\"language\":\"en\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"title\":\"The Tenniel Illustrations for Carroll's Alice in Wonderland\"},{\"title\":\"Through the looking glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Newell, Peter, 1862-1924, ill\"],\"date\":\"1902-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"throughlookinggl00carr\",\"collection\":[\"newyorkpubliclibrary\",\"iacl\",\"americana\"]},{\"title\":\"Through the looking glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914, ill\"],\"date\":\"1907-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\"],\"identifier\":\"throughlookinggl00carr2\"},{\"title\":\"Through the looking glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914, ill\"],\"date\":\"1897-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\"],\"identifier\":\"throughlookinggl00carr3\"},{\"title\":\"Through the looking-glass, and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Milner, Florence\"],\"date\":\"1917-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"throughlookinggl00carr7\",\"collection\":[\"newyorkpubliclibrary\",\"iacl\",\"americana\"]},{\"identifier\":\"unclewiggilyinwo42574gut\",\"collection\":[\"gutenberg\"],\"creator\":[\"Howard Roger Garis\",\"Edward Bloomfield\"],\"language\":\"en\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"title\":\"Uncle Wiggily in Wonderland\"}],\"count\":33,\"total\":33}"
+                "body": "{\"items\":[{\"title\":\"Alice in Wonderland, adapted by S.S.B\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"B., S.S\",\"S.S.B\"],\"date\":\"1898-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"robarts\",\"toronto\",\"university_of_toronto\",\"fav-feya_\",\"fav-laurin_joos\",\"fav-casubo24\"],\"identifier\":\"aliceinplay00carruoft\"},{\"title\":\"Alice in Wonderland\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Gregg, Georgie\"],\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"aliceinwonderlan00carriala\",\"collection\":[\"cdl\",\"americana\",\"fav-19omhs72\",\"fav-actonrose\",\"fav-agent-lisa\",\"fav-alanmock\",\"fav-alex_lay235\",\"fav-alexa573\",\"fav-allie2026\",\"fav-am092\",\"fav-americanbeauty11\",\"fav-anjana_marandy\",\"fav-annberry\",\"fav-arich_e_c\",\"fav-asalmousavi\",\"fav-attelttl01\",\"fav-autumn_kent\",\"fav-b_ara_t_rmac_\",\"fav-bookboy1927\",\"fav-booksponge\",\"fav-breckfisk5\",\"fav-bryztr\",\"fav-bubblybabs\",\"fav-c_quarks\",\"fav-chihirawr\",\"fav-chzkah\",\"fav-cody_parsons\",\"fav-crumpledpapersheets\",\"fav-dan_skelley\",\"fav-daniel_timothy_garcia\",\"fav-denise_mckay\",\"fav-dives1012\",\"fav-dmarb17\",\"fav-dollyredpanda\",\"fav-donatella_soul\",\"fav-drewblanco\",\"fav-duck_fellow\",\"fav-eastchain\",\"fav-eduardo_garcia953\",\"fav-elizabeth_barnett602\",\"fav-elyaqim\",\"fav-emocamel83\",\"fav-enoch1517\",\"fav-erintorres\",\"fav-essence_quinones\",\"fav-etheral_daydreams\",\"fav-feya_\",\"fav-finchb\",\"fav-flisknox\",\"fav-flitterglecks\",\"fav-flycoflawless\",\"fav-freekazoid101\",\"fav-g_nesis_barrera\",\"fav-gragan511\",\"fav-gvbacci\",\"fav-gwenseil\",\"fav-haithamhd\",\"fav-hemsinlee\",\"fav-humbotanist\",\"fav-jan2806223\",\"fav-jemima424\",\"fav-jenq79\",\"fav-jesse_whittle397\",\"fav-jessie_laughton\",\"fav-jeswin_jomon758\",\"fav-jfollert\",\"fav-jorge_d_lc\",\"fav-kathali\",\"fav-katy_debasa806\",\"fav-ke11y88\",\"fav-l_zink\",\"fav-lana_harvey\",\"fav-lauradigregg\",\"fav-lausunu\",\"fav-lavoyagedemichel\",\"fav-lele2502\",\"fav-len4aa\",\"fav-lenasch142\",\"fav-leonie_adam\",\"fav-lessismor3\",\"fav-mahnoorrrr\",\"fav-marccic\",\"fav-mareakorea\",\"fav-martina_leonard\",\"fav-mason_caruso\",\"fav-mauricio_arnoldo_carcamo_pino\",\"fav-mloiw\",\"fav-mlweimer\",\"fav-mntngalsue100\",\"fav-mstaragrieb\",\"fav-mustafaokyay\",\"fav-najwadankamilah\",\"fav-noahgrey\",\"fav-nomebrabao\",\"fav-ojibwagirl\",\"fav-omar_rony\",\"fav-pandamonium\",\"fav-paul_james\",\"fav-pcruz\",\"fav-pixieprincesslily\",\"fav-ponybraddock\",\"fav-rakic\",\"fav-ramap\",\"fav-ravendon\",\"fav-reddgary\",\"fav-reelsandroses\",\"fav-renata_sassi\",\"fav-saintwarsaw\",\"fav-sakuracherryblossom\",\"fav-sarahsal87\",\"fav-seaera\",\"fav-shahariar_rahman\",\"fav-shaneriley\",\"fav-sharaesha\",\"fav-sherah\",\"fav-smallteam\",\"fav-soudrack\",\"fav-sparksflyy1\",\"fav-splatterkafa\",\"fav-squilliam_heim\",\"fav-storrevillas\",\"fav-sugar_puss\",\"fav-sunlove94\",\"fav-the_achieve\",\"fav-theercanerdo_an\",\"fav-tizianna\",\"fav-vigamathr\",\"fav-viviannagarcia\",\"fav-volkswerk\",\"fav-wennol\",\"fav-whisperwood3\",\"fav-xsocial\",\"fav-xyzzy31\",\"fav-ytmouse\"]},{\"title\":\"Alice in Wonderland : a play : compiled from Lewis Carroll's stories Alice in Wonderland and Through the looking-glass and what Alice found there\",\"creator\":[\"Delafield, Emily Prime\",\"Carroll, Lewis, 1832-1898\"],\"date\":\"1898-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"library_of_congress\",\"americana\",\"fav-administraci_n_de_empresas\",\"fav-boobookittyfcuk\",\"fav-chrysotheme\",\"fav-claudia_smith539\",\"fav-d_gonzalez\",\"fav-donnalk\",\"fav-elyaqim\",\"fav-feya_\",\"fav-l_zink\",\"fav-mika555\",\"fav-mika_maya\",\"fav-nikthebooksmith\",\"fav-ojibwagirl\",\"fav-palacelaundry\",\"fav-pixieprincesslily\",\"fav-ramita_suleimenova\",\"fav-ranaescarlie\",\"fav-sweetpeas\",\"fav-swswswswsw\",\"fav-xiuzhen\",\"fav-yoshiyamadeep\"],\"identifier\":\"aliceinwonderlan00dela\",\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions for this item.\"},{\"title\":\"Alice in wonderland : a Play; Compiled from Lewis Carroll's [pseud.] stories Alice in wonderland and Through the looking-glass, and what Alice found there\",\"creator\":[\"Delafield, Emily Prime\",\"Merrymount Press. (1898) bkp CU-BANC\",\"Carroll, Lewis, 1832-1898\",\"Updike, Daniel Berkeley, 1860-1941\"],\"date\":\"1898-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"aliceinwonderlan00delarich\",\"collection\":[\"cdl\",\"americana\",\"fav-mika555\",\"fav-nikthebooksmith\",\"fav-csandd\",\"fav-pixieprincesslily\",\"fav-breckfisk5\",\"fav-sweetpeas\",\"fav-zed22\",\"fav-angelwriter123\",\"fav-agent-lisa\",\"fav-candycane9\",\"fav-hasan_ehap\",\"fav-ojibwagirl\",\"fav-drewblanco\",\"fav-pbh211\",\"fav-prose\",\"fav-seaera\",\"fav-lkelly05\",\"fav-emma_apos_s_english\",\"fav-bojustbo\",\"fav-cyberwymn\",\"fav-altomentis\",\"fav-axisbee\",\"fav-stinky_mia\"]},{\"title\":\"Alice in Wonderland; a dramatization of Lewis Carroll's \\\"Alice's adventures in Wonderland\\\" and \\\"Through the looking glass,\\\"\",\"creator\":[\"Gerstenberg, Alice\",\"Carroll, Lewis, 1832-1898. Alice's adventures in Wonderland\",\"Carroll, Lewis, 1832-1898. Through the looking-glass\"],\"date\":\"1915-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"library_of_congress\",\"americana\",\"fav-administraci_n_de_empresas\",\"fav-agent-lisa\",\"fav-alex11101983\",\"fav-altomentis\",\"fav-boobookittyfcuk\",\"fav-booklove888\",\"fav-breckfisk5\",\"fav-caerie\",\"fav-d_gonzalez\",\"fav-dj_springtrap_dj_\",\"fav-eleonore_bridge\",\"fav-elyaqim\",\"fav-feya_\",\"fav-fuchitusay\",\"fav-glenfx\",\"fav-grimfreak\",\"fav-gtr1948\",\"fav-humbotanist\",\"fav-icatcher4194\",\"fav-isagroovyday\",\"fav-jen_dodaro\",\"fav-jennsmischief\",\"fav-jodielee\",\"fav-l_zink\",\"fav-nikthebooksmith\",\"fav-palacelaundry\",\"fav-pixieprincesslily\",\"fav-reuben_visuals\",\"fav-stinky_mia\",\"fav-sweetpeas\",\"fav-tsukikokagamine\",\"fav-waanderland\",\"fav-watermelon_lamp\"],\"identifier\":\"aliceinwonderlan00gers\",\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions for this item.\"},{\"title\":\"Alice in Wonderland; a dramatization of Lewis Carroll's \\\"Alice's adventures in Wonderland\\\" and \\\"Through the looking glass,\\\"\",\"creator\":[\"Gerstenberg, Alice\",\"Carroll, Lewis, 1832-1898\"],\"date\":\"1915-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"aliceinwonderlan00gersrich\",\"collection\":[\"cdl\",\"americana\",\"fav-19omhs72\",\"fav-aamberr\",\"fav-administraci_n_de_empresas\",\"fav-agent-lisa\",\"fav-alex11101983\",\"fav-altomentis\",\"fav-boobookittyfcuk\",\"fav-bunnybonbon\",\"fav-catherine_fox357\",\"fav-erika_ravine\",\"fav-feya_\",\"fav-hasan_ehap\",\"fav-isagroovyday\",\"fav-jodielee\",\"fav-lessismor3\",\"fav-lkelly05\",\"fav-mermaid-in-wonderland\",\"fav-mika555\",\"fav-seaera\",\"fav-stinky_mia\",\"fav-sweetpeas\",\"fav-swswswswsw\",\"fav-tomtrottel\",\"fav-zen_darkness\"]},{\"title\":\"Alice's adventures in Wonderland : and, through the looking-glass & what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914, ill\"],\"date\":\"1911-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\",\"fav-g_nesis_barrera\",\"fav-jennieval\",\"fav-pixieprincesslily\",\"fav-hermionel6\",\"fav-nikthebooksmith\",\"fav-19omhs72\",\"fav-elyaqim\",\"fav-jazzstarr72\",\"fav-artofnarrative\",\"fav-alex_lay235\",\"fav-bethany_lewis857\",\"fav-sweetpeas\",\"fav-t_pugsley\",\"fav-jennifer_worthington_jenn_\",\"fav-nomebrabao\",\"fav-claude_wu\",\"fav-radh18\",\"fav-drewblanco\",\"fav-eleonore_bridge\",\"fav-melissa_skinner617\",\"fav-ojibwagirl\",\"fav-stinky_mia\",\"fav-jscull\",\"fav-laurelnyhan\",\"fav-mlshimizu\",\"fav-wildberry5000\",\"fav-boeldieu22637\",\"fav-ramita_suleimenova\",\"fav-pcalico\",\"fav-k_vail\",\"fav-maahini\",\"fav-maria_nie\",\"fav-monicalosangeles\",\"fav-nicecrane\",\"fav-noahgrey\",\"fav-d_kalimi\",\"fav-ir_kasprzak\",\"fav-macabre_lover_\",\"fav-svetlyachoks\",\"fav-troublewillsoonbeover\",\"fav-gray333\",\"fav-user_15334\",\"fav-breckfisk5\",\"fav-hugodolcefareniente\",\"fav-implosion_protegee\",\"fav-jtleber\",\"fav-swswswswsw\",\"fav-jkdanonymoushouse\",\"fav-chronos-x\",\"fav-bugbubblebuggy\",\"fav-kathoarn\",\"fav-agent-lisa\",\"fav-stephen_maclean\"],\"identifier\":\"alicesadventures00carr\"},{\"title\":\"Alice's adventures in Wonderland\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914\"],\"date\":\"1894-09-29T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"alicesadventures00carrrich\",\"collection\":[\"cdl\",\"americana\",\"fav-19omhs72\",\"fav-agent-lisa\",\"fav-bev_birdsong\",\"fav-brainfood41\",\"fav-forgetmeplz\",\"fav-g_nesis_barrera\",\"fav-jkdanonymoushouse\",\"fav-karinli\",\"fav-mage_of_aces\",\"fav-moon3moon3\",\"fav-pimpao99\",\"fav-pujiangyue\",\"fav-wildberry5000\"]},{\"title\":\"Alice's adventures in Wonderland ; and, Through the looking-glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914\"],\"date\":\"1901-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"juvenilehistoricalcollection\",\"unclibraries\",\"americana\",\"fav-creative_heart738\",\"fav-emmanuel_amar\",\"fav-georgia_mcwilliams\",\"fav-wishiwashere\",\"fav-bev_birdsong\",\"fav-grimfreak\",\"fav-bookworm1155\",\"fav-chrisb2020\",\"fav-jazzstarr72\",\"fav-moon3moon3\",\"fav-lucas_carvalho238\",\"fav-nikthebooksmith\",\"fav-kanplu_khattiya_manna_\",\"fav-misumac\",\"fav-pixieprincesslily\",\"fav-aashman833\",\"fav-misspxo\",\"fav-breckfisk5\",\"fav-g_nesis_barrera\",\"fav-rohit_gupta696\",\"fav-bonnie786800\",\"fav-mackelrobin\",\"fav-uditasingh\",\"fav-mezarth\",\"fav-stinky_mia\",\"fav-ojibwagirl\",\"fav-jeffruns\",\"fav-lucas_a_silva\",\"fav-eminems\",\"fav-feya_\",\"fav-kate198363\",\"fav-kitlightning\",\"fav-renata21317\",\"fav-sweetpeas\"],\"identifier\":\"alicesadventures1901carr\"},{\"language\":\"eng\",\"identifier\":\"alicesadventurescarr00carr\",\"title\":\"Alice's adventures in Wonderland\",\"creator\":\"Carroll, Lewis, 1832-1898\",\"date\":\"1900-01-01T00:00:00Z\",\"collection\":[\"internetarchivebooks\",\"americana\",\"fav-agent-lisa\",\"fav-g_nesis_barrera\",\"openlibrary-d-ol\",\"stmaryscountylibrary\"]},{\"identifier\":\"alicesadventwond00carrrich\",\"title\":\"Alice's adventures in wonderland\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914\"],\"date\":\"1894-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"cdl\",\"americana\",\"fav-19omhs72\",\"fav-agent-lisa\",\"fav-agoreable\",\"fav-akohler\",\"fav-alejandro_conde_oca_a\",\"fav-alexarae89\",\"fav-altomentis\",\"fav-andrea_sheley\",\"fav-azmerman\",\"fav-bartholomewyolcastr\",\"fav-bev_birdsong\",\"fav-bfa590\",\"fav-biljacburnside\",\"fav-bingobongo6592\",\"fav-brewster\",\"fav-chapalan\",\"fav-claudia_mauro\",\"fav-colten_roberts828\",\"fav-cursed_aesahaettr\",\"fav-dany_eudes_romeira\",\"fav-dhayio\",\"fav-drewblanco\",\"fav-fabio_e_restrepo_mu_oz\",\"fav-froislost\",\"fav-g_nesis_barrera\",\"fav-hemsinlee\",\"fav-iamsue2\",\"fav-ir_kasprzak\",\"fav-jacqueline_johnson376\",\"fav-jdlin\",\"fav-jinx_jaded\",\"fav-jmr3\",\"fav-jonathanosuna\",\"fav-lessismor3\",\"fav-loafdud\",\"fav-mark_cooper\",\"fav-meimyself16\",\"fav-melissammdp\",\"fav-mfb96\",\"fav-mlweimer\",\"fav-morningrat\",\"fav-nikthebooksmith\",\"fav-noahgrey\",\"fav-not_amaya\",\"fav-ojibwagirl\",\"fav-paronymius\",\"fav-parrals\",\"fav-peixe-humano\",\"fav-perrywallace1965\",\"fav-pjs_pereira\",\"fav-powertech12\",\"fav-pujiangyue\",\"fav-quinn_draws_stuff\",\"fav-ramap\",\"fav-reilyjarm\",\"fav-renatalea\",\"fav-stinky_mia\",\"fav-wildberry5000\",\"fav-wileywimberly2\",\"fav-willow65\",\"fav-xmorales\",\"fav-yesenia1\",\"fav-yuuri4622\"]},{\"identifier\":\"anewaliceinoldw00richgoog\",\"title\":\"A new Alice in the old Wonderland\",\"creator\":\"Richards, Anna M. (Anna Matlack), 1835-1900\",\"collection\":[\"americana\",\"fav-magpie954\",\"fav-russul_ali\",\"fav-12000\",\"fav-edelbergweissclippingclub\",\"fav-mermaid-in-wonderland\",\"fav-mitzplick\",\"fav-ellie266\",\"fav-mastermind93\",\"fav-gk21250\",\"fav-sean_o_apos_brien606\",\"fav-serenity734\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"1895-01-01T00:00:00Z\",\"language\":\"eng\"},{\"identifier\":\"anewaliceinoldw01richgoog\",\"title\":\"A new Alice in the old Wonderland\",\"creator\":\"Richards, Anna M. (Anna Matlack), 1835-1900\",\"collection\":[\"americana\",\"fav-administraci_n_de_empresas\",\"fav-archiveuser6281ylrn\",\"fav-mermaid-in-wonderland\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"1895-01-01T00:00:00Z\",\"language\":\"eng\"},{\"identifier\":\"atreasuryplaysf00mosegoog\",\"title\":\"A treasury of plays for children\",\"creator\":\"Moses, Montrose Jonas, 1878-1934, editor\",\"collection\":[\"americana\",\"fav-cmomread\",\"fav-lily_reading\",\"fav-recursos_humanos\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\"},{\"identifier\":\"boysgirlsofbookl0000smit\",\"collection\":[\"marygrovecollege\",\"internetarchivebooks\",\"americana\",\"fav-altomentis\",\"fav-aranel\",\"fav-aru13\",\"fav-bootsysrubberband\",\"fav-bunnybonbon\",\"fav-cham1994\",\"fav-elyaqim\",\"fav-lizparker1096\",\"fav-mermaid-in-wonderland\",\"fav-mika555\",\"fav-seaera\",\"fav-tacosyburritos\",\"fav-theschoolyard\",\"fav-user719236\"],\"creator\":\"Smith, Nora Archibald, 1859-1934\",\"date\":\"1923-01-01T00:00:00Z\",\"language\":\"eng\",\"title\":\"Boys and girls of bookland\"},{\"identifier\":\"bub_gb_O3pKAAAAIAAJ\",\"creator\":\"Moses, Montrose Jonas, 1878-1934, ed\",\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\",\"licenseurl\":\"http:\\/\\/creativecommons.org\\/publicdomain\\/mark\\/1.0\\/\",\"title\":\"A treasury of plays for children\",\"collection\":[\"americana\",\"fav-amphitritebee\",\"fav-boo_radley627\",\"fav-elyaqim\",\"fav-feya_\",\"fav-h-stephenson\",\"fav-jerambam\",\"fav-kj87\",\"fav-magister1993\",\"fav-magpie954\",\"fav-missribbonmilk1996\",\"fav-pere432\",\"fav-wbdhoc\"]},{\"title\":\"Child life in literature : a fourth reader\",\"creator\":[\"McDonald, Etta Austin Blaisdell, 1872-\",\"Blaisdell, Mary Frances, b. 1874\",\"Gallagher, Sears, 1869-1955\",\"Browne, Gordon, 1858-1932\"],\"date\":\"1900-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"childlifeinliter00mcdorich\",\"collection\":[\"cdl\",\"americana\",\"fav-agent-lisa\",\"fav-altomentis\",\"fav-aranel\",\"fav-artofnarrative\",\"fav-calleduponmisc\",\"fav-cascadiarising\",\"fav-crmsc\",\"fav-emilydav\",\"fav-emmanuel_amar\",\"fav-goodeve\",\"fav-gray333\",\"fav-ir_kasprzak\",\"fav-jennieval\",\"fav-jkatz55\",\"fav-kiehal\",\"fav-ojibwagirl\",\"fav-sorrento\",\"fav-spicyponyhead\",\"fav-timbears\",\"fav-yinzadi\"]},{\"collection\":[\"cornell\",\"americana\"],\"title\":\"The open fire, and other essays\",\"identifier\":\"cu31924022162022\",\"creator\":\"Kelley, William Valentine, 1843-1927\",\"date\":\"1922-01-01T00:00:00Z\",\"language\":\"eng\"},{\"language\":\"swa\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"elisikatikanchiy00carrrich\",\"collection\":[\"burstein\",\"internetarchivebooks\",\"americana\",\"fav-19omhs72\",\"fav-agent-lisa\",\"fav-allenrhya\",\"fav-awhaha\",\"fav-bootsysrubberband\",\"fav-chimalpahin\",\"fav-chrysotheme\",\"fav-cloudburst2\",\"fav-evhaqil\",\"fav-g_nesis_barrera\",\"fav-hassan_kassim\",\"fav-j_lori\",\"fav-karoldzidek4\",\"fav-lizziebethk\",\"fav-lucella31\",\"fav-mackie_grady\",\"fav-mahmoudih_madih\",\"fav-mermaid-in-wonderland\",\"fav-obame\",\"fav-prose\",\"fav-sableshepherdessnyc\",\"fav-samaawad\",\"fav-square_eyed_boy\",\"fav-streetsbeatz\",\"fav-surrendersouls\",\"fav-vdricra\"],\"title\":\"Elisi katika nchi ya ajabu\",\"creator\":\"Carroll, Lewis, 1832-1898\",\"date\":\"1967-01-01T00:00:00Z\"},{\"title\":\"Flastacowo\",\"creator\":\"Florida State College for Women\",\"date\":\"1922-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"This item is in the public domain.\",\"collection\":[\"floridastateuniversity\",\"americana\",\"fav-jen_dodaro\",\"fav-umiparika\"],\"identifier\":\"flastacowo91922flor\"},{\"language\":\"eng\",\"date\":\"1904-01-01T00:00:00Z\",\"title\":\"Looking for Alice\",\"creator\":\"Smith, Walter Burges\",\"collection\":[\"library_of_congress\",\"americana\",\"fav-battlinjack\",\"fav-breckfisk5\",\"fav-dustinhahn91\",\"fav-eddy_convens\",\"fav-gmarr322\",\"fav-ir_kasprzak\",\"fav-mapleleaf22\",\"fav-mermaid-in-wonderland\",\"fav-mrpatrickreinhart\",\"fav-ojibwagirl\",\"fav-pixieprincesslily\",\"fav-stinky_mia\",\"fav-tpbears\"],\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions on this item.\",\"identifier\":\"lookingforalice00smit\"},{\"title\":\"The open fire, and other essays\",\"creator\":\"Kelley, William Valentine, 1843-1927\",\"date\":\"1922-01-01T00:00:00Z\",\"language\":\"eng\",\"collection\":[\"library_of_congress\",\"americana\",\"fav-golgonooza\",\"fav-loviise\"],\"identifier\":\"openfireotheress00kell\",\"possible-copyright-status\":\"The Library of Congress is unaware of any copyright restrictions for this item.\"},{\"title\":\"Six who pass while the lentils boil\",\"creator\":\"Walker, Stuart, d. 1941\",\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\",\"fav-chrysotheme\",\"fav-jakounbian\",\"fav-magpie954\",\"fav-mariabirk\"],\"identifier\":\"sixwhopasswhilel00walk\"},{\"title\":\"Songs from Alice in wonderland and Through the looking-glass\",\"creator\":[\"Broadwood, Lucy Etheldred, d. 1929\",\"Carroll, Lewis, 1832-1898\",\"Folkard, Charles\"],\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"zxx\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\",\"fav-artofnarrative\",\"fav-goodeve\",\"fav-pjs_pereira\",\"fav-gmarr322\",\"fav-deanna_majella\",\"fav-sweetpeas\",\"fav-anncarcat\",\"fav-bunnybonbon\",\"fav-kjhatzi\",\"fav-wallflowerstudio\",\"fav-khajj\",\"fav-pixieprincesslily\",\"fav-nikthebooksmith\",\"fav-xiguli\",\"fav-19omhs72\",\"fav-mika555\",\"fav-altomentis\",\"fav-hsrreev2_liv_ac_uk\",\"fav-andrea_sheley\",\"fav-emma_apos_s_english\",\"fav-lokamata108\",\"fav-svetlyachoks\",\"fav-vdricra\",\"fav-editorawish\",\"fav-jlouy\",\"fav-noahgrey\",\"fav-feya_\",\"fav-isagroovyday\",\"fav-lethomas1294\",\"fav-seaera\",\"fav-yoshiyamadeep\",\"fav-carolyn_carr\",\"fav-beardedchildren\",\"fav-jodielee\",\"fav-kay2288\",\"fav-myj\",\"fav-ojibwagirl\",\"fav-eleonore_bridge\",\"fav-lessismor3\",\"fav-agent-lisa\",\"fav-bubu-chan\",\"fav-gtr1948\",\"fav-user580792\",\"fav-alsmithey\",\"fav-gray333\",\"fav-tomlabadia\",\"fav-mermaid-in-wonderland\",\"fav-boobookittyfcuk\",\"fav-crmsc\",\"fav-stinky_mia\",\"fav-manuelamassei\",\"fav-anastasia_benson\",\"fav-hilaryhsia\",\"fav-shir_farchi\"],\"identifier\":\"songsfromalicein00broa\"},{\"identifier\":\"storydoctordoli00loftgoog\",\"title\":\"The Story of Doctor Dolittle\",\"creator\":\"Lofting, Hugh (Hugh Lofting)\",\"collection\":[\"americana\",\"fav-josephinegeppy4377\",\"fav-marconua\",\"fav-siriusgirl\"],\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"date\":\"2006-01-01T00:00:00Z\",\"language\":\"eng\"},{\"title\":\"The story of Lewis Carroll, told for young people by the real Alice in Wonderland\",\"creator\":\"Bowman, Isa\",\"date\":\"1899-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"storyoflewiscarr00bowmrich\",\"collection\":[\"cdl\",\"americana\",\"fav-addison_hornstra\",\"fav-appbliss\",\"fav-boobookittyfcuk\",\"fav-bubu-chan\",\"fav-chrysotheme\",\"fav-geniuswaitress\",\"fav-ir_kasprzak\",\"fav-jayell23\",\"fav-lightloom\",\"fav-mermaid-in-wonderland\",\"fav-minna_heini_l_\",\"fav-mrpatrickreinhart\",\"fav-mythographer\",\"fav-ojibwagirl\",\"fav-ozzy_scl\",\"fav-pixieprincesslily\",\"fav-svetlyachoks\"]},{\"title\":\"Technala\",\"creator\":\"Students\",\"date\":\"1928-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"This item is in the public domain\",\"collection\":[\"universityofmontevallo\",\"americana\",\"fav-natalia_c_costanaro\",\"fav-nikthebooksmith\"],\"identifier\":\"technala1928stud\",\"licenseurl\":\"http:\\/\\/creativecommons.org\\/licenses\\/by-nc-nd\\/3.0\\/\"},{\"title\":\"Through the looking glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Newell, Peter, 1862-1924, ill\"],\"date\":\"1902-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"throughlookinggl00carr\",\"collection\":[\"newyorkpubliclibrary\",\"iacl\",\"americana\",\"fav-g_nesis_barrera\",\"fav-chris-borg\",\"fav-nikthebooksmith\",\"fav-shanny1974\",\"fav-h_rriyet_zlem\",\"fav-orsino11\",\"fav-agent-lisa\",\"fav-luzetherpixsena\",\"fav-artofnarrative\",\"fav-method_design\",\"fav-anna_k295\",\"fav-bubu-chan\",\"fav-emmanuel_amar\",\"fav-chrysotheme\",\"fav-d_gonzalez\",\"fav-xiuzhen\",\"fav-weech\",\"fav-yoshiyamadeep\",\"fav-gangstarr4life\",\"fav-lethomas1294\",\"fav-gina_gu\",\"fav-adam_doan\",\"fav-camila_espejo\",\"fav-cortney_roby\",\"fav-ojibwagirl\",\"fav-stinky_mia\",\"fav-altomentis\",\"fav-humbotanist\",\"fav-kixy\",\"fav-cctu_pico_sena\",\"fav-heidio77\",\"fav-cintilante\",\"fav-kerri923\",\"fav-charopalacios\",\"fav-swswswswsw\",\"fav-charrot\",\"fav-coppletank\",\"fav-riverdi\"]},{\"title\":\"Through the looking glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914, ill\"],\"date\":\"1907-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\",\"fav-agent-lisa\",\"fav-aldana_v\",\"fav-angelina727\",\"fav-breckfisk5\",\"fav-edelbergweissclippingclub\",\"fav-eviloverlordinc\",\"fav-firstcaucasoid\",\"fav-g_nesis_barrera\",\"fav-ggrillo\",\"fav-hermionel6\",\"fav-isagroovyday\",\"fav-jess_demaeo\",\"fav-kitlightning\",\"fav-loblast\",\"fav-mikaylaarnold\",\"fav-noel_tiwaz\",\"fav-ojibwagirl\",\"fav-pantzini\",\"fav-pb2012\",\"fav-pcalico\",\"fav-pixieprincesslily\",\"fav-pujiangyue\",\"fav-stinky_mia\",\"fav-swswswswsw\"],\"identifier\":\"throughlookinggl00carr2\"},{\"title\":\"Through the looking glass and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Tenniel, John, Sir, 1820-1914, ill\"],\"date\":\"1897-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"collection\":[\"newyorkpubliclibrary\",\"americana\",\"fav-rmayne\",\"fav-alexander_vannik\",\"fav-googhydr\",\"fav-agent-lisa\",\"fav-donna_quince\",\"fav-sean_lay\",\"fav-nikthebooksmith\",\"fav-maxine_taoka\",\"fav-lindempreacher\",\"fav-p_lily247\",\"fav-swswswswsw\",\"fav-khajj\",\"fav-remuun\",\"fav-g_nesis_barrera\",\"fav-jtleber\",\"fav-ir_kasprzak\",\"fav-tucsontobedty\",\"fav-vdricra\",\"fav-froislost\",\"fav-stevenlw1956\",\"fav-stinky_mia\",\"fav-stephen_dove\",\"fav-allix_legado\",\"fav-drewblanco\",\"fav-eleonore_bridge\",\"fav-maricella_ortega\",\"fav-ojibwagirl\",\"fav-cielomage\",\"fav-isagroovyday\",\"fav-tacosyburritos\",\"fav-d_gonzalez\",\"fav-kitlightning\",\"fav-emmanuel_amar\"],\"identifier\":\"throughlookinggl00carr3\"},{\"title\":\"Through the looking-glass, and what Alice found there\",\"creator\":[\"Carroll, Lewis, 1832-1898\",\"Milner, Florence\"],\"date\":\"1917-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"throughlookinggl00carr7\",\"collection\":[\"newyorkpubliclibrary\",\"iacl\",\"americana\",\"fav-mcdrazin\",\"fav-ramap\",\"fav-tracy842\",\"fav-seaera\",\"fav-cachitoculta\",\"fav-hilaryhsia\",\"fav-daniel_tanase\",\"fav-jlouy\",\"fav-melissammdp\",\"fav-manikam2468\",\"fav-altomentis\",\"fav-cricket927\",\"fav-avidreader042020\",\"fav-anissaw08\",\"fav-artemisiasea\",\"fav-mermaid-in-wonderland\",\"fav-19omhs72\",\"fav-lwiscount\",\"fav-surrendersouls\",\"fav-uupano\",\"fav-alydevill\",\"fav-g_nesis_barrera\",\"fav-jwyble\",\"fav-mariam_mm170\",\"fav-aru13\",\"fav-pixieprincesslily\",\"fav-asprigg\",\"fav-chet_ubetcha\",\"fav-chrysotheme\",\"fav-wren_corli\",\"fav-bouncetiger\",\"fav-elyaqim\",\"fav-h_rriyet_zlem\",\"fav-orlando_jane_\",\"fav-russul_ali\",\"fav-thegallis\",\"fav-agent-lisa\",\"fav-elle_woods_90s\",\"fav-jules_oami\",\"fav-pcruz\",\"fav-jodielee\",\"fav-eleonore_bridge\",\"fav-twiztedfate\",\"fav-dhayio\",\"fav-dobleufa\"]},{\"title\":\"A treasury of plays for children\",\"creator\":\"Moses, Montrose Jonas, 1878-1934\",\"date\":\"1921-01-01T00:00:00Z\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"identifier\":\"treasuryofplaysf00moserich\",\"collection\":[\"cdl\",\"americana\",\"fav-creativedrama_com\",\"fav-feya_\"]},{\"identifier\":\"yourmoneysworths0000chas_1933\",\"collection\":[\"marygrovecollege\",\"internetarchivebooks\",\"americana\",\"fav-kiehal\"],\"creator\":\"Chase, Stuart, 1888-1985\",\"date\":\"1927-01-01T00:00:00Z\",\"language\":\"eng\",\"title\":\"Your money's worth : a study in the waste of the consumer's dollar\"}],\"count\":33,\"total\":33}"
             }
         }
     ],
     "output": {
         "items": [
             {
-                "id": "aliceinsponsorla00nati",
+                "id": "aliceinplay00carruoft",
                 "type": "book",
-                "title": "Alice in Sponsor-land [microform] : a chronicle of the adventures of Alice, the Hatter, the March Hare, and the Dormouse in that twentieth century wonderland on the other side of your radio loud speaker : with a special reference, as they say, to the entertainment offerings of the NBC Red Network",
-                "url": "https://archive.org/details/aliceinsponsorla00nati",
+                "title": "Alice in Wonderland, adapted by S.S.B",
+                "url": "https://archive.org/details/aliceinplay00carruoft",
                 "creator": {
-                    "id": "National Broadcasting Company",
-                    "name": "National Broadcasting Company"
+                    "id": "Lewis Carroll",
+                    "name": "Lewis Carroll"
                 },
-                "thumbnail": "https://archive.org/services/img/aliceinsponsorla00nati",
-                "publishedAtMillis": -915148800000,
+                "thumbnail": "https://archive.org/services/img/aliceinplay00carruoft",
+                "publishedAtMillis": -2272060800000,
                 "language": "en"
             },
             {
@@ -65,7 +65,7 @@
             {
                 "id": "aliceinwonderlan00dela",
                 "type": "book",
-                "title": "Alice in Wonderland : a play : compiled from Lewis Carroll's stories Alice in Wonderland and Through the looking-glass and what Alice found there",
+                "title": "Alice in Wonderland: a play: compiled from Lewis Carroll's stories Alice in Wonderland and Through the looking-glass and what Alice found there",
                 "url": "https://archive.org/details/aliceinwonderlan00dela",
                 "creator": {
                     "id": "Emily Prime Delafield",
@@ -78,7 +78,7 @@
             {
                 "id": "aliceinwonderlan00delarich",
                 "type": "book",
-                "title": "Alice in wonderland : a Play; Compiled from Lewis Carroll's [pseud.] stories Alice in wonderland and Through the looking-glass, and what Alice found there",
+                "title": "Alice in wonderland: a Play; Compiled from Lewis Carroll's [pseud.] stories Alice in wonderland and Through the looking-glass, and what Alice found there",
                 "url": "https://archive.org/details/aliceinwonderlan00delarich",
                 "creator": {
                     "id": "Emily Prime Delafield",
@@ -117,7 +117,7 @@
             {
                 "id": "alicesadventures00carr",
                 "type": "book",
-                "title": "Alice's adventures in Wonderland : and, through the looking-glass & what Alice found there",
+                "title": "Alice's adventures in Wonderland: and, through the looking-glass & what Alice found there",
                 "url": "https://archive.org/details/alicesadventures00carr",
                 "creator": {
                     "id": "Lewis Carroll",
@@ -143,7 +143,7 @@
             {
                 "id": "alicesadventures1901carr",
                 "type": "book",
-                "title": "Alice's adventures in Wonderland ; and, Through the looking-glass and what Alice found there",
+                "title": "Alice's adventures in Wonderland; and, Through the looking-glass and what Alice found there",
                 "url": "https://archive.org/details/alicesadventures1901carr",
                 "creator": {
                     "id": "Lewis Carroll",
@@ -180,25 +180,13 @@
                 "language": "en"
             },
             {
-                "id": "alicesadventwonder00carr",
-                "type": "book",
-                "title": "Alice's adventures in Wonderland",
-                "url": "https://archive.org/details/alicesadventwonder00carr",
-                "creator": {
-                    "id": "Lewis Carroll",
-                    "name": "Lewis Carroll"
-                },
-                "thumbnail": "https://archive.org/services/img/alicesadventwonder00carr",
-                "language": "en"
-            },
-            {
                 "id": "anewaliceinoldw00richgoog",
                 "type": "book",
                 "title": "A new Alice in the old Wonderland",
                 "url": "https://archive.org/details/anewaliceinoldw00richgoog",
                 "creator": {
-                    "id": "Anna M. (Anna Matlack) Richards",
-                    "name": "Anna M. (Anna Matlack) Richards"
+                    "id": "Anna M. Richards",
+                    "name": "Anna M. Richards"
                 },
                 "thumbnail": "https://archive.org/services/img/anewaliceinoldw00richgoog",
                 "publishedAtMillis": -2366755200000,
@@ -210,11 +198,24 @@
                 "title": "A new Alice in the old Wonderland",
                 "url": "https://archive.org/details/anewaliceinoldw01richgoog",
                 "creator": {
-                    "id": "Anna M. (Anna Matlack) Richards",
-                    "name": "Anna M. (Anna Matlack) Richards"
+                    "id": "Anna M. Richards",
+                    "name": "Anna M. Richards"
                 },
                 "thumbnail": "https://archive.org/services/img/anewaliceinoldw01richgoog",
                 "publishedAtMillis": -2366755200000,
+                "language": "en"
+            },
+            {
+                "id": "atreasuryplaysf00mosegoog",
+                "type": "book",
+                "title": "A treasury of plays for children",
+                "url": "https://archive.org/details/atreasuryplaysf00mosegoog",
+                "creator": {
+                    "id": "Montrose Jonas Moses",
+                    "name": "Montrose Jonas Moses"
+                },
+                "thumbnail": "https://archive.org/services/img/atreasuryplaysf00mosegoog",
+                "publishedAtMillis": -1546300800000,
                 "language": "en"
             },
             {
@@ -231,22 +232,22 @@
                 "language": "en"
             },
             {
-                "id": "bub_gb_FoUyAQAAMAAJ",
+                "id": "bub_gb_O3pKAAAAIAAJ",
                 "type": "book",
-                "title": "The nursery \"Alice\" : containing twenty coloured enlargements from Tenniel's illustrations to \"Alice's adventures in wonderland\" with text adapted to nursery readers",
-                "url": "https://archive.org/details/bub_gb_FoUyAQAAMAAJ",
+                "title": "A treasury of plays for children",
+                "url": "https://archive.org/details/bub_gb_O3pKAAAAIAAJ",
                 "creator": {
-                    "id": "Lewis Carroll",
-                    "name": "Lewis Carroll"
+                    "id": "Montrose Jonas Moses",
+                    "name": "Montrose Jonas Moses"
                 },
-                "thumbnail": "https://archive.org/services/img/bub_gb_FoUyAQAAMAAJ",
-                "publishedAtMillis": 347155200000,
+                "thumbnail": "https://archive.org/services/img/bub_gb_O3pKAAAAIAAJ",
+                "publishedAtMillis": -1546300800000,
                 "language": "en"
             },
             {
                 "id": "childlifeinliter00mcdorich",
                 "type": "book",
-                "title": "Child life in literature : a fourth reader",
+                "title": "Child life in literature: a fourth reader",
                 "url": "https://archive.org/details/childlifeinliter00mcdorich",
                 "creator": {
                     "id": "Etta Austin Blaisdell McDonald",
@@ -254,6 +255,19 @@
                 },
                 "thumbnail": "https://archive.org/services/img/childlifeinliter00mcdorich",
                 "publishedAtMillis": -2208988800000,
+                "language": "en"
+            },
+            {
+                "id": "cu31924022162022",
+                "type": "book",
+                "title": "The open fire, and other essays",
+                "url": "https://archive.org/details/cu31924022162022",
+                "creator": {
+                    "id": "William Valentine Kelley",
+                    "name": "William Valentine Kelley"
+                },
+                "thumbnail": "https://archive.org/services/img/cu31924022162022",
+                "publishedAtMillis": -1514764800000,
                 "language": "en"
             },
             {
@@ -269,29 +283,16 @@
                 "publishedAtMillis": -94694400000
             },
             {
-                "id": "famousoriginalma00park",
+                "id": "flastacowo91922flor",
                 "type": "book",
-                "title": "The famous original manuscript of Lewis Carroll's \"Alice\"",
-                "url": "https://archive.org/details/famousoriginalma00park",
+                "title": "Flastacowo",
+                "url": "https://archive.org/details/flastacowo91922flor",
                 "creator": {
-                    "id": "Parke-Bernet Galleries",
-                    "name": "Parke-Bernet Galleries"
+                    "id": "Florida State College for Women",
+                    "name": "Florida State College for Women"
                 },
-                "thumbnail": "https://archive.org/services/img/famousoriginalma00park",
-                "publishedAtMillis": -757382400000,
-                "language": "en"
-            },
-            {
-                "id": "knightletterno100lewi",
-                "type": "book",
-                "title": "Knight Letter No. 1",
-                "url": "https://archive.org/details/knightletterno100lewi",
-                "creator": {
-                    "id": "The Lewis Carroll Society of North America",
-                    "name": "The Lewis Carroll Society of North America"
-                },
-                "thumbnail": "https://archive.org/services/img/knightletterno100lewi",
-                "publishedAtMillis": 126230400000,
+                "thumbnail": "https://archive.org/services/img/flastacowo91922flor",
+                "publishedAtMillis": -1514764800000,
                 "language": "en"
             },
             {
@@ -308,16 +309,16 @@
                 "language": "en"
             },
             {
-                "id": "pressbook-childhood-alice-of-wonderland-in-paris",
+                "id": "openfireotheress00kell",
                 "type": "book",
-                "title": "Alice of Wonderland in Paris (Childhood Pictures Pressbook, 1966)",
-                "url": "https://archive.org/details/pressbook-childhood-alice-of-wonderland-in-paris",
+                "title": "The open fire, and other essays",
+                "url": "https://archive.org/details/openfireotheress00kell",
                 "creator": {
-                    "id": "Childhood Pictures",
-                    "name": "Childhood Pictures"
+                    "id": "William Valentine Kelley",
+                    "name": "William Valentine Kelley"
                 },
-                "thumbnail": "https://archive.org/services/img/pressbook-childhood-alice-of-wonderland-in-paris",
-                "publishedAtMillis": -126230400000,
+                "thumbnail": "https://archive.org/services/img/openfireotheress00kell",
+                "publishedAtMillis": -1514764800000,
                 "language": "en"
             },
             {
@@ -326,8 +327,8 @@
                 "title": "Six who pass while the lentils boil",
                 "url": "https://archive.org/details/sixwhopasswhilel00walk",
                 "creator": {
-                    "id": "Walker, Stuart, d. 1941",
-                    "name": "Walker, Stuart, d. 1941"
+                    "id": "Stuart Walker",
+                    "name": "Stuart Walker"
                 },
                 "thumbnail": "https://archive.org/services/img/sixwhopasswhilel00walk",
                 "publishedAtMillis": -1546300800000,
@@ -339,22 +340,11 @@
                 "title": "Songs from Alice in wonderland and Through the looking-glass",
                 "url": "https://archive.org/details/songsfromalicein00broa",
                 "creator": {
-                    "id": "Broadwood, Lucy Etheldred, d. 1929",
-                    "name": "Broadwood, Lucy Etheldred, d. 1929"
-                },
-                "thumbnail": "https://archive.org/services/img/songsfromalicein00broa",
-                "publishedAtMillis": -1546300800000
-            },
-            {
-                "id": "songsfromalicein36308gut",
-                "type": "book",
-                "title": "Songs From Alice in Wonderland and Through the Looking-Glass",
-                "url": "https://archive.org/details/songsfromalicein36308gut",
-                "creator": {
                     "id": "Lucy Etheldred Broadwood",
                     "name": "Lucy Etheldred Broadwood"
                 },
-                "thumbnail": "https://archive.org/services/img/songsfromalicein36308gut"
+                "thumbnail": "https://archive.org/services/img/songsfromalicein00broa",
+                "publishedAtMillis": -1546300800000
             },
             {
                 "id": "storydoctordoli00loftgoog",
@@ -362,8 +352,8 @@
                 "title": "The Story of Doctor Dolittle",
                 "url": "https://archive.org/details/storydoctordoli00loftgoog",
                 "creator": {
-                    "id": "Hugh (Hugh Lofting) Lofting",
-                    "name": "Hugh (Hugh Lofting) Lofting"
+                    "id": "Hugh Lofting",
+                    "name": "Hugh Lofting"
                 },
                 "thumbnail": "https://archive.org/services/img/storydoctordoli00loftgoog",
                 "publishedAtMillis": 1136073600000,
@@ -383,15 +373,17 @@
                 "language": "en"
             },
             {
-                "id": "thetennielillust00114gut",
+                "id": "technala1928stud",
                 "type": "book",
-                "title": "The Tenniel Illustrations for Carroll's Alice in Wonderland",
-                "url": "https://archive.org/details/thetennielillust00114gut",
+                "title": "Technala",
+                "url": "https://archive.org/details/technala1928stud",
                 "creator": {
-                    "id": "John Tenniel",
-                    "name": "John Tenniel"
+                    "id": "Students",
+                    "name": "Students"
                 },
-                "thumbnail": "https://archive.org/services/img/thetennielillust00114gut"
+                "thumbnail": "https://archive.org/services/img/technala1928stud",
+                "publishedAtMillis": -1325462400000,
+                "language": "en"
             },
             {
                 "id": "throughlookinggl00carr",
@@ -446,15 +438,30 @@
                 "language": "en"
             },
             {
-                "id": "unclewiggilyinwo42574gut",
+                "id": "treasuryofplaysf00moserich",
                 "type": "book",
-                "title": "Uncle Wiggily in Wonderland",
-                "url": "https://archive.org/details/unclewiggilyinwo42574gut",
+                "title": "A treasury of plays for children",
+                "url": "https://archive.org/details/treasuryofplaysf00moserich",
                 "creator": {
-                    "id": "Howard Roger Garis",
-                    "name": "Howard Roger Garis"
+                    "id": "Montrose Jonas Moses",
+                    "name": "Montrose Jonas Moses"
                 },
-                "thumbnail": "https://archive.org/services/img/unclewiggilyinwo42574gut"
+                "thumbnail": "https://archive.org/services/img/treasuryofplaysf00moserich",
+                "publishedAtMillis": -1546300800000,
+                "language": "en"
+            },
+            {
+                "id": "yourmoneysworths0000chas_1933",
+                "type": "book",
+                "title": "Your money's worth: a study in the waste of the consumer's dollar",
+                "url": "https://archive.org/details/yourmoneysworths0000chas_1933",
+                "creator": {
+                    "id": "Stuart Chase",
+                    "name": "Stuart Chase"
+                },
+                "thumbnail": "https://archive.org/services/img/yourmoneysworths0000chas_1933",
+                "publishedAtMillis": -1356998400000,
+                "language": "en"
             }
         ]
     },
