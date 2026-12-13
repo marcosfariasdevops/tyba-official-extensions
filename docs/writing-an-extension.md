@@ -1,6 +1,6 @@
 # Writing an extension
 
-This repo is the official extension repo of [tyba](https://github.com/marcosfariasdevops/tyba), and it is also meant to be copied: everything here works the same in a repo of your own. This page is the guide; [`own-repo.md`](own-repo.md) covers publishing a repo; [`sdk/tyba.d.ts`](../sdk/tyba.d.ts) is the reference for every type and call. The host side is described in tyba's [`docs/extensions.md`](https://github.com/marcosfariasdevops/tyba/blob/dev/docs/extensions.md).
+This repo is the official extension repo of [tyba](https://github.com/marcosfariasdevops/tyba), and it is also meant to be copied: everything here works the same in a repo of your own. This page is the guide; [`own-repo.md`](own-repo.md) covers publishing a repo; [`quick-extension-prompt.md`](quick-extension-prompt.md) is a prompt that has an AI assistant write a throwaway two-file extension for a quick test; [`sdk/tyba.d.ts`](../sdk/tyba.d.ts) is the reference for every type and call. The host side is described in tyba's [`docs/extensions.md`](https://github.com/marcosfariasdevops/tyba/blob/dev/docs/extensions.md).
 
 > [!NOTE]
 > Whether an extension may live in *this* repo is decided by the ["What belongs here"](../README.md#what-belongs-here) rule. That rule is this repo's own; a repo of yours sets its own. The sandbox, the domain allowlist and the signing below apply to every repo alike.

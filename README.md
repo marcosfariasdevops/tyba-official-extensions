@@ -34,6 +34,7 @@ Each extension's page says what it serves, how it filters and why it belongs her
 This repo is also the public example for extension authors. Everything in it works the same in a repo of your own:
 
 - [`docs/writing-an-extension.md`](docs/writing-an-extension.md): the manifest, the sandbox, content types per item, feed and source, sources, WebView, tests, and what each API version added.
+- [`docs/quick-extension-prompt.md`](docs/quick-extension-prompt.md): a prompt to paste into an AI assistant for a throwaway two-file extension (`manifest.json` + `bundle.js`) to install by pasting, for trying a site out.
 - [`templates/`](templates): `starter` (a JSON API with two sources, a type per item and per feed, audiobook chapters as parts) and `webview` (a page that builds its media address in the browser). `sh scripts/new-extension.sh <id> [starter|webview]` copies one to `extensions/<id>`; the gate builds and tests both, so they follow the SDK.
 - [`docs/own-repo.md`](docs/own-repo.md): which files to copy, the signing key, the signed `index.json`, releasing to GitHub Pages and what to tell users.
 - [`sdk/tyba.d.ts`](sdk/tyba.d.ts): every type and call, mirrored from tyba's extension API 2.0.0, each marked with the version that added it.
