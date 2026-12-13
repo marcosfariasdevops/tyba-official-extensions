@@ -10,14 +10,15 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.3.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.4.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
   `&fields=${fields}&count=100&sorts=${encodeURIComponent(sort)}` + (cursor ? "&cursor=" + encodeURIComponent(cursor) : "");
 const PRE = (sort = "downloads desc", cursor) => media("prelinger", "movies", "identifier,title,creator,date,licenseurl,mediatype,runtime,collection", sort, "", cursor);
 const LIB = (sort = "downloads desc", extra = " AND language:(eng OR English)") => media("librivoxaudio", "audio", "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", sort, extra);
-const OTR = (sort = "downloads desc") => media("oldtimeradio", "audio", "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", sort);
+const OTR_LICENCE = String.raw` AND (licenseurl:*publicdomain* OR licenseurl:*licenses\/by\/* OR licenseurl:*licenses\/by-sa\/* OR rights:"public domain")`;
+const OTR = (sort = "downloads desc") => media("oldtimeradio", "audio", "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", sort, OTR_LICENCE);
 const meta = (id) => "https://archive.org/metadata/" + id;
 
 function run(table = {}, opts = {}) {
@@ -100,8 +101,10 @@ test("oldtimeradio keeps open licences and public-domain notes, drops NC/ND and 
     { identifier: "mark", title: "M", mediatype: "audio", collection: ["oldtimeradio"], licenseurl: "http://creativecommons.org/publicdomain/mark/1.0/" },
     { identifier: "movie", title: "V", mediatype: "movies", collection: ["oldtimeradio"], licenseurl: "http://creativecommons.org/publicdomain/zero/1.0/" },
   );
-  const { x } = run({ [OTR()]: [200, JSON.stringify(body)] });
+  const { x, log } = run({ [OTR()]: [200, JSON.stringify(body)] });
   const page = await x.feed(null, "oldtimeradio");
+  assert.equal(new URL(log[0].url).searchParams.get("q"),
+    "collection:oldtimeradio AND mediatype:audio AND NOT access-restricted-item:true" + OTR_LICENCE);
   assert.deepEqual(page.items.map((i) => i.id), ["Dragnet_OTR", "rights-only", "by-sa", "mark"]);
 });
 
@@ -123,6 +126,7 @@ test("detail of a film is built from its metadata and needs an MP4 or OGV", asyn
   assert.equal(d.item.type, "video");
   assert.equal(d.item.title, "About Bananas");
   assert.match(d.description, /banana industry/);
+  assert.equal(d.category, "Agriculture");
   assert.equal(d.parts, undefined);
   const bare = json("metadata-prelinger.json");
   bare.files = [];
@@ -145,6 +149,7 @@ test("a LibriVox audiobook is a list of MP3 chapters in order, one format only",
   const { x } = run({ [meta("art_of_war_librivox")]: [200, fixture("metadata-librivox.json")] });
   const d = await x.detail("art_of_war_librivox");
   assert.equal(d.item.type, "audiobook");
+  assert.equal(d.category, "Literature");
   assert.equal(d.partsKind, "parts");
   assert.deepEqual(d.parts.map((p) => p.id), [
     "art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3",
@@ -231,4 +236,31 @@ test("descriptions lose nested tags and stray angle brackets", async () => {
   const { x } = run({ [meta("AboutBan1935")]: [200, JSON.stringify(bad)] });
   const d = await x.detail("AboutBan1935");
   assert.equal(d.description, "alert(1) bold a & b <i> 1 2");
+});
+
+test("media details clean item titles and remove catalogue and digitization paragraphs", async () => {
+  const film = json("metadata-prelinger.json");
+  film.metadata.title = "Banana Harvest, The [videorecording] ;";
+  const catalogue = [
+    "212 p. 18 cm",
+    "2 volumes ; 24 cm",
+    "56 pages, [3], 60-88 leaves : 22 cm",
+    "Book digitized by Google from the library collection.",
+    "Digitized by the archive.",
+  ];
+  const long = "A description of how the growers sorted the fruit and packed it for shipment, with a close-up of the ruler used to measure the fruit at 18 cm.";
+  film.metadata.description = [
+    "<p>A film about harvesting bananas.</p><p>212 p. 18 cm</p><p>Includes footage of packing.</p>",
+    ...catalogue.slice(1),
+    long,
+  ];
+  const url = meta("AboutBan1935");
+  const { x } = run({ [url]: [200, JSON.stringify(film)] });
+  const d = await x.detail("AboutBan1935");
+  assert.equal(d.item.title, "The Banana Harvest");
+  assert.equal(d.description, "A film about harvesting bananas.\n\nIncludes footage of packing.\n\n" + long);
+
+  film.metadata.description = catalogue;
+  const empty = run({ [url]: [200, JSON.stringify(film)] });
+  assert.equal((await empty.x.detail("AboutBan1935")).description, null);
 });
