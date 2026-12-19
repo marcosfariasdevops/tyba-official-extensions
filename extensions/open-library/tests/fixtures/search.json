@@ -1,22 +1,64 @@
 {
-  "numFound": 1,
+  "numFound": 3,
   "start": 0,
   "numFoundExact": true,
-  "num_found": 1,
+  "num_found": 3,
   "documentation_url": "https://openlibrary.org/dev/docs/api/search",
-  "q": "frankenstein ebook_access:public",
+  "q": "frankenstein ebook_access:public ia:*",
   "offset": null,
   "docs": [
     {
       "author_name": [
-        "Mary Wollstonecraft Shelley"
+        "Mary Shelley"
+      ],
+      "cover_i": 12356249,
+      "ebook_access": "public",
+      "first_publish_year": 1818,
+      "key": "/works/OL450063W",
+      "language": [
+        "jpn",
+        "fre",
+        "hun",
+        "spa",
+        "ger",
+        "ita",
+        "chi",
+        "eng",
+        "por",
+        "rus",
+        "dut"
+      ],
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "editions": {
+        "numFound": 6,
+        "start": 0,
+        "numFoundExact": true,
+        "docs": [
+          {
+            "key": "/books/OL7092075M",
+            "title": "Frankenstein, Or, The Modern Prometheus",
+            "cover_i": 10872750,
+            "language": [
+              "eng"
+            ],
+            "ia": [
+              "ghostseer01schiuoft"
+            ],
+            "ebook_access": "public"
+          }
+        ]
+      }
+    },
+    {
+      "author_name": [
+        "Anon"
       ],
       "ebook_access": "public",
-      "key": "/works/OL46170599W",
+      "key": "/works/OL2W",
       "language": [
         "fre"
       ],
-      "title": "Frankenstein, ou le Prométhée moderne Volume 1 (of 3)",
+      "title": "Public only, no scan",
       "editions": {
         "numFound": 1,
         "start": 0,
@@ -24,7 +66,7 @@
         "docs": [
           {
             "key": "/books/OL62713666M",
-            "title": "Frankenstein, ou le Prométhée moderne Volume 1 (of 3)",
+            "title": "Public only, no scan",
             "language": [
               "fre"
             ],

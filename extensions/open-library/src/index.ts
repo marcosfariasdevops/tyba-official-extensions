@@ -4,7 +4,7 @@ const OL = "https://openlibrary.org";
 const IA = "https://archive.org";
 const UA = `tyba-official-extensions/${manifest.version} (open-library)`;
 const LIMIT = 20;
-const FIELDS = "key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i";
+const FIELDS = "key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i,editions.ia";
 
 // why: Open Library and archive.org apply the same bot rules (descriptive User-Agent, Retry-After), so one stored backoff covers both
 const BACKOFF = "backoffUntil";
@@ -17,7 +17,7 @@ const MARC: Record<string, string> = {
 const BCP47 = new Map<string, string>();
 for (const [tag, marc] of Object.entries(MARC)) if (!BCP47.has(marc)) BCP47.set(marc, tag);
 
-interface Edition { key?: string; title?: string; language?: string[]; ebook_access?: string; cover_i?: number }
+interface Edition { key?: string; title?: string; language?: string[]; ebook_access?: string; cover_i?: number; ia?: string[] }
 interface Doc { key?: string; title?: string; author_name?: string[]; cover_i?: number; first_publish_year?: number; subject?: string[]; editions?: { docs?: Edition[] } }
 interface Found { numFound?: number; docs?: Doc[] }
 
@@ -33,9 +33,9 @@ function marcLanguages(): string[] {
   return out;
 }
 
-// why: the ebook_access URL parameter is ignored by search.json (checked 2026-11-30); the filter only works inside q
+// why: the ebook_access URL parameter is ignored by search.json (checked 2026-11-30); the filter only works inside q; ia:* also picks an edition with an Internet Archive scan because public alone includes Standard Ebooks and Project Gutenberg editions with no scan
 function searchUrl(q: string, page: number, sort?: string, fields = FIELDS, limit = LIMIT): string {
-  const query = encodeURIComponent((q ? q + " " : "") + "ebook_access:public");
+  const query = encodeURIComponent((q ? q + " " : "") + "ebook_access:public ia:*");
   const langs = marcLanguages().map((l) => `&language=${l}`).join("");
   return `${OL}/search.json?q=${query}&fields=${fields}&limit=${limit}&page=${page}${langs}${sort ? `&sort=${sort}` : ""}`;
 }
@@ -59,11 +59,14 @@ const EDITION_KEY = /^\/books\/(OL\d{1,10}M)$/;
 const EDITION_ID = /^OL\d{1,10}M$/;
 const OCAID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
 
-/** The best matching edition of a search doc when Open Library marks it public, else null. */
+/** The best matching edition of a search doc when Open Library marks it public and it has an Internet Archive scan, else null. */
 function publicEdition(doc: Doc): (Edition & { id: string }) | null {
-  const e = doc.editions?.docs?.[0];
-  const id = e?.key ? EDITION_KEY.exec(e.key)?.[1] : undefined;
-  return e && id && e.ebook_access === "public" ? { ...e, id } : null;
+  for (const e of doc.editions?.docs ?? []) {
+    const id = e.key ? EDITION_KEY.exec(e.key)?.[1] : undefined;
+    const scans = Array.isArray(e.ia) ? e.ia : [];
+    if (id && e.ebook_access === "public" && scans.some((v) => typeof v === "string" && OCAID.test(v))) return { ...e, id };
+  }
+  return null;
 }
 
 const langOf = (marc: string | undefined): string | null => (marc ? BCP47.get(marc) ?? null : null);
@@ -167,7 +170,7 @@ const extension: Extension = {
     if (edition) return { kind: "item", id: edition.toUpperCase() };
     const work = /^https?:\/\/(?:www\.)?openlibrary\.org\/works\/(OL\d{1,10}W)/i.exec(url.trim())?.[1];
     if (!work) return null;
-    const found = await get<Found>(searchUrl(`key:/works/${work.toUpperCase()}`, 1, undefined, "editions,editions.key,editions.ebook_access", 1));
+    const found = await get<Found>(searchUrl(`key:/works/${work.toUpperCase()}`, 1, undefined, "editions,editions.key,editions.ebook_access,editions.ia", 1));
     const e = (found.docs ?? []).map(publicEdition).find((v) => v !== null);
     return e ? { kind: "item", id: e.id } : null;
   },

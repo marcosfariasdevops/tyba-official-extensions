@@ -1,4 +1,4 @@
-// Runs the bundled extension against responses recorded from openlibrary.org and archive.org (trimmed; search.json has one hand-added borrowable doc).
+// Runs the bundled extension against responses recorded from openlibrary.org and archive.org (trimmed; search.json has hand-added public-no-scan and borrowable docs).
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -7,9 +7,9 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
-const UA = "tyba-official-extensions/1.1.0 (open-library)";
+const UA = "tyba-official-extensions/1.2.0 (open-library)";
 
-const FIELDS = "key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i";
+const FIELDS = "key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i,editions.ia";
 const url = (q, extra = "") => `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&fields=${FIELDS}&limit=20${extra}`;
 const EDITION_SEARCH = `https://openlibrary.org/search.json?q=${encodeURIComponent("edition_key:OL20510238M")}&fields=key,author_name,subject,editions,editions.key,editions.ebook_access&limit=1`;
 
@@ -36,47 +36,49 @@ function run(table = {}, languages = undefined) {
 
 test("the public filter sits inside q, never as a parameter, and languages are ORed MARC codes", async () => {
   const body = fixture("search.json");
-  const both = run({ [url("frankenstein ebook_access:public", "&page=1&language=fre&language=ger")]: [200, body] }, ["fr-CA", "de"]);
+  const both = run({ [url("frankenstein ebook_access:public ia:*", "&page=1&language=fre&language=ger")]: [200, body] }, ["fr-CA", "de"]);
   await both.x.search(" frankenstein ", null);
   assert.deepEqual(both.missed, []);
   assert.ok(!both.log[0].url.includes("&ebook_access="));
+  assert.ok(both.log[0].url.includes("ebook_access%3Apublic%20ia%3A*"));
   for (const langs of [undefined, ["xx", "tlh-Latn"], "fr"]) {
-    const none = run({ [url("frankenstein ebook_access:public", "&page=1")]: [200, body] }, langs);
+    const none = run({ [url("frankenstein ebook_access:public ia:*", "&page=1")]: [200, body] }, langs);
     await none.x.search("frankenstein", null);
     assert.deepEqual(none.missed, [], String(langs));
   }
   await assert.rejects(run().x.search("   ", null), /empty search/);
 });
 
-test("items are public editions with cover, creator, year and language; the borrowable doc is dropped", async () => {
-  const { x } = run({ [url("frankenstein ebook_access:public", "&page=1&language=fre")]: [200, fixture("search.json")] }, ["fr"]);
+test("items are public editions with a scan, cover, creator, year and language; borrowable and no-scan docs are dropped", async () => {
+  const { x } = run({ [url("frankenstein ebook_access:public ia:*", "&page=1&language=eng")]: [200, fixture("search.json")] }, ["en"]);
   const page = await x.search("frankenstein", null);
   assert.deepEqual(page.items, [
     {
-      id: "OL62713666M",
+      id: "OL7092075M",
       type: "book",
-      title: "Frankenstein, ou le Prométhée moderne Volume 1 (of 3)",
-      url: "https://openlibrary.org/books/OL62713666M",
-      thumbnail: null,
-      creator: { id: "Mary Wollstonecraft Shelley", name: "Mary Wollstonecraft Shelley" },
-      publishedAtMillis: null,
-      language: "fr",
+      title: "Frankenstein, Or, The Modern Prometheus",
+      url: "https://openlibrary.org/books/OL7092075M",
+      thumbnail: "https://covers.openlibrary.org/b/id/10872750-M.jpg",
+      creator: { id: "Mary Shelley", name: "Mary Shelley" },
+      publishedAtMillis: Date.UTC(1818, 0, 1),
+      language: "en",
     },
   ]);
   const withCover = JSON.parse(fixture("search.json"));
-  Object.assign(withCover.docs[0], { cover_i: 7, first_publish_year: 1818 });
-  const { x: y } = run({ [url("frankenstein ebook_access:public", "&page=1")]: [200, JSON.stringify(withCover)] });
+  withCover.docs[0].editions.docs[0].cover_i = 7;
+  withCover.docs[0].first_publish_year = 1700;
+  const { x: y } = run({ [url("frankenstein ebook_access:public ia:*", "&page=1")]: [200, JSON.stringify(withCover)] });
   const [item] = (await y.search("frankenstein", null)).items;
   assert.equal(item.thumbnail, "https://covers.openlibrary.org/b/id/7-M.jpg");
-  assert.equal(item.publishedAtMillis, Date.UTC(1818, 0, 1));
+  assert.equal(item.publishedAtMillis, Date.UTC(1700, 0, 1));
 });
 
 test("paging: the next page number while results remain, null at the end, a bad cursor throws before any request", async () => {
   const doc = JSON.parse(fixture("search.json"));
   const at = (numFound) => JSON.stringify({ ...doc, numFound });
   const { x, log } = run({
-    [url("a ebook_access:public", "&page=1")]: [200, at(41)],
-    [url("a ebook_access:public", "&page=2")]: [200, at(40)],
+    [url("a ebook_access:public ia:*", "&page=1")]: [200, at(41)],
+    [url("a ebook_access:public ia:*", "&page=2")]: [200, at(40)],
   });
   assert.equal((await x.search("a", null)).nextCursor, "2");
   assert.equal((await x.search("a", "2")).nextCursor, null);
@@ -86,7 +88,7 @@ test("paging: the next page number while results remain, null at the end, a bad 
 });
 
 test("the Popular feed lists public editions sorted by reading log", async () => {
-  const popular = url("ebook_access:public", "&page=1&sort=readinglog");
+  const popular = url("ebook_access:public ia:*", "&page=1&sort=readinglog");
   const { x, missed } = run({ [popular]: [200, fixture("search.json")] });
   assert.deepEqual((await x.feeds()).map((f) => f.id), ["popular"]);
   assert.equal((await x.feed(null, "popular")).items.length, 1);
@@ -151,7 +153,7 @@ test("book returns the archive.org EPUB download; no EPUB, a restricted scan and
 });
 
 test("a 429 stores the backoff and the next call makes no request", async () => {
-  const { x, log, kv } = run({ [url("a ebook_access:public", "&page=1")]: [429, "", { "Retry-After": "120" }] });
+  const { x, log, kv } = run({ [url("a ebook_access:public ia:*", "&page=1")]: [429, "", { "Retry-After": "120" }] });
   await assert.rejects(x.search("a", null), /asks to wait; try again in 120 s/);
   assert.ok(Number(kv.get("backoffUntil")) > Date.now());
   await assert.rejects(x.search("a", null), /asks to wait/);
@@ -166,9 +168,9 @@ test("resolveUrl: edition links need no request, work links one search, other ho
   assert.equal(none.log.length, 0);
   for (const u of ["https://archive.org/details/frankensteinorm00shelgoog", "https://example.org/books/OL1M", "https://openlibrary.org/authors/OL1A"]) assert.equal(await none.x.resolveUrl(u), null, u);
 
-  const work = `https://openlibrary.org/search.json?q=${encodeURIComponent("key:/works/OL46170599W ebook_access:public")}&fields=editions,editions.key,editions.ebook_access&limit=1&page=1`;
+  const work = `https://openlibrary.org/search.json?q=${encodeURIComponent("key:/works/OL46170599W ebook_access:public ia:*")}&fields=editions,editions.key,editions.ebook_access,editions.ia&limit=1&page=1`;
   const w = run({ [work]: [200, fixture("search.json")] });
-  assert.deepEqual(await w.x.resolveUrl("https://openlibrary.org/works/OL46170599W/Frankenstein"), { kind: "item", id: "OL62713666M" });
+  assert.deepEqual(await w.x.resolveUrl("https://openlibrary.org/works/OL46170599W/Frankenstein"), { kind: "item", id: "OL7092075M" });
   assert.deepEqual(w.missed, []);
   const empty = run({ [work]: [200, JSON.stringify({ numFound: 0, docs: [] })] });
   assert.equal(await empty.x.resolveUrl("https://openlibrary.org/works/OL46170599W"), null);
