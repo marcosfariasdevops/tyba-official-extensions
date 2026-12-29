@@ -29,11 +29,12 @@ An extension is a folder:
 
 The bundle runs in QuickJS with 64 MB of memory and a 30 s limit per call. It sees only these globals (typed in `sdk/tyba.d.ts`):
 
-- `http.get` / `http.fetch`: text bodies, or base64 with `binary: true`. Up to 20 MiB a body, 5 redirects, and every hop is checked against the allowlist. The host rate-limits per host.
+- `http.get` / `http.fetch`: text bodies, or base64 with `binary: true`. Up to 20 MiB a body, 5 redirects, and every hop is checked against the allowlist. The host rate-limits per host. `timeoutMillis` (API 2.5.0) bounds one request. Two calls can run at once, each in its own engine, so keep no state in variables between calls.
 - `html.select(source, css)`: the host's HTML parser; use it instead of parsing in JS.
 - `store`: a small key-value store of your own, kept on the device.
+- `playback` (API 2.6.0): only while `streams` runs, see [Playing well](#playing-well).
 - `settings.get(key)`: what the user chose for a setting of the manifest. Extensions read settings and never write them.
-- `grants.domains`: the hosts the user added; `contentLanguage`, `readingLanguages`, `contentRatings`: the user's language and age-rating choices (`undefined` on an older host).
+- `grants.domains`: the hosts the user added; `contentLanguage`, `keptLanguages`, `readingLanguages`, `contentRatings`: the user's language and age-rating choices (`undefined` on an older host).
 - `webview`: only with the capability of that name, see [WebView](#webview).
 
 There is no `fetch`, no timers, no DOM, no Node. A `manifest.json` import is the one way to read your own version, for the User-Agent.
@@ -112,11 +113,21 @@ Every call is optional and returns plain JSON. The ones most extensions need:
 | `resolveHandle(handle)` | `UrlTarget \| null` | A tapped `@handle`. API 1.36.0. |
 | `comments`, `timedComments`, `suggestions` | | Comments, time-synced comments (capability `timed-comments`), search completions. |
 | `chat`, `chatParse` | | Live chat over a websocket (capability `chat`). |
+| `localizedText`, `localizedSeriesText` | `LocalizedText \| null` | A title and description in the language the user asks for. API 2.1.0 / 2.2.0. |
+| `segments(from, itemId, url)` | `Segment[]` | Parts to skip in another source's item (capability `segments`, `segmentSources` in the manifest). |
 | `progress`, `setProgress` | `ListeningProgress`, nothing | Listening position of an audiobook, synced both ways (capability `progress`, 1.35.0). |
 
 `sdk/tyba.d.ts` has the exact shape of each, with the API version a field arrived in. A field the host does not know is ignored, and an unknown enum value reads as the safest one (an unknown `ContentType` as `video`, an unknown `ContentRating` as `pornographic`).
 
 **Content rating.** Rate what you can: `Item.contentRating` and `Series.contentRating` are `safe`, `suggestive`, `erotica` or `pornographic`. The host uses the item's own rating first, then, for an entry listed in a series section, the series' rating (API 2.0.0), then the source audience's default. So rate a series once and leave its entries unrated unless one differs. Items above the user's limit are dropped from every list, and `contentRatings` tells you which ratings the user allows, so you can filter at the source too.
+
+## Playing well
+
+- Return every quality, audio language and subtitle: the app picks, and a change of quality asks for nothing.
+- Do not request subtitle files to check them: a dead one costs only that track. Several in one language are grouped, so give each a `label`.
+- While `streams` runs, `globalThis.playback` (API 2.6.0) says what will play, so check that server first. It is absent in an older app and `null` for a download. After a playback that failed or stalled the app asks once more with the dead addresses in `failedUrls`: answer with another server.
+- With several servers to try, ask them together, each with `timeoutMillis`, and drop the ones that fail.
+- Let an error from `http` through: the app recognizes a browser check or a sign-in wall and, for an extension with `webview`, offers to open the site.
 
 ## WebView
 
@@ -159,7 +170,7 @@ Use trimmed real responses as fixtures, and say in the test's first lines where 
 
 ## API versions
 
-The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.0.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
+The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.6.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
 
 | API | Adds |
 |---|---|
@@ -176,6 +187,11 @@ The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyb
 | 1.39.0 | `webview` |
 | 1.40.0 | optional `audience` (replaced by 2.0.0) |
 | 2.0.0 | `audience` required, `nsfw` removed, 1.x manifests refused; unrated series entries take the series' rating |
+| 2.1.0 / 2.2.0 | translated titles: `originalTitle`, `textLanguages`, `keptLanguages`, `localizedText` / the same for a series; `releaseKind` for music |
+| 2.3.0 | `webview.load` waits for a script's Promise and can capture response bodies |
+| 2.4.0 | scrambled comic pages (`PageImage.descramble`), which need `minApi` 2.4.0 |
+| 2.5.0 | `timeoutMillis` on one `http` request |
+| 2.6.0 | the `playback` hint while `streams` runs |
 
 ### Moving from 1.x
 
