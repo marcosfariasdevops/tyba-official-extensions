@@ -1,4 +1,4 @@
-// shortcut: hand-written mirror of tyba :extension-api 2.0.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
+// shortcut: hand-written mirror of tyba :extension-api 2.6.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
 // How to read it: "API x.y.z" says when the host added a field or call. A 2.x host refuses a manifest whose minApi is 1.x, so every manifest says "minApi": "2.0.0" (or newer) and has an "audience"; within 2.x a field the host does not know is ignored.
 // Every call of an extension is optional; the manifest's capabilities and minApi say which ones the host may ask for (docs/writing-an-extension.md).
 
@@ -56,6 +56,14 @@ declare global {
     unavailable?: string | null;
     /** API 1.35.0: who reads an audiobook aloud, shown next to its author (creator). */
     narrators?: string[];
+    /** API 2.1.0: the title as the creator wrote it, set when title is a translation. */
+    originalTitle?: string | null;
+    /** API 2.1.0: BCP 47 tag of the original title and description. */
+    originalLanguage?: string | null;
+    /** API 2.1.0: BCP 47 tag of title as sent. */
+    textLanguage?: string | null;
+    /** API 2.1.0: for a music item; an unknown kind reads as "track". */
+    releaseKind?: "album" | "ep" | "single" | "track" | null;
   }
   /** API 1.28.0: the four levels most catalogues use, least adult first. */
   type ContentRating = "safe" | "suggestive" | "erotica" | "pornographic";
@@ -99,9 +107,20 @@ declare global {
     languages?: string[];
     /** API 1.28.0. From API 2.0.0 the host gives it to every entry of the series' sections that has no contentRating of its own, before the source audience's default. */
     contentRating?: ContentRating | null;
+    /** API 2.2.0: the series' own title and description before translation, as on Item and Detail; originalLanguage is independent of languages. */
+    originalTitle?: string | null;
+    originalLanguage?: string | null;
+    textLanguage?: string | null;
+    originalDescription?: string | null;
+    /** API 2.2.0: the tags localizedSeriesText can translate into, in the source's order. */
+    textLanguages?: string[];
   }
+  /** API 2.1.0: what localizedText and (API 2.2.0) localizedSeriesText return. */
+  interface LocalizedText { title: string; description?: string | null }
+  /** API 2.4.0: rebuilds a scrambled page on a width x height canvas. Each rect copies sw x sh pixels from (sx, sy) of the downloaded image to (dx, dy); together they cover the canvas exactly once. An empty rects keeps the pixels in place. xorKey: a repeating XOR mask removed before decoding, hex ("hex:" optional) or "base64:...". */
+  interface PageDescramble { width: number; height: number; rects?: { sx: number; sy: number; sw: number; sh: number; dx: number; dy: number }[]; xorKey?: string | null }
   /** API 1.26.0: one page image of a chapter; width/height in pixels when known. */
-  interface PageImage { url: string; width?: number | null; height?: number | null }
+  interface PageImage { url: string; width?: number | null; height?: number | null; /** API 2.4.0: an extension that needs it says "minApi": "2.4.0". */ descramble?: PageDescramble | null }
   /** API 1.26.0: what pages(itemId) returns; headers are sent with every image request of the chapter. */
   interface Pages { images: PageImage[]; headers?: Record<string, string> }
   /** API 1.34.0: what book(itemId) returns, exactly one of epub (an http(s) URL of an EPUB holding the whole entry) or html (the entry's text, links and images resolved against baseUrl); headers go with the EPUB and every image request. */
@@ -148,6 +167,10 @@ declare global {
     partsKind?: PartsKind;
     /** API 1.35.0: who reads an audiobook aloud; empty: the host shows Item.narrators. */
     narrators?: string[];
+    /** API 2.1.0: the description as the creator wrote it. */
+    originalDescription?: string | null;
+    /** API 2.1.0: the tags localizedText can translate into, in the source's order. */
+    textLanguages?: string[];
   }
   /** API 1.35.0: what progress(itemId) returns, where the source last saw the listening of an audiobook. partId is a Part.id; updatedAtMillis is the source's own write time of this progress and must change whenever the progress does; finishedPartIds are the chapters heard to the end. */
   interface ListeningProgress { partId?: string | null; positionSeconds?: number; updatedAtMillis?: number; finishedPartIds?: string[] }
@@ -173,6 +196,11 @@ declare global {
     playerHeaders?: Record<string, string>;
     live?: boolean;
   }
+  /** API 2.6.0: what the player will do with the answer of streams(). maxHeight: the tallest picture that will play, null for no cap; failedUrls: addresses of this item that did not play. */
+  interface PlaybackHint { maxHeight: number | null; audioLanguage: string | null; subtitleLanguages: string[]; failedUrls: string[] }
+  /** API 1.32.0 added "recap". */
+  type SegmentCategory = "sponsor" | "intro" | "outro" | "selfpromo" | "interaction" | "preview" | "filler" | "recap";
+  interface Segment { startSeconds: number; endSeconds: number; category: SegmentCategory }
 
   // manifest.json (not typed here) may carry "icon": "data:image/png;base64,..." since API 1.3.0: square PNG, at most 64 KiB decoded
   /** A browsable feed (API 1.5.0); its id comes back as feed()'s section. type (API 1.31.0): what the section's items are, so one source can list a type per feed; absent or unknown, the host infers it. */
@@ -248,6 +276,12 @@ declare global {
     pages?(itemId: string, source?: string | null): Promise<Pages>;
     /** API 1.34.0, no capability: called whenever the bundle exports it. A book entry's text. */
     book?(itemId: string, source?: string | null): Promise<BookContent>;
+    /** Capability "segments": the parts of another source's item that may be skipped. from is one of the manifest's segmentSources. */
+    segments?(from: string, itemId: string, url: string, source?: string | null): Promise<Segment[]>;
+    /** API 2.1.0, no capability: the item's title and description in that language; null when there is none. Called when the user asks for another language. */
+    localizedText?(itemId: string, language: string, source?: string | null): Promise<LocalizedText | null>;
+    /** API 2.2.0: the same for a series. */
+    localizedSeriesText?(seriesId: string, language: string, source?: string | null): Promise<LocalizedText | null>;
     /** API 1.36.0, no capability: the host checks it exists. An @handle tapped in a description, comment or post -> the channel, item, playlist or series it names; null means not this source's. Without an answer the host opens Browse search for the handle. */
     resolveHandle?(handle: string, source?: string | null): Promise<UrlTarget | null>;
     /** API 1.35.0, capability "progress", called only when setProgress exists too. Where the source last saw the listening of an audiobook; null when it has no place for it. */
@@ -268,7 +302,7 @@ declare global {
   interface ChatBatch { messages?: ChatMessage[]; reply?: string[] }
 
   interface HttpResponse { url: string; status: number; headers: Record<string, string>; body: string }
-  interface HttpOptions { method?: string; headers?: Record<string, string>; body?: string | null; /** API 1.14.0: the response body is base64 of the raw bytes. */ binary?: boolean }
+  interface HttpOptions { method?: string; headers?: Record<string, string>; body?: string | null; /** API 2.5.0: fails this one request when no whole answer arrived in time; an older app ignores it. */ timeoutMillis?: number; /** API 1.14.0: the response body is base64 of the raw bytes. */ binary?: boolean }
   interface HtmlNode { text: string; html: string; attrs: Record<string, string> }
 
   const http: {
@@ -289,14 +323,20 @@ declare global {
   // API 1.28.0: the ratings the user allows, least adult first; undefined on older hosts
   const contentRatings: readonly ContentRating[] | undefined;
 
+  // API 2.1.0: the BCP 47 tags the user reads; empty or undefined when the host does not say
+  const keptLanguages: readonly string[] | undefined;
+  // API 2.6.0: set only while streams() runs, null otherwise and for a download. An older app has no such global, so read it as globalThis.playback.
+  var playback: PlaybackHint | null | undefined;
+
   // ---- WebView (API 1.39.0) ----
   // Only exists when the manifest declares the capability "webview" (test `typeof webview !== "undefined"`), and only where the device has a WebView engine (Android WebView, WebKitGTK on Linux, WebView2 on Windows, WKWebView on macOS); load() throws otherwise.
   // Every layer holds to the manifest's domains plus the user's grants: the page URL, every redirect, every sub-resource and every cookie. A redirect or an intercepted request off the list is dropped, and the page is capped at 8 MiB of HTML and 500 intercepted requests.
   // The cookies and the User-Agent a page earns (a Cloudflare clearance, a sign-in) are kept per extension on the device, never synced or backed up, and http.fetch sends them to the host they belong to, so load() once and then call http.get for the rest.
   // A source that needs a person to sign in shows a sign-in window from the extension's settings page, starting at the manifest's webViewUrl.
   /** What webview.load takes. waitForSelector: a CSS selector to wait for before reading the page. script: JavaScript run in the page after that, its string result in scriptResult. intercept: URL patterns (a case-insensitive substring, or /regex/ or /regex/i) of sub-resource requests to report, such as a ".m3u8" a player asks for. timeoutMillis: capped by the host's call timeout. */
-  interface WebViewOptions { headers?: Record<string, string>; waitForSelector?: string | null; script?: string | null; intercept?: string[]; timeoutMillis?: number | null }
-  interface InterceptedRequest { url: string; method?: string; headers?: Record<string, string> }
+  interface WebViewOptions { headers?: Record<string, string>; waitForSelector?: string | null; script?: string | null; intercept?: string[]; timeoutMillis?: number | null; /** API 2.3.0: also capture the bodies of the fetch and XHR responses that match intercept. */ captureResponseBody?: boolean }
+  /** API 2.3.0 adds the response fields; responseBodyTruncated: the body reached a host cap. */
+  interface InterceptedRequest { url: string; method?: string; headers?: Record<string, string>; responseStatus?: number | null; responseBody?: string | null; responseBodyTruncated?: boolean }
   /** url: where the page ended up, after redirects. html: its DOM when it was read. userAgent: what the engine sent. */
   interface WebViewResult { url: string; html: string; scriptResult?: string | null; intercepted: InterceptedRequest[]; userAgent?: string | null }
   interface WebViewCookie { name: string; value: string; domain: string; path?: string; expiresAtMillis?: number | null; secure?: boolean; httpOnly?: boolean }

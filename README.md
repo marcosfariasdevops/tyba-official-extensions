@@ -37,7 +37,7 @@ This repo is also the public example for extension authors. Everything in it wor
 - [`docs/quick-extension-prompt.md`](docs/quick-extension-prompt.md): a prompt to paste into an AI assistant for a throwaway two-file extension (`manifest.json` + `bundle.js`) to install by pasting, for trying a site out.
 - [`templates/`](templates): `starter` (a JSON API with two sources, a type per item and per feed, audiobook chapters as parts) and `webview` (a page that builds its media address in the browser). `sh scripts/new-extension.sh <id> [starter|webview]` copies one to `extensions/<id>`; the gate builds and tests both, so they follow the SDK.
 - [`docs/own-repo.md`](docs/own-repo.md): which files to copy, the signing key, the signed `index.json`, releasing to GitHub Pages and what to tell users.
-- [`sdk/tyba.d.ts`](sdk/tyba.d.ts): every type and call, mirrored from tyba's extension API 2.0.0, each marked with the version that added it.
+- [`sdk/tyba.d.ts`](sdk/tyba.d.ts): every type and call, mirrored from tyba's extension API 2.6.0, each marked with the version that added it.
 - The extensions here are the reference for each feature: [Jellyfin](docs/extensions/jellyfin.md) and [Plex](docs/extensions/plex.md) for a server the user enters, [Owncast](docs/extensions/owncast.md) for live and chat, [Pepper&Carrot](docs/extensions/pepper-carrot.md) for comics, [Gutenberg](docs/extensions/gutenberg.md) for books, [Internet Archive](docs/extensions/internet-archive.md) for several types in one extension.
 
 ## What belongs here

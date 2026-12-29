@@ -1,0 +1,26 @@
+name: api guidance
+
+# Daily: a new extension API lands in tyba, so nothing here changes to start a run of ci.yml.
+# why: apart from ci.yml, which builds tyba: a scheduled run of this branch must not execute another repo's code
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: tyba extension API
+        run: curl -sSfL -o "$RUNNER_TEMP/Api.kt" https://raw.githubusercontent.com/marcosfariasdevops/tyba/dev/extension-api/src/commonMain/kotlin/Api.kt
+      - run: node scripts/check-api.mjs "$RUNNER_TEMP/Api.kt"

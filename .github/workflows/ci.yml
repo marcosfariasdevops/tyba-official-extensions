@@ -49,6 +49,11 @@ jobs:
           ref: ${{ steps.tyba.outputs.sha }}
           path: tyba
           persist-credentials: false
+      # why: the guidance check reads the API itself, which a cached harness leaves no checkout for
+      - name: tyba extension API
+        env:
+          SHA: ${{ steps.tyba.outputs.sha }}
+        run: curl -sSfL -o "$RUNNER_TEMP/Api.kt" "https://raw.githubusercontent.com/marcosfariasdevops/tyba/$SHA/extension-api/src/commonMain/kotlin/Api.kt"
       # why: the harness runs on Java 25 too, not only builds on it; the runner's default java is older
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -61,7 +66,7 @@ jobs:
           ./gradlew --no-daemon -q :harness:installDist
           cp -r harness/build/install/tyba-harness "$RUNNER_TEMP/tyba-harness"
       - name: gate
-        run: TYBA_HARNESS="$RUNNER_TEMP/tyba-harness/bin/tyba-harness" sh scripts/check.sh
+        run: TYBA_API="$RUNNER_TEMP/Api.kt" TYBA_HARNESS="$RUNNER_TEMP/tyba-harness/bin/tyba-harness" sh scripts/check.sh
       - name: secrets
         env:
           EVENT: ${{ github.event_name }}
