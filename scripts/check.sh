@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "$PWD/.git")")
 harness=${TYBA_HARNESS:-$main/../tyba/harness/build/install/tyba-harness/bin/tyba-harness}
 [ -x "$harness" ] || { echo "no harness at $harness: run ./gradlew :harness:installDist in tyba, or set TYBA_HARNESS" >&2; exit 1; }
+# why: first and cheap: tyba's API moved means the guidance here is out of date, whatever else passes
+api=${TYBA_API:-$main/../tyba/extension-api/src/commonMain/kotlin/Api.kt}
+node scripts/check-api.mjs "$api"
 npx tsc
 node --test "extensions/*/tests/*.test.mjs" "templates/*/tests/*.test.mjs"
 sh scripts/build.sh
