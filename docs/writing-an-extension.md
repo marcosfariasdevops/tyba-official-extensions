@@ -140,8 +140,10 @@ const res = await webview.load("https://player.example.org/watch/1", {
   intercept: [".m3u8"],       // report sub-resource requests matching these (substring, or /regex/i)
   timeoutMillis: 20_000,      // capped by the 30 s call limit
 });
-// res: { url, html, scriptResult, intercepted: [{ url, method, headers }], userAgent }
+// res: { url, html, scriptResult, scriptError, intercepted: [{ url, method, headers }], userAgent }
 ```
+
+From API 2.7.0, when `webview.load` gives nothing you can tell why: `scriptError` holds what `script` threw, a load that ends on a Cloudflare check page throws as a `fetch` does (so the app offers to open the site), and with `captureResponseBody` each intercepted entry has the `responseHeaders` the page could read, never `set-cookie`. `initScript` runs before the page's own scripts, in the hidden browser only. An older app ignores `initScript` and returns neither field, so set `minApi` to `2.7.0` if you cannot work without them.
 
 Also `webview.cookies(url)`, `webview.userAgent()` and `webview.clearCookies()`.
 
@@ -155,7 +157,7 @@ Also `webview.cookies(url)`, `webview.userAgent()` and `webview.clearCookies()`.
 ## Tests
 
 1. **Node tests** (`tests/*.test.mjs`) are where the logic is checked. Every extension here bundles `src/index.ts` with esbuild, puts fake `http`, `settings` and `store` globals in place, runs the bundle and calls `globalThis.extension`. A fake `http` that records the URLs it was asked for and fails the test on one it was not given catches a request that goes to the wrong place. Test the failures: a 429 with `Retry-After`, a bad id before any request, an item the filter drops.
-2. **Recordings** (`tests/*.json`) are real HTTP exchanges plus the expected output, replayed offline by the tyba harness against the real bundle and the real sandbox. Record against the live source once: `tyba-harness record --grant=<host> extensions/<name> <call> <case> [args]`, then read the file and strip tokens, user names, server ids and addresses before you commit it. The harness cannot pass settings or random ids, so extensions that need a `server` or a device id are covered by node tests instead (their pages say so). The extension's version is part of a recorded User-Agent: after a version bump, the recordings are updated with it.
+2. **Recordings** (`tests/*.json`) are real HTTP exchanges plus the expected output, replayed offline by the tyba harness against the real bundle and the real sandbox. Record against the live source once: `tyba-harness record --grant=<host> extensions/<name> <call> <case> [args]`, then read the file and strip tokens, user names, server ids and addresses before you commit it. For a site behind a sign-in or a browser check, `--cookies='<host>:<name>=<value>; <name>=<value>'` (or `--cookies=@env:NAME`) and `--user-agent=` record with your own browser session; the harness saves a placeholder in place of each value of six characters or more. The harness cannot pass settings or random ids, so extensions that need a `server` or a device id are covered by node tests instead (their pages say so). The extension's version is part of a recorded User-Agent: after a version bump, the recordings are updated with it.
 3. **`sh scripts/check.sh`** runs the typecheck, every node test, the bundle and the replay. CI runs the same.
 
 Use trimmed real responses as fixtures, and say in the test's first lines where they came from and when. A hand-written fixture is allowed when there is no way to get a real one; say that too.
@@ -170,7 +172,7 @@ Use trimmed real responses as fixtures, and say in the test's first lines where 
 
 ## API versions
 
-The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.6.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
+The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.7.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
 
 | API | Adds |
 |---|---|
@@ -192,6 +194,7 @@ The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyb
 | 2.4.0 | scrambled comic pages (`PageImage.descramble`), which need `minApi` 2.4.0 |
 | 2.5.0 | `timeoutMillis` on one `http` request |
 | 2.6.0 | the `playback` hint while `streams` runs |
+| 2.7.0 | `webview.load`: `initScript`, `scriptError`, `responseHeaders` on captured responses, and a browser check reported as one |
 
 ### Moving from 1.x
 
