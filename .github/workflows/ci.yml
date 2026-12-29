@@ -1,10 +1,8 @@
 name: ci
 
 # The whole gate on every pull request and on pushes to dev and master: scripts/check.sh (typecheck, node tests, bundle, replay)
-# and a secret scan. Daily too: a new extension API lands in tyba, so nothing here changes to start a run.
+# and a secret scan.
 on:
-  schedule:
-    - cron: '17 9 * * *'
   pull_request:
   push:
     branches: [master, dev]
