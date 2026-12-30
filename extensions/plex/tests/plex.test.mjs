@@ -129,6 +129,20 @@ test("feed: movies, shows as series cards, albums for a music library", async ()
   assert.ok(calls.some((c) => c.url.endsWith("/library/sections/3/albums")));
 });
 
+test("feed: a movie with no release date shows its year, never the day it was added", async () => {
+  const added = Date.UTC(2026, 4, 1) / 1000;
+  const metadata = [
+    { ratingKey: "1", type: "movie", title: "A", year: 1954, addedAt: added },
+    { ratingKey: "2", type: "movie", title: "B", year: 1954, addedAt: added, originallyAvailableAt: "1955-03-02" },
+    { ratingKey: "3", type: "movie", title: "C", addedAt: added },
+    { ratingKey: "4", type: "episode", title: "D", addedAt: added },
+  ];
+  const body = JSON.stringify({ MediaContainer: { size: 4, totalSize: 4, Metadata: metadata } });
+  const { ext } = run(direct, { answer: (u) => (u.endsWith("/library/sections/1/all") ? { status: 200, headers: {}, body } : null) });
+  const page = await ext.feed(null, "lib:1");
+  assert.deepEqual(page.items.map((i) => i.publishedAtMillis), [Date.UTC(1954, 0, 1), Date.UTC(1955, 2, 2), null, added * 1000]);
+});
+
 test("feed: paging uses the container offset and total", async () => {
   const body = JSON.stringify({ MediaContainer: { size: 1, totalSize: 45, Metadata: [{ ratingKey: "9", type: "movie", title: "M" }] } });
   const { ext, calls } = run(direct, { answer: (u) => (u.endsWith("/library/sections/1/all") ? { status: 200, headers: {}, body } : null) });

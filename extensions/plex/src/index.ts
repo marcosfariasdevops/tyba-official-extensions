@@ -132,6 +132,13 @@ function image(t: Target, path?: string): string | null {
 const isMusic = (m: PxMeta) => m.type === "track" || m.type === "album" || m.type === "artist";
 const isSeries = (m: PxMeta) => m.type === "show" || m.type === "album" || m.type === "playlist";
 
+function published(m: PxMeta): number | null {
+  if (m.originallyAvailableAt) return Date.parse(m.originallyAvailableAt);
+  // why: a film's card shows this year, and the day it was added is not its year
+  if (m.type === "movie") return m.year ? Date.UTC(m.year, 0, 1) : null;
+  return m.addedAt ? m.addedAt * 1000 : null;
+}
+
 function item(t: Target, m: PxMeta): Item {
   const out: Item = {
     id: `${t.host}/${m.ratingKey}`,
@@ -140,7 +147,7 @@ function item(t: Target, m: PxMeta): Item {
     url: `${t.base}/library/metadata/${m.ratingKey}`,
     thumbnail: image(t, m.thumb),
     durationSeconds: m.duration ? Math.round(m.duration / 1000) : null,
-    publishedAtMillis: m.originallyAvailableAt ? Date.parse(m.originallyAvailableAt) : m.addedAt ? m.addedAt * 1000 : null,
+    publishedAtMillis: published(m),
   };
   if (isSeries(m)) out.kind = "series";
   // why: a movie is a whole film, so the host can open its page; episodes and clips stay ordinary media

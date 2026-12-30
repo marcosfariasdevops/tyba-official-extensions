@@ -92,7 +92,7 @@ How each type is served:
 
 **Series.** A work with sections and entries (seasons and episodes, volumes and chapters, albums and tracks) is a `kind: "series"` item whose id goes to `series(id)`; `section(seriesId, sectionId, cursor)` pages the entries, each an item with `entry` set. `sectionLabel` and `entryLabel` name them.
 
-**Whole works.** A film or other item that is a whole work in one piece is `kind: "work"` in lists and in `detail`. Its id still goes to `detail(id)` and `streams(id)`. `Detail` can add the work's `year` and `genres`. An older host reads an unknown kind as `media`, so this needs no higher `minApi`. A home video, a clip or an episode stays `media`.
+**Whole works.** A film or other item that is a whole work in one piece is `kind: "work"` in lists and in `detail`. Its id still goes to `detail(id)` and `streams(id)`. The host shows an upright cover, so send one in `thumbnail`, with the first release in `publishedAtMillis`. `Detail` can add the work's `year` and `genres`; leave them out of the description. An older host reads an unknown kind as `media`, so this needs no higher `minApi`. A home video, a clip, an advert or an episode stays `media`.
 
 **Parts.** A non-empty `Detail.parts` makes the host play `streams(part.id)`, never `streams(item.id)`; it is how an audiobook, an album without a series page or a multi-file film is played. Keep a part id checkable (`<item>/<file>`) and verify it against the item's data again in `streams`, so a made-up id never gets a URL.
 
@@ -174,7 +174,7 @@ Use trimmed real responses as fixtures, and say in the test's first lines where 
 
 ## API versions
 
-The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.7.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
+The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyba.d.ts` (now 2.8.0). Within a major version changes only add; 2.0.0 is the one break so far. What each version brought, from the ones the extensions here rely on:
 
 | API | Adds |
 |---|---|
@@ -197,6 +197,7 @@ The version of `:extension-api` the SDK mirrors is in the first line of `sdk/tyb
 | 2.5.0 | `timeoutMillis` on one `http` request |
 | 2.6.0 | the `playback` hint while `streams` runs |
 | 2.7.0 | `webview.load`: `initScript`, `scriptError`, `responseHeaders` on captured responses, and a browser check reported as one |
+| 2.8.0 | whole works: `kind: "work"`, with `year` and `genres` on `Detail` |
 
 ### Moving from 1.x
 

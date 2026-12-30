@@ -1,7 +1,7 @@
 {
   "id": "internet-archive",
   "name": "Internet Archive",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "minApi": "2.0.0",
   "domains": [
     "archive.org"

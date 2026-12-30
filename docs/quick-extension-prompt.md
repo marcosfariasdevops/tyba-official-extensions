@@ -8,10 +8,11 @@ Paste this prompt into an AI assistant that can browse the web. It writes a tyba
 
 This is for trying a site out. An extension that should live in this repo is written in TypeScript with tests, as [writing-an-extension.md](writing-an-extension.md) describes.
 
-**Prompt version 2.2.0**, for extension API 2.7.0. When the API changes, update the prompt and this table.
+**Prompt version 2.3.0**, for extension API 2.8.0. When the API changes, update the prompt and this table.
 
 | Prompt | API | Change |
 |---|---|---|
+| 2.3.0 | 2.8.0 | Films: `kind: "work"`, with `year` and `genres` on `Detail`. |
 | 2.2.0 | 2.7.0 | `webview.load` takes `initScript` and says why it gave nothing: `scriptError`, `responseHeaders`. |
 | 2.1.0 | 2.6.0 | Shorter and reordered. Adds servers the user enters, request timeouts, the `playback` hint, sites behind a browser check, translated titles, music releases and scrambled comic pages. `minApi` is higher than `2.0.0` only when needed. |
 | 2.0.0 | 2.0.0 | `audience` is required; `nsfw` is gone. |
@@ -133,13 +134,14 @@ suggestions(query) -> string[]        comments(id, cursor) -> { items, nextCurso
 ```
 Item    { id, type, title, url,                       // url: the item's public page
           thumbnail?, creator?: {id, name, avatar?}, durationSeconds?, publishedAtMillis?,
-          kind?: "media"|"series",                    // "series": the id goes to series()
+          kind?: "media"|"series"|"work",             // "series": the id goes to series(); "work": a whole film, with an upright cover
           entry?: {seriesId, seriesTitle, sectionId?, section?, number?},
           language?, contentRating?: "safe"|"suggestive"|"erotica"|"pornographic",
           releaseKind?: "album"|"ep"|"single"|"track" }          // music
 Detail  { item, description?, views?, likes?, category?, related?: Item[],
           chapters?: [{title, startSeconds}],
-          parts?: [{id, title, durationSeconds?}], partsKind?: "parts"|"episodes", narrators? }
+          parts?: [{id, title, durationSeconds?}], partsKind?: "parts"|"episodes", narrators?,
+          year?, genres?: string[] }                             // of a "work"
 Streams { streams: [{url, kind: "progressive"|"hls"|"dash"|"video-only"|"audio-only",
                      height?, bitrate?, language?, label?, original?}],
           subtitles?: [{url, language, label?, format?: "vtt"|"srt"|"ass"|"ttml"}],

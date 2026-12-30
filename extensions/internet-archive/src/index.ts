@@ -364,7 +364,8 @@ function sourceKey(source: string | null | undefined): MediaKey | null {
 function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
   const name = first(m.creator);
   const who = name && !/^unknown$/i.test(name.trim()) ? prettyName(name) : null;
-  const item: Item = {
+  // why: no kind "work" for a Prelinger film: they are mostly adverts and industrial shorts, and services/img is a frame, not a cover
+  return {
     id,
     type: src.type,
     title: cleanTitle(first(m.title) ?? "") || id,
@@ -375,9 +376,6 @@ function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
     publishedAtMillis: year(m.date),
     language: bcp47Of(first(m.language)),
   };
-  // why: a Prelinger film is a whole work; audiobooks and radio stay ordinary media of their type
-  if (src.type === "video") item.kind = "work";
-  return item;
 }
 
 /** A scrape response of a media source as a page: only items that are in the source's collection and have an open licence. */
@@ -453,7 +451,7 @@ async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> 
       detail.partsKind = "parts";
     }
   } else if (!videoStreams(m.files ?? [], id).length) throw new Error("Internet Archive: this item has no MP4 or OGV");
-  // why: year and genres sit on Detail for a work; tyba dev is still API 2.7.0, and an older host ignores fields it does not know
+  // why: API 2.8.0; an older host ignores fields it does not know
   if (src.type === "video") {
     detail.year = filmYear(meta);
     detail.genres = genresOf(meta.subject);
