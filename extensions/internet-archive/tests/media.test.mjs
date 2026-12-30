@@ -10,7 +10,7 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.6.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.7.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
@@ -128,6 +128,8 @@ test("detail of a film is built from its metadata and needs an MP4 or OGV", asyn
   assert.equal(d.item.title, "About Bananas");
   assert.match(d.description, /banana industry/);
   assert.equal(d.category, "Agriculture");
+  assert.equal(d.year, 1935);
+  assert.deepEqual(d.genres, ["Agriculture", "Central America"]);
   assert.equal(d.parts, undefined);
   const bare = json("metadata-prelinger.json");
   bare.files = [];
@@ -144,6 +146,22 @@ test("video streams are progressive MP4 first, tallest first, then OGV, from /do
     ["https://archive.org/download/AboutBan1935/AboutBan1935.ogv", "video/ogg", 304, "progressive"],
   ]);
   assert.equal(s.playerHeaders["user-agent"], UA);
+  assert.equal(s.subtitles, undefined);
+});
+
+test("a film's non-empty srt and vtt files are returned as subtitles", async () => {
+  const body = json("metadata-prelinger.json");
+  body.files.push(
+    { name: "AboutBan1935.asr.srt", format: "SubRip", size: "0" },
+    { name: "penneys_toys.asr.srt", format: "SubRip", size: "319" },
+    { name: "penneys_toys.asr.vtt", format: "Web Video Text Tracks", size: "478" },
+  );
+  const { x } = run({ [meta("AboutBan1935")]: [200, JSON.stringify(body)] });
+  const s = await x.streams("AboutBan1935");
+  assert.deepEqual(s.subtitles.map((t) => [t.url, t.format, t.auto]), [
+    ["https://archive.org/download/AboutBan1935/penneys_toys.asr.vtt", "vtt", true],
+    ["https://archive.org/download/AboutBan1935/penneys_toys.asr.srt", "srt", true],
+  ]);
 });
 
 test("a LibriVox audiobook is a list of MP3 chapters in order, one format only", async () => {
