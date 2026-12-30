@@ -10,7 +10,7 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.4.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.5.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
@@ -58,7 +58,7 @@ test("the Prelinger feed lists films with duration, creator and a cursor, sorted
   assert.equal(log[0].headers["user-agent"], UA);
   assert.equal(page.items.length, 4);
   assert.deepEqual(page.items[0], {
-    id: "AboutBan1935", type: "video", title: "About Bananas", url: "https://archive.org/details/AboutBan1935",
+    id: "AboutBan1935", type: "video", kind: "work", title: "About Bananas", url: "https://archive.org/details/AboutBan1935",
     thumbnail: "https://archive.org/services/img/AboutBan1935", creator: { id: "Castle Films", name: "Castle Films" },
     durationSeconds: 663, publishedAtMillis: Date.UTC(1935, 0, 1), language: null,
   });
@@ -124,6 +124,7 @@ test("detail of a film is built from its metadata and needs an MP4 or OGV", asyn
   const { x } = run({ [meta("AboutBan1935")]: [200, fixture("metadata-prelinger.json")] });
   const d = await x.detail("AboutBan1935");
   assert.equal(d.item.type, "video");
+  assert.equal(d.item.kind, "work");
   assert.equal(d.item.title, "About Bananas");
   assert.match(d.description, /banana industry/);
   assert.equal(d.category, "Agriculture");
@@ -149,6 +150,7 @@ test("a LibriVox audiobook is a list of MP3 chapters in order, one format only",
   const { x } = run({ [meta("art_of_war_librivox")]: [200, fixture("metadata-librivox.json")] });
   const d = await x.detail("art_of_war_librivox");
   assert.equal(d.item.type, "audiobook");
+  assert.equal(d.item.kind, undefined);
   assert.equal(d.category, "Literature");
   assert.equal(d.partsKind, "parts");
   assert.deepEqual(d.parts.map((p) => p.id), [

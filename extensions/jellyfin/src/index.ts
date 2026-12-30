@@ -167,7 +167,9 @@ function toItem(c: Config, it: JfItem, withEntry = false): Item | null {
   let type: ContentType;
   let kind: ItemKind = "media";
   switch (it.Type) {
-    case "Movie": case "Episode": case "Video": case "MusicVideo": type = "video"; break;
+    // why: a Movie is a whole film, so the host can open its page; episodes, home videos and music videos stay ordinary media
+    case "Movie": type = "video"; kind = "work"; break;
+    case "Episode": case "Video": case "MusicVideo": type = "video"; break;
     case "Series": type = "video"; kind = "series"; break;
     case "Audio": type = "music"; break;
     // why: an album is a series of tracks, not a playlist: a playlist() page is reachable only from a creator or a pasted link, while a series card opens from any feed or search result
@@ -251,7 +253,13 @@ async function detail(id: string): Promise<Detail> {
   const item = toItem(c, it, true);
   if (!item) throw new Error(`Jellyfin: ${it.Type} items are not supported`);
   const chapters = (it.Chapters ?? []).map((ch) => ({ title: ch.Name ?? "", startSeconds: Math.round(ch.StartPositionTicks / 1e7) }));
-  return { item, description: describe(it), category: it.Genres?.length ? it.Genres.join(" / ") : null, chapters: chapters.length > 1 ? chapters : [] };
+  const out: Detail = { item, description: describe(it), category: it.Genres?.length ? it.Genres.join(" / ") : null, chapters: chapters.length > 1 ? chapters : [] };
+  // why: year and genres sit on Detail for a work (API 2.8.0); an older host ignores fields it does not know
+  if (it.Type === "Movie") {
+    out.year = it.ProductionYear ?? null;
+    out.genres = it.Genres ?? [];
+  }
+  return out;
 }
 
 async function series(id: string): Promise<Series> {
