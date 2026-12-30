@@ -9,7 +9,7 @@ const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.2.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.3.0 (nasa; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 const API = "https://images-api.nasa.gov";
 const search = (extra, page = 1, types = "video,audio") =>
   API + "/search?" + extra + (extra ? "&" : "") + "media_type=" + encodeURIComponent(types) + "&page_size=50&page=" + page;
@@ -116,16 +116,30 @@ test("feeds are Videos and Audio, one year each, in the API's own order", async 
   assert.deepEqual(missed, []);
   // no sorting: the order is the response's, minus the hidden items
   assert.deepEqual(page.items.map((i) => i.id), ["NDTV000908_Apollo_Digest_Series_Spacecraft for Apollo", "al worden_fixed", "Ep386_Moon_Material_Flammability"]);
+  assert.equal(page.nextCursor, year + ":2");
   const a = run({ [yearly(year, 2, "audio")]: [200, fixture("search.json")] });
-  await a.x.feed("2", "audio");
+  await a.x.feed(year + ":2", "audio");
   assert.deepEqual(a.missed, []);
+});
+
+test("a feed cursor keeps its year when the calendar year has changed", async () => {
+  const year = new Date().getUTCFullYear();
+  const held = year - 1;
+  const { x, missed } = run({ [yearly(held, 2, "video")]: [200, fixture("search.json")] });
+  const page = await x.feed(held + ":2", "videos");
+  assert.deepEqual(missed, []);
+  assert.equal(page.items.length, 3);
+  assert.equal(page.nextCursor, held + ":3");
+  await assert.rejects(x.feed("2026:x", "videos"), /bad page cursor/);
 });
 
 test("a feed falls back to last year when this year has nothing yet", async () => {
   const year = new Date().getUTCFullYear();
   const empty = JSON.stringify({ collection: { items: [], metadata: { total_hits: 0 }, links: [] } });
   const { x, missed } = run({ [yearly(year, 1, "audio")]: [200, empty], [yearly(year - 1, 1, "audio")]: [200, fixture("search.json")] });
-  assert.equal((await x.feed(null, "audio")).items.length, 3);
+  const page = await x.feed(null, "audio");
+  assert.equal(page.items.length, 3);
+  assert.equal(page.nextCursor, (year - 1) + ":2");
   assert.deepEqual(missed, []);
 });
 
