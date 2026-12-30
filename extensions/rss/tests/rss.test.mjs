@@ -204,9 +204,10 @@ test("nested markup in a description does not survive tag stripping", async () =
   const xml = castopod(ep(1, '<enclosure url="https://castopod.example/1.mp3" type="audio/mpeg"/><description><![CDATA[a <scr<script>ipt>alert(1)</scr</script>ipt> b <<b>b>x</b> 1 > 0]]></description>'));
   const { x } = run({ [CAS]: [200, xml] }, { feed: CAS });
   const d = await x.detail(ID(CAS, "g-1"));
-  assert.doesNotMatch(d.description, /[<>]/);
+  assert.doesNotMatch(d.description, /<\/?[A-Za-z]/);
   assert.doesNotMatch(d.description, /script/i);
   assert.match(d.description, /alert\(1\)/);
+  assert.match(d.description, /1 > 0/);
 });
 
 test("no feed in the settings and a page that is not a feed say so", async () => {

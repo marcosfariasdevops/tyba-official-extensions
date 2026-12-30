@@ -10,7 +10,7 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.5.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.6.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
@@ -232,12 +232,12 @@ test("a 429 on a media feed pauses the extension until Retry-After passes", asyn
   await assert.rejects(() => x.feed(null, "prelinger"), /asks to wait/);
 });
 
-test("descriptions lose nested tags and stray angle brackets", async () => {
+test("descriptions lose nested tags and keep text like 1 < 2", async () => {
   const bad = json("metadata-prelinger.json");
-  bad.metadata.description = "<scr<script>ipt>alert(1)</scr</script>ipt> <b>bold</b> a &amp; b &lt;i&gt; 1 < 2";
+  bad.metadata.description = "<scr<script>ipt>alert(1)</scr</script>ipt> <b>bold</b> a &amp; b &lt;i&gt; 1 < 2 I <3 cats";
   const { x } = run({ [meta("AboutBan1935")]: [200, JSON.stringify(bad)] });
   const d = await x.detail("AboutBan1935");
-  assert.equal(d.description, "alert(1) bold a & b <i> 1 2");
+  assert.equal(d.description, "alert(1) bold a & b <i> 1 < 2 I <3 cats");
 });
 
 test("media details clean item titles and remove catalogue and digitization paragraphs", async () => {

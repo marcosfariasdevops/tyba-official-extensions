@@ -1,4 +1,5 @@
 import manifest from "../manifest.json";
+import { stripTags } from "../../../lib/plain";
 
 // why: images-api.nasa.gov needs no key; /search lists items, /asset/{id} lists the files of one item (media and its .srt captions, which /captions/{id} only redirects to)
 const API = "https://images-api.nasa.gov";
@@ -27,14 +28,8 @@ export function plain(s: string): string {
       }
       return ENTITIES[e.toLowerCase()] ?? m;
     });
-  // why: strip tags until the text stops changing ("<scr<b>ipt>" must not leave a tag behind), after the entities are decoded (&lt;script&gt; must not become one), then drop any lone angle bracket
-  let text = decoded;
-  for (let prev = ""; prev !== text; ) {
-    prev = text;
-    text = text.replace(/<[^<>]*>/g, "");
-  }
-  return text
-    .replace(/[<>]/g, "")
+  // why: strip real tags until the text stops changing ("<scr<b>ipt>" must not leave a tag behind), after the entities are decoded (&lt;script&gt; must not become one); "I <3 cats" is kept
+  return stripTags(decoded)
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();

@@ -1,4 +1,5 @@
 import manifest from "../manifest.json";
+import { stripTags } from "../../../lib/plain";
 
 // why: the scrape API pages with a cursor and filters server side; /metadata gives the file list that the scrape fields do not
 const SITE = "https://archive.org";
@@ -301,14 +302,9 @@ export function ocrHtml(text: string): string {
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 function plain(s: string): string {
-  // why: one pass of the tag regex can leave a tag behind ("<scr<script>ipt>"), so strip until the text stops changing, then drop lone angle brackets
-  let text = s.replace(/\r\n?/g, "\n").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n\n");
-  for (let prev = ""; prev !== text; ) {
-    prev = text;
-    text = text.replace(/<[^<>]*>/g, "");
-  }
+  // why: one pass of the tag regex can leave a tag behind ("<scr<script>ipt>"), so strip until the text stops changing; lone '<' and '>' stay
+  const text = stripTags(s.replace(/\r\n?/g, "\n").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n\n"));
   return text
-    .replace(/[<>]/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
       if (e[0] === "#") {
         const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);

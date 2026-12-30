@@ -11,7 +11,7 @@ const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url),
 
 const K = "http://komga.test:25600";
 const CAT = K + "/opds/v1.2/catalog";
-const UA = "tyba-official-extensions/1.1.0 (opds)";
+const UA = "tyba-official-extensions/1.2.0 (opds)";
 const BASIC = "Basic " + Buffer.from("reader:s3cret").toString("base64");
 const SETTINGS = { server: CAT, username: "reader", password: "s3cret" };
 
@@ -230,12 +230,12 @@ test("titles and authors are decoded once and keep text that looks like a tag; d
   assert.equal(e.description, "x bold\ny");
 });
 
-test("plain strips nested tags until none is left, and lone brackets", () => {
-  assert.equal(lib.plain("<scr<script>ipt>"), "ipt");
-  assert.ok(!/[<>]|<script/i.test(lib.plain("<scr<script>ipt>alert(1)</scr</script>ipt>")));
-  assert.equal(lib.plain("&lt;scr&lt;script&gt;ipt&gt;x"), "iptx");
-  assert.equal(lib.plain("a < b > c"), "a c");
-  assert.equal(lib.plain("I <3 cats"), "I 3 cats");
+test("plain strips nested tags until none is left, and keeps text like I <3 cats", () => {
+  assert.equal(lib.plain("<scr<script>ipt>"), "");
+  assert.ok(!/<script/i.test(lib.plain("<scr<script>ipt>alert(1)</scr</script>ipt>")));
+  assert.equal(lib.plain("&lt;scr&lt;script&gt;ipt&gt;x"), "x");
+  assert.equal(lib.plain("a < b > c"), "a < b > c");
+  assert.equal(lib.plain("I <3 cats"), "I <3 cats");
   assert.equal(lib.plain("<p>one</p><p>two</p>"), "one\ntwo");
 });
 

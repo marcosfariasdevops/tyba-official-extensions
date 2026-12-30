@@ -263,8 +263,9 @@ test("an artist's biography loses its markup, and a server without getArtistInfo
 test("nested markup in a biography leaves no tag behind", async () => {
   const { x } = run({ answers: { getArtistInfo2: { status: "ok", artistInfo2: { biography: "<scr<script>ipt>alert(1)</scr</script>ipt> a < b" } } } });
   const d = (await x.creator(id(ID.artist))).description;
-  assert.ok(!/[<>]/.test(d), d);
+  assert.ok(!/<script/i.test(d), d);
   assert.match(d, /alert\(1\)/);
+  assert.match(d, /a < b/);
 });
 
 test("streams: the original file first, an mp3 fallback second", async () => {
