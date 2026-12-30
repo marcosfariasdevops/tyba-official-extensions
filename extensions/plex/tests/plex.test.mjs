@@ -111,7 +111,7 @@ test("feed: movies, shows as series cards, albums for a music library", async ()
   const { ext, calls } = run(direct);
   const movies = await ext.feed(null, "lib:1");
   assert.equal(movies.items[0].type, "video");
-  assert.equal(movies.items[0].kind, undefined);
+  assert.equal(movies.items[0].kind, "work");
   assert.equal(movies.items[0].id, "192.168.1.10:32400/1");
   assert.equal(movies.items[0].durationSeconds, 10);
   assert.match(movies.items[0].thumbnail, /^http:\/\/192\.168\.1\.10:32400\/photo\/:\/transcode\?.*url=%2Flibrary%2Fmetadata%2F1%2Fthumb%2F\d+&X-Plex-Token=FAKE-USER-TOKEN$/);
@@ -140,6 +140,7 @@ test("feed: continue watching lists episodes with their series", async () => {
   const { ext } = run(direct);
   const p = await ext.feed(null, "continue");
   assert.equal(p.items[0].title, "Episode 1");
+  assert.equal(p.items[0].kind, undefined);
   assert.equal(p.items[0].entry.seriesId, "192.168.1.10:32400/2");
   assert.equal(p.items[0].entry.sectionId, "3");
   assert.equal(p.items[0].entry.number, 1);
@@ -159,7 +160,7 @@ test("search: movies, shows, albums, episodes and tracks from the hubs", async (
   assert.deepEqual(p.items.map((i) => [i.type, i.kind ?? "media", i.title]), [
     ["video", "series", "Test Drive (2019)"],
     ["music", "series", "Test Album"],
-    ["video", "media", "VPT uat 2"],
+    ["video", "work", "VPT uat 2"],
   ]);
   assert.ok(calls[0].url.includes("/hubs/search?query=test&limit=30"));
   assert.equal(p.nextCursor, null);
@@ -195,8 +196,22 @@ test("detail: a movie's item and summary; a bad id throws", async () => {
   const d = await ext.detail("192.168.1.10:32400/1");
   assert.equal(d.item.title, "VPT uat 2");
   assert.equal(d.item.type, "video");
+  assert.equal(d.item.kind, "work");
+  assert.equal(d.year, null);
+  assert.deepEqual(d.genres, []);
   await assert.rejects(ext.detail("nohost"), /bad id/);
   await assert.rejects(ext.detail("10.0.0.1:32400/1"), /server not configured/);
+});
+
+test("detail: a movie sends year and genres when Plex has them", async () => {
+  const movie = JSON.parse(fx("movie"));
+  movie.MediaContainer.Metadata[0].year = 2020;
+  movie.MediaContainer.Metadata[0].Genre = [{ tag: "Documentary" }, { tag: "Short" }];
+  const { ext } = run(direct, { answer: (u) => (new URL(u).pathname === "/library/metadata/1" ? { status: 200, headers: {}, body: JSON.stringify(movie) } : null) });
+  const d = await ext.detail("192.168.1.10:32400/1");
+  assert.equal(d.item.kind, "work");
+  assert.equal(d.year, 2020);
+  assert.deepEqual(d.genres, ["Documentary", "Short"]);
 });
 
 test("streams: a movie gives direct play, HLS and the sidecar subtitle", async () => {

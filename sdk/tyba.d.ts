@@ -40,7 +40,7 @@ declare global {
     membersOnly?: boolean;
     /** A short-form vertical video (API 1.19.0); hosts can hide these. */
     short?: boolean;
-    /** API 1.24.0: "series" makes this a series card; its id then goes to series(id). */
+    /** API 1.24.0: "series" makes this a series card; its id then goes to series(id). API 2.8.0: "work" is a whole work in one item, such as a film; its id still goes to detail(id) and streams(id). */
     kind?: ItemKind;
     /** API 1.25.0 (API 1.24.0 called it `episode`): set when this item is one entry of a series. */
     entry?: EntryRef | null;
@@ -67,8 +67,8 @@ declare global {
   }
   /** API 1.28.0: the four levels most catalogues use, least adult first. */
   type ContentRating = "safe" | "suggestive" | "erotica" | "pornographic";
-  /** API 1.24.0: what a card stands for; an unknown kind reads as "media". */
-  type ItemKind = "media" | "series";
+  /** API 1.24.0: what a card stands for; an unknown kind reads as "media". API 2.8.0: "work" is a whole work, such as a film. */
+  type ItemKind = "media" | "series" | "work";
   /** API 1.25.0 (API 1.24.0 called it EpisodeRef): where an entry sits. seriesId goes to series(), sectionId to section(); number is decimal for specials (12.5). */
   interface EntryRef { seriesId: string; seriesTitle: string; sectionId?: string | null; section?: number | null; number?: number | null }
   /** API 1.25.0 (API 1.24.0 called it Season): one section of a Series, a season, volume, arc or part; id goes to section(seriesId, id, cursor). */
@@ -171,6 +171,10 @@ declare global {
     originalDescription?: string | null;
     /** API 2.1.0: the tags localizedText can translate into, in the source's order. */
     textLanguages?: string[];
+    /** API 2.8.0: the year a work (kind "work") came out. */
+    year?: number | null;
+    /** API 2.8.0: the names of a work's genres. */
+    genres?: string[];
   }
   /** API 1.35.0: what progress(itemId) returns, where the source last saw the listening of an audiobook. partId is a Part.id; updatedAtMillis is the source's own write time of this progress and must change whenever the progress does; finishedPartIds are the chapters heard to the end. */
   interface ListeningProgress { partId?: string | null; positionSeconds?: number; updatedAtMillis?: number; finishedPartIds?: string[] }
