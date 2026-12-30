@@ -10,7 +10,7 @@ harness=${TYBA_HARNESS:-$main/../tyba/harness/build/install/tyba-harness/bin/tyb
 api=${TYBA_API:-$main/../tyba/extension-api/src/commonMain/kotlin/Api.kt}
 node scripts/check-api.mjs "$api"
 npx tsc
-node --test "extensions/*/tests/*.test.mjs" "templates/*/tests/*.test.mjs"
+node --test "lib/*.test.mjs" "extensions/*/tests/*.test.mjs" "templates/*/tests/*.test.mjs"
 sh scripts/build.sh
 # why: jellyfin and plex send a device id made at random on first run and kept in store; replay starts with an empty store, so it cannot match their requests and their node tests cover them instead
 set --

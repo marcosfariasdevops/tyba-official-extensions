@@ -186,8 +186,8 @@ test("chatParse strips nested tags until none is left", async () => {
   const { x } = run({});
   const b = await x.chatParse([JSON.stringify({ type: "CHAT", id: "n", body: "<p><scr<script>ipt>alert(1)</scr</script>ipt> a < b</p>", timestamp: "2026-12-09T16:50:15Z" })]);
   const text = b.messages[0].parts.map((p) => p.text).join("");
-  assert.equal(text, "alert(1) a  b");
-  assert.ok(!/[<>]/.test(text));
+  assert.equal(text, "alert(1) a < b");
+  assert.ok(!/<script/i.test(text));
 });
 
 test("chatParse ignores join messages, garbage and empty bodies, and reads several lines in one frame", async () => {

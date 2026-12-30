@@ -1,5 +1,6 @@
 import manifest from "../manifest.json";
 import { md5 } from "./md5";
+import { stripTags } from "../../../lib/plain";
 
 const PAGE = 30;
 const TRACKS = "tracks";
@@ -254,16 +255,6 @@ async function section(seriesId: string, sectionId: string): Promise<Page<Item>>
   return { items: songs(a?.song).map((s) => toSong(c, { ...s, albumId: s.albumId ?? a?.id, album: s.album ?? a?.name }, true)), nextCursor: null };
 }
 
-// why: one pass can leave a tag behind ("<scr<b>ipt>"), so strip until the text stops changing, then drop any lone angle bracket
-function stripTags(t: string): string {
-  let prev: string;
-  do {
-    prev = t;
-    t = t.replace(/<[^<>]*>/g, "");
-  } while (t !== prev);
-  return t.replace(/[<>]/g, "").trim();
-}
-
 async function creator(id: string): Promise<Creator> {
   const c = config();
   const raw = rawId(c, id);
@@ -272,7 +263,7 @@ async function creator(id: string): Promise<Creator> {
   let bio: string | null = null;
   try {
     // why: the biography comes from the server's own lookup and is optional; servers without it answer with an error
-    bio = stripTags((await call(c, "getArtistInfo2", { id: raw })).artistInfo2?.biography ?? "") || null;
+    bio = stripTags((await call(c, "getArtistInfo2", { id: raw })).artistInfo2?.biography ?? "").trim() || null;
   } catch {
     bio = null;
   }
