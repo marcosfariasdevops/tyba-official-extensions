@@ -1,0 +1,35 @@
+{
+  "id": "audiobookshelf",
+  "name": "Audiobookshelf",
+  "version": "0.1.0",
+  "minApi": "2.0.0",
+  "domains": [],
+  "userDomains": true,
+  "types": [
+    "audiobook",
+    "podcast"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail",
+    "streams",
+    "progress"
+  ],
+  "audience": "general",
+  "settings": [
+    {
+      "key": "server",
+      "type": "server",
+      "title": "Server address",
+      "hint": "http://192.168.1.10:13378"
+    },
+    {
+      "key": "token",
+      "type": "secret",
+      "title": "API token",
+      "hint": "A user API token, or the access token from a login. Audiobookshelf 3 names the login token accessToken."
+    }
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABrUlEQVR4nO2boU7FMBSG+wYIBBKBpGICgSDNBNwgSCgKRVJJeAMkONQ8SB7h2ptcBP5a3FXohScoabImZIysWdj+s56z5Pf//63t6boepRIebWypja20sWttbK2N9URVNx6D1zIlW19wp43dEgg2VMG7GxK80MZuCAT4L4UsRWp4S3yYD1XIZFPCo42OrW4IzbDP8c13jYTf0yGzOd+nTTu8I2BqarmfAOZc6oZqG8OXBMygVKpm14Q2glKlmq0j2ghKa8Wk9P2lWhEwAZUAQBtASwCgDaA1OoDl84E/uzyHB4UB+Hrf8Z+rXf94fwQPCwMQ9fa676+uT+GhYQCiqocCHhwKIOhjuedvXMkXQNTL06E/XlzwBRAXybvbE74AohAlkxQARMkkB2DqkkkWwFQlkzyAsUvmLACMWTJnBWCMkikA5gSA7RRgvQiyLYNsN0Kst8JsP4ZYfw6zPRBhfSTG9lCU7bE46x8j7H+NUZcAQBtASwCgDaAl1+TkoqRclWV+WZr9dXlpmJCWGWmakra5Dgg5joT+xsnWdMhpTUhvnW2B4Nk83QEi2/b5b/9wyAZLEjtuAAAAAElFTkSuQmCC"
+}
