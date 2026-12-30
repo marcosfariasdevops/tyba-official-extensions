@@ -1,4 +1,4 @@
-// shortcut: hand-written mirror of tyba :extension-api 2.7.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
+// shortcut: hand-written mirror of tyba :extension-api 2.8.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
 // How to read it: "API x.y.z" says when the host added a field or call. A 2.x host refuses a manifest whose minApi is 1.x, so every manifest says "minApi": "2.0.0" (or newer) and has an "audience"; within 2.x a field the host does not know is ignored.
 // Every call of an extension is optional; the manifest's capabilities and minApi say which ones the host may ask for (docs/writing-an-extension.md).
 
