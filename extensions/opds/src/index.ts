@@ -1,4 +1,5 @@
 import manifest from "../manifest.json";
+import { stripTags } from "../../../lib/plain";
 
 // why: one extension for every OPDS server (Calibre-Web, Calibre, Komga, Kavita, Stump). The catalog is the user's own, so the address is a setting,
 // and credentials are only ever sent to that address: a link in a feed that points to another host is refused, never followed
@@ -30,12 +31,8 @@ export function plain(raw: string): string {
   let s = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, (_, t: string) => t);
   for (let i = 0; i < 2; i++) {
     s = decode(s).replace(/<br\s*\/?>|<\/p>|<\/div>/gi, "\n");
-    // why: stripping once can leave a tag behind ("<scr<script>ipt>"), so strip until nothing changes, then drop any lone bracket
-    for (let prev = ""; prev !== s; ) {
-      prev = s;
-      s = s.replace(/<[^>]*>/g, "");
-    }
-    s = s.replace(/[<>]/g, "");
+    // why: stripping once can leave a tag behind ("<scr<script>ipt>"), so strip until nothing changes; lone '<' and '>' stay
+    s = stripTags(s);
   }
   return s.replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }

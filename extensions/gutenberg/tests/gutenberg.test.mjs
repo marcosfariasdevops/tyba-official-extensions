@@ -1,5 +1,5 @@
 // Runs the bundled extension against OPDS feeds shaped after Project Gutenberg's own template (autocat3 templates/results.opds).
-// shortcut: hand-written fixtures because gutenberg.org was down for maintenance on 2026-11-30; replace them with harness recordings (tests/*.json)
+// Live search, feed and detail recordings sit beside these tests (recorded 2026-12-30).
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -11,9 +11,10 @@ const lib = await import(`data:text/javascript,${encodeURIComponent((await build
 const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
 
 /** Answers http from a URL -> [status, body] table; anything else is a 404 and is listed in `missed`. */
-function run(table = {}) {
+function run(table = {}, langs) {
   const log = [];
   const missed = [];
+  globalThis.readingLanguages = langs;
   globalThis.http = {
     get: (url, o) => globalThis.http.fetch(url, o),
     fetch: async (url, o = {}) => {
@@ -33,7 +34,7 @@ test("search lists only the book entries, as books with mirror covers, and pages
   const { x, log, missed } = run({ [SEARCH]: [200, fixture("search.opds")] });
   const page = await x.search(" jane austen ", null);
   assert.deepEqual(missed, []);
-  assert.match(log[0].headers["user-agent"], /^tyba-official-extensions\/1\.1\.0 \(gutenberg\)$/);
+  assert.match(log[0].headers["user-agent"], /^tyba-official-extensions\/1\.2\.0 \(gutenberg\)$/);
   assert.deepEqual(page.items, [
     { id: "1342", type: "book", title: "Pride and Prejudice", url: "https://www.gutenberg.org/ebooks/1342", thumbnail: "https://gutenberg.pglaf.org/cache/epub/1342/pg1342.cover.medium.jpg", creator: { id: "Jane Austen", name: "Jane Austen" } },
     { id: "17797", type: "book", title: "Orgueil et Prévention (French)", url: "https://www.gutenberg.org/ebooks/17797", thumbnail: "https://gutenberg.pglaf.org/cache/epub/17797/pg17797.cover.medium.jpg", creator: { id: "Jane Austen & others", name: "Jane Austen & others" } },
@@ -58,6 +59,24 @@ test("feeds are Popular and Latest, sorted by downloads and release date", async
   await x.feed(null, "popular");
   await x.feed(null, "latest");
   await x.feed(null, null);
+  assert.deepEqual(missed, []);
+});
+
+test("a reading language adds Popular and Latest feeds filtered with l.<code>", async () => {
+  const pop = "https://www.gutenberg.org/ebooks/search.opds/?query=l.pt&sort_order=downloads";
+  const latest = "https://www.gutenberg.org/ebooks/search.opds/?query=l.pt&sort_order=release_date";
+  const { x, missed } = run({ [pop]: [200, fixture("search.opds")], [latest]: [200, fixture("search.opds")] }, ["pt-BR"]);
+  assert.deepEqual((await x.feeds()).map((f) => f.id), ["popular", "latest", "popular:pt", "latest:pt"]);
+  assert.equal((await x.feeds()).find((f) => f.id === "popular:pt").title, "Popular (Portuguese)");
+  await x.feed(null, "popular:pt");
+  await x.feed(null, "latest:pt");
+  assert.deepEqual(missed, []);
+});
+
+test("search with one reading language prepends l.<code>", async () => {
+  const url = "https://www.gutenberg.org/ebooks/search.opds/?query=l.pt%20Dom";
+  const { x, missed } = run({ [url]: [200, fixture("search.opds")] }, ["pt"]);
+  await x.search("Dom", null);
   assert.deepEqual(missed, []);
 });
 
@@ -92,7 +111,7 @@ test("detail refuses a bad id before any request and says when the book or the s
 
 test("book hands the host the EPUB 3 with images on the PGLAF mirror, without a request", async () => {
   const { x, log } = run();
-  assert.deepEqual(await x.book("1342"), { epub: "https://gutenberg.pglaf.org/cache/epub/1342/pg1342-images-3.epub", headers: { "user-agent": "tyba-official-extensions/1.1.0 (gutenberg)" } });
+  assert.deepEqual(await x.book("1342"), { epub: "https://gutenberg.pglaf.org/cache/epub/1342/pg1342-images-3.epub", headers: { "user-agent": "tyba-official-extensions/1.2.0 (gutenberg)" } });
   assert.equal(log.length, 0);
   await assert.rejects(x.book("1342/../1"), /bad book id/);
 });

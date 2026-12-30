@@ -14,7 +14,9 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Project Gutenberg](docs/extensions/gutenberg.md) | Books | Search, Popular and Latest feeds, EPUBs from the PGLAF mirror | 2.0.0 |
 | [Standard Ebooks](docs/extensions/standard-ebooks.md) | Books | New Releases feed; search and the full catalog with a Patrons Circle email | 2.0.0 |
 | [Wikisource](docs/extensions/wikisource.md) | Books | Search in your reading languages, EPUBs from WS Export | 2.0.0 |
-| [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audiobooks, music | Open texts with an EPUB, Prelinger films, LibriVox audiobooks and licence-filtered Old Time Radio: search (books), Popular and Recently added feeds per collection, each feed with its own type | 2.0.0 |
+| [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audiobooks, music | Open texts, Prelinger films, LibriVox, Old Time Radio and Netlabels as separate sources, each searchable, with higher-quality MP3s when listed | 2.0.0 |
+| [LibriVox](docs/extensions/librivox.md) | Audiobooks | Public-domain audiobooks from LibriVox's catalog: search, Latest feed, chapters as parts, narrators; files on archive.org | 2.0.0 |
+| [Audiobookshelf](docs/extensions/audiobookshelf.md) | Audiobooks, podcasts | Your own Audiobookshelf server: libraries, search, chapters, podcast episodes, progress sync | 2.0.0 |
 | [Pepper&Carrot](docs/extensions/pepper-carrot.md) | Comics | The CC BY webcomic by David Revoy: episodes as pages, translations in your reading languages | 2.0.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 2.0.0 |
 | [OPDS catalog](docs/extensions/opds.md) | Books, comics | Your own OPDS catalog (Calibre-Web, Calibre, Komga, Kavita, Stump): feeds, search, EPUBs, comics page by page | 2.0.0 |
@@ -23,9 +25,9 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [PeerTube](docs/extensions/peertube.md) | Video, live | One PeerTube instance you enter: CC BY, CC BY-SA and public-domain videos only, search, feeds, channels, HLS | 2.0.0 |
 | [Podcast feeds](docs/extensions/rss.md) | Podcasts | Feeds you add by address: episodes as audio or video, chapters and transcripts where the feed has them | 2.0.0 |
 | [Owncast](docs/extensions/owncast.md) | Live | Your own Owncast server, or a streamer's that publishes openly: its live stream (HLS) and chat; nsfw servers are not served | 2.0.0 |
-| [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 2.0.0 |
+| [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, next up, playlists, search, playback | 2.0.0 |
 | [OpenSubsonic](docs/extensions/opensubsonic.md) | Music | Your own Navidrome, gonic, Ampache or LMS: newest, recent, random and starred albums, search, artists, playback | 2.0.0 |
-| [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, search, playback | 2.0.0 |
+| [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, next up, playlists, search, playback | 2.0.0 |
 
 Each extension's page says what it serves, how it filters and why it belongs here. [`STATE.md`](STATE.md) lists what works today and what is missing.
 

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
-const UA = "tyba-official-extensions/1.2.0 (open-library)";
+const UA = "tyba-official-extensions/1.3.0 (open-library)";
 
 const FIELDS = "key,title,author_name,cover_i,first_publish_year,language,ebook_access,editions,editions.key,editions.title,editions.language,editions.ebook_access,editions.cover_i,editions.ia";
 const url = (q, extra = "") => `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&fields=${FIELDS}&limit=20${extra}`;
@@ -129,7 +129,7 @@ test("detail merges the edition and its search record, and refuses a non-public 
   assert.equal(bad.log.length, 0);
 });
 
-test("book returns the archive.org EPUB download; no EPUB, a restricted scan and a missing scan throw", async () => {
+test("book returns the archive.org EPUB download; no EPUB falls back to cleaned OCR; a restricted scan and a missing scan throw", async () => {
   const ED = "https://openlibrary.org/books/OL20510238M.json";
   const { x, log } = run({ [ED]: [200, fixture("edition.json")], "https://archive.org/metadata/frankensteinorm00shelgoog": [200, fixture("ia-metadata.json")] });
   assert.deepEqual(await x.book("OL20510238M"), { epub: "https://archive.org/download/frankensteinorm00shelgoog/frankensteinorm00shelgoog.epub", headers: { "user-agent": UA } });
@@ -138,7 +138,18 @@ test("book returns the archive.org EPUB download; no EPUB, a restricted scan and
   const alice = JSON.parse(fixture("edition.json"));
   alice.ocaid = "aliceinwonderla00carrgoog";
   const noEpub = run({ [ED]: [200, JSON.stringify(alice)], "https://archive.org/metadata/aliceinwonderla00carrgoog": [200, fixture("ia-metadata-noepub.json")] });
-  await assert.rejects(noEpub.x.book("OL20510238M"), /has no EPUB/);
+  await assert.rejects(noEpub.x.book("OL20510238M"), /no EPUB or readable text/);
+
+  const withText = JSON.parse(fixture("ia-metadata-noepub.json"));
+  withText.files.push({ name: "aliceinwonderla00carrgoog_djvu.txt", format: "DjVuTXT", private: "false" });
+  const ocr = run({
+    [ED]: [200, JSON.stringify(alice)],
+    "https://archive.org/metadata/aliceinwonderla00carrgoog": [200, JSON.stringify(withText)],
+    "https://archive.org/download/aliceinwonderla00carrgoog/aliceinwonderla00carrgoog_djvu.txt": [200, "Alice was beginning to get very tired.\n"],
+  });
+  const book = await ocr.x.book("OL20510238M");
+  assert.equal(book.html, "<p>Alice was beginning to get very tired.</p>");
+  assert.equal(book.baseUrl, "https://archive.org/details/aliceinwonderla00carrgoog");
 
   const restricted = JSON.parse(fixture("ia-metadata.json"));
   restricted.metadata["access-restricted-item"] = "true";

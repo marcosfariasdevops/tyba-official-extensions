@@ -1,7 +1,7 @@
 {
   "id": "internet-archive",
   "name": "Internet Archive",
-  "version": "1.5.0",
+  "version": "1.8.0",
   "minApi": "2.0.0",
   "domains": [
     "archive.org"
@@ -19,5 +19,12 @@
     "streams"
   ],
   "audience": "general",
+  "sources": [
+    { "id": "books", "name": "Books", "types": ["book"] },
+    { "id": "films", "name": "Films", "types": ["video"] },
+    { "id": "librivox", "name": "LibriVox", "types": ["audiobook"] },
+    { "id": "otr", "name": "Old Time Radio", "types": ["music"] },
+    { "id": "netlabels", "name": "Netlabels", "types": ["music"] }
+  ],
   "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABrUlEQVR4nO2bsUrEQBRFB7ERCxELQUTk9kJaG0lhZ+G2YpPO2g+wsrFb9gf2A/wEm7W0ELa03MIPCH7ByEAGJEYSgsl9mfcCt7/3ZGbeZDLPuQ4PgBzAHMAKQAnAC1VZeQxe8y7Z2oIXADYCgvVV8F70CZ4BWAsI8F8KWbKu4WfCh3lfhUyzLuHZRodWM4Rq2Kf45ptGwu/pkNicb9O6Hr4QYGpsFT8BTLnU9dUmhs8FmGEpd9WuiW2Epbmrto5sIyytnJLS95dKJ8AEVQaAbYAtA8A2wNbgAF6Wu/7i/IQelAbAfzj/9b7lH+8P6GFpAKLennf81eUxPTQNQNTiYZ8enAog6PN1299cH+kFELV82vPZ2aleAHGRvLs91AsgilEyRQFglExxAMYumWIBjFUyxQMYumROAsCQJXNSAIYomQZgSgDUTgHVi6DaMqh2I6R6K6z2Y0j157DaAxHVR2JqD0XVHour/jGi/teYdBkAtgG2DADbAFt2Tc4uStpVWeWXpdVfl7eGCWuZsaYpa5trgJDiSGhvnKxNh5TWhO6tszUQOpunG0Ak2z7/DWO/L1JFZ0AnAAAAAElFTkSuQmCC"
 }

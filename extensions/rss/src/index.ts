@@ -1,4 +1,5 @@
 import manifest from "../manifest.json";
+import { stripTags } from "../../../lib/plain";
 
 const PAGE = 30;
 const USER_AGENT = `tyba-official-extensions/${manifest.version} (rss)`;
@@ -96,12 +97,8 @@ function description(n: XNode): string {
 function plain(s: string, markup: boolean): string {
   if (!markup) return tidy(s);
   let t = s.replace(/<(?:br|\/p|\/div|\/li|\/h\d)\b[^>]*>/gi, "\n").replace(/<li\b[^>]*>/gi, "- ");
-  // why: one pass leaves a tag that the removal itself assembles ("<scr<b>ipt>"); strip until the text stops changing, then drop any lone angle bracket
-  for (let prev = ""; prev !== t; ) {
-    prev = t;
-    t = t.replace(/<[^>]*>/g, "");
-  }
-  return tidy(decode(t.replace(/[<>]/g, "")));
+  // why: one pass leaves a tag that the removal itself assembles ("<scr<b>ipt>"); strip until the text stops changing; lone '<' and '>' stay
+  return tidy(decode(stripTags(t)));
 }
 
 // itunes:duration is seconds, MM:SS or HH:MM:SS

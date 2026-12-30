@@ -27,6 +27,10 @@ function run(names, { cfg = { server: SERVER, username: "tyba", password: "secre
       log.push({ method, url, headers: o.headers, body: o.body });
       const hit = table.get(`${method} ${url}`);
       if (!hit) {
+        // why: Next up, playlists and similar are new; older recordings do not hold them, and an empty list is a valid server answer
+        if (/\/Shows\/NextUp|includeItemTypes=Playlist|\/Similar\?|\/Playlists\//.test(url)) {
+          return { url, status: 200, headers: {}, body: JSON.stringify({ Items: [], TotalRecordCount: 0 }) };
+        }
         missed.push(`${method} ${url}`);
         return { url, status: 404, headers: {}, body: "" };
       }
@@ -46,7 +50,7 @@ test("signs in once with the MediaBrowser header, keeps only token and user id, 
   assert.equal(logins.length, 1);
   assert.equal(logins[0].method, "POST");
   assert.deepEqual(JSON.parse(logins[0].body), { Username: "tyba", Pw: "secret-pw" });
-  assert.equal(logins[0].headers.Authorization, 'MediaBrowser Client="tyba", Device="tyba", DeviceId="' + data.get("deviceId") + '", Version="1.2.0"');
+  assert.equal(logins[0].headers.Authorization, 'MediaBrowser Client="tyba", Device="tyba", DeviceId="' + data.get("deviceId") + '", Version="1.3.0"');
   assert.match(data.get("deviceId"), /^[0-9a-f]{32}$/);
   const saved = data.get(`auth:${SERVER}|tyba`);
   assert.deepEqual(JSON.parse(saved), { token: "TESTTOKEN", userId: "a2e87b79f1a6428bb1c376ed4e0d04a6" });
@@ -266,6 +270,35 @@ test("resolveUrl: the server's own web links name an item or a series", async ()
 
 test("resolveUrl: without settings a link is not this source's rather than an error", async () => {
   assert.equal(await run([], { cfg: {} }).x.resolveUrl(`${SERVER}/web/#/details?id=${raw(ids.movie)}`), null);
+});
+
+test("feeds: Next up and Playlists appear when the server has them", async () => {
+  const saved = { deviceId: "d", [`auth:${SERVER}|tyba`]: JSON.stringify({ token: "TESTTOKEN", userId: "a2e87b79f1a6428bb1c376ed4e0d04a6" }) };
+  const { x } = run(["feeds"], { saved });
+  const inner = globalThis.http.fetch;
+  globalThis.http.fetch = async (url, o = {}) => {
+    if (url.includes("/Shows/NextUp") || url.includes("includeItemTypes=Playlist")) {
+      return { url, status: 200, headers: {}, body: JSON.stringify({ Items: [{ Id: "p", Name: "x", Type: "Episode" }], TotalRecordCount: 1 }) };
+    }
+    return inner(url, o);
+  };
+  const sections = await x.feeds();
+  assert.deepEqual(sections.map((s) => s.title).slice(0, 3), ["Continue watching", "Next up", "Playlists"]);
+});
+
+test("detail: similar titles become related", async () => {
+  const saved = { deviceId: "d", [`auth:${SERVER}|tyba`]: JSON.stringify({ token: "TESTTOKEN", userId: "a2e87b79f1a6428bb1c376ed4e0d04a6" }) };
+  const { x } = run(["detail"], { saved });
+  const inner = globalThis.http.fetch;
+  globalThis.http.fetch = async (url, o = {}) => {
+    if (url.includes("/Similar?")) {
+      return { url, status: 200, headers: {}, body: JSON.stringify({ Items: [{ Id: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", Name: "Other film", Type: "Movie" }], TotalRecordCount: 1 }) };
+    }
+    return inner(url, o);
+  };
+  const d = await x.detail(ids.movie);
+  assert.equal(d.related[0].title, "Other film");
+  assert.equal(d.related[0].kind, "work");
 });
 
 test("an id from another server is refused", async () => {

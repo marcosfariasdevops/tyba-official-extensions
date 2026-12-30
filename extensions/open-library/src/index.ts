@@ -1,4 +1,5 @@
 import manifest from "../manifest.json";
+import { ocrHtml } from "../../../lib/ocr";
 
 const OL = "https://openlibrary.org";
 const IA = "https://archive.org";
@@ -53,6 +54,20 @@ async function get<T>(url: string): Promise<T> {
   if (r.status === 404) throw new Error("Open Library: not found");
   if (r.status !== 200) throw new Error(`Open Library: HTTP ${r.status}`);
   return JSON.parse(r.body) as T;
+}
+
+async function getText(url: string): Promise<string> {
+  const until = Number(store.get(BACKOFF));
+  if (Number.isFinite(until) && until > Date.now()) throw new Error(`Open Library asks to wait; try again in ${Math.ceil((until - Date.now()) / 1000)} s`);
+  const r = await http.get(url, { headers: { "user-agent": UA, accept: "text/plain" } });
+  if (r.status === 429 || r.status === 503) {
+    const header = Object.entries(r.headers ?? {}).find(([k]) => k.toLowerCase() === "retry-after")?.[1];
+    const secs = Math.min(Math.max(Number.parseInt(header ?? "", 10) || 60, 1), 3600);
+    store.set(BACKOFF, String(Date.now() + secs * 1000));
+    throw new Error(`Open Library asks to wait; try again in ${secs} s`);
+  }
+  if (r.status !== 200) throw new Error(`Open Library: HTTP ${r.status}`);
+  return r.body;
 }
 
 const EDITION_KEY = /^\/books\/(OL\d{1,10}M)$/;
@@ -160,10 +175,18 @@ const extension: Extension = {
     if (!ocaid || !OCAID.test(ocaid)) throw new Error(NO_SCAN);
     const meta = await get<{ metadata?: Record<string, unknown>; files?: { name?: string; format?: string; private?: string }[] }>(`${IA}/metadata/${ocaid}`);
     if (meta.metadata?.["access-restricted-item"] === "true") throw new Error("Open Library: the scan of this edition is restricted");
-    const epubs = (meta.files ?? []).filter((f) => f.format === "EPUB" && f.private !== "true" && f.name);
+    const files = meta.files ?? [];
+    const headers = { "user-agent": UA };
+    const epubs = files.filter((f) => f.format === "EPUB" && f.private !== "true" && f.name);
     const file = epubs.find((f) => f.name === `${ocaid}.epub`) ?? epubs[0];
-    if (!file?.name) throw new Error("Open Library: the scan of this edition has no EPUB");
-    return { epub: `${IA}/download/${ocaid}/${file.name.split("/").map(encodeURIComponent).join("/")}`, headers: { "user-agent": UA } };
+    if (file?.name) return { epub: `${IA}/download/${ocaid}/${file.name.split("/").map(encodeURIComponent).join("/")}`, headers };
+    // why: some public scans have no EPUB; reuse the Internet Archive cleaned OCR reader
+    const text = files.find((f) => f.format === "DjVuTXT" && f.private !== "true" && f.name);
+    if (text?.name) {
+      const html = ocrHtml(await getText(`${IA}/download/${ocaid}/${text.name.split("/").map(encodeURIComponent).join("/")}`));
+      if (html) return { html, baseUrl: `${IA}/details/${ocaid}`, headers };
+    }
+    throw new Error("Open Library: the scan of this edition has no EPUB or readable text");
   },
   async resolveUrl(url) {
     const edition = /^https?:\/\/(?:www\.)?openlibrary\.org\/books\/(OL\d{1,10}M)/i.exec(url.trim())?.[1];

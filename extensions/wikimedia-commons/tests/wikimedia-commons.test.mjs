@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8"));
-const UA = "tyba-official-extensions/1.1.0 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
+const UA = "tyba-official-extensions/1.2.0 (wikimedia-commons; +https://github.com/marcosfariasdevops/tyba-official-extensions)";
 
 function run(answer = () => [404, ""]) {
   const log = [];
@@ -218,16 +218,20 @@ test("a description with one block per language keeps the reading language, else
   assert.match((await x.detail("Solar Blast.ogv")).description, /^Un\n/);
 });
 
-test("nested or broken tags in a description leave no tag behind", async () => {
+test("nested or broken tags in a description leave no tag behind, and keep I <3 cats", async () => {
   const p = structuredClone(video[0]);
-  for (const bad of ["<scr<script>ipt>alert(1)</script>", "<<b>script>x", "a < b <i"]) {
+  for (const bad of ["<scr<script>ipt>alert(1)</script>", "<<b>script>x"]) {
     p.videoinfo[0].extmetadata.ImageDescription.value = bad;
     const { x } = run(() => [200, one(p)]);
     const text = (await x.detail("Solar Blast.ogv")).description.split("\n\n")[0];
-    assert.doesNotMatch(text, /[<>]/, bad);
+    assert.doesNotMatch(text, /<\/?[A-Za-z]/, bad);
   }
   p.videoinfo[0].extmetadata.ImageDescription.value = "<scr<script>ipt>alert(1)</script>";
-  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^iptalert\(1\)\n/);
+  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^alert\(1\)\n/);
   p.videoinfo[0].extmetadata.ImageDescription.value = "1 &lt; 2";
   assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^1 < 2\n/);
+  p.videoinfo[0].extmetadata.ImageDescription.value = "I <3 cats";
+  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^I <3 cats\n/);
+  p.videoinfo[0].extmetadata.ImageDescription.value = "a < b <i";
+  assert.match((await run(() => [200, one(p)]).x.detail("Solar Blast.ogv")).description, /^a < b <i\n/);
 });

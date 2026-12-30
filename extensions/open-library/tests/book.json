@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://openlibrary.org/books/OL20510238M.json",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.2.0 (open-library)",
+                    "user-agent": "tyba-official-extensions/1.3.0 (open-library)",
                     "accept": "application/json"
                 }
             },
@@ -34,7 +34,7 @@
             "request": {
                 "url": "https://archive.org/metadata/frankensteinorm00shelgoog",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.2.0 (open-library)",
+                    "user-agent": "tyba-official-extensions/1.3.0 (open-library)",
                     "accept": "application/json"
                 }
             },
@@ -61,7 +61,7 @@
     "output": {
         "epub": "https://archive.org/download/frankensteinorm00shelgoog/frankensteinorm00shelgoog.epub",
         "headers": {
-            "user-agent": "tyba-official-extensions/1.2.0 (open-library)"
+            "user-agent": "tyba-official-extensions/1.3.0 (open-library)"
         }
     },
     "grants": [

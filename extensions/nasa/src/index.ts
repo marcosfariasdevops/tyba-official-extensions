@@ -1,4 +1,5 @@
 import manifest from "../manifest.json";
+import { stripTags } from "../../../lib/plain";
 
 // why: images-api.nasa.gov needs no key; /search lists items, /asset/{id} lists the files of one item (media and its .srt captions, which /captions/{id} only redirects to)
 const API = "https://images-api.nasa.gov";
@@ -27,14 +28,8 @@ export function plain(s: string): string {
       }
       return ENTITIES[e.toLowerCase()] ?? m;
     });
-  // why: strip tags until the text stops changing ("<scr<b>ipt>" must not leave a tag behind), after the entities are decoded (&lt;script&gt; must not become one), then drop any lone angle bracket
-  let text = decoded;
-  for (let prev = ""; prev !== text; ) {
-    prev = text;
-    text = text.replace(/<[^<>]*>/g, "");
-  }
-  return text
-    .replace(/[<>]/g, "")
+  // why: strip real tags until the text stops changing ("<scr<b>ipt>" must not leave a tag behind), after the entities are decoded (&lt;script&gt; must not become one); "I <3 cats" is kept
+  return stripTags(decoded)
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();
@@ -68,6 +63,8 @@ const enc = encodeURIComponent;
 // why: nasa_ids hold spaces and dots ("al worden_fixed"), but never slashes or control characters
 const ID = /^[^/\\?#\x00-\x1f]{1,200}$/;
 const CURSOR = /^[1-9]\d{0,3}$/;
+// why: a feed cursor carries the year the first page chose, so paging across 31 Dec / 1 Jan stays on one list
+const FEED_CURSOR = /^((?:19|20)\d{2}):([1-9]\d{0,3})$/;
 
 function checkId(id: string): string {
   if (!ID.test(id)) throw new Error(`NASA: bad item id ${id}`);
@@ -79,6 +76,18 @@ function checkCursor(cursor: string | null): number {
   if (!CURSOR.test(cursor)) throw new Error("NASA: bad page cursor");
   return Number(cursor);
 }
+
+function checkFeedCursor(cursor: string | null): { year: number | null; page: number } {
+  if (cursor === null) return { year: null, page: 1 };
+  const held = FEED_CURSOR.exec(cursor);
+  if (held) return { year: Number(held[1]), page: Number(held[2]) };
+  // why: a host that still holds a page-only cursor from before the year was stored
+  if (CURSOR.test(cursor)) return { year: null, page: Number(cursor) };
+  throw new Error("NASA: bad page cursor");
+}
+
+const feedCursor = (year: number, page: string | null | undefined): string | null =>
+  page ? `${year}:${page}` : null;
 
 /** Strips characters the search has no use for; throws on an empty result. */
 export function sanitize(query: string): string {
@@ -230,15 +239,18 @@ const extension: Extension = {
     return Object.entries(FEEDS).map(([id, f]) => ({ id, title: f.title, type: f.type }));
   },
   async feed(cursor, section) {
-    const page = checkCursor(cursor);
+    const { year: held, page } = checkFeedCursor(cursor);
     const f = FEEDS[section ?? "videos"] ?? FEEDS.videos;
-    const year = thisYear();
     const of = (y: number) => (p: number) => searchUrl({ year_start: String(y), year_end: String(y) }, p, f.types);
-    // why: early in a year the audio of this year can be missing; then the feed is last year's
+    const stamp = (out: Page<Item>, year: number): Page<Item> => ({ items: out.items, nextCursor: feedCursor(year, out.nextCursor) });
+    if (held !== null) return stamp(await firstShown(of(held), page), held);
+    const year = thisYear();
+    // why: early in a year the audio of this year can be missing; then the feed is last year's, and later pages keep that year
     const probe = await get(of(year)(page));
-    if (probe.collection?.metadata?.total_hits === 0) return firstShown(of(year - 1), page);
+    if (probe.collection?.metadata?.total_hits === 0) return stamp(await firstShown(of(year - 1), page), year - 1);
     const out = listing(probe, page);
-    return out.items.length || !out.nextCursor ? out : firstShown(of(year), Number(out.nextCursor));
+    const shown = out.items.length || !out.nextCursor ? out : await firstShown(of(year), Number(out.nextCursor));
+    return stamp(shown, year);
   },
   async search(query, cursor) {
     const page = checkCursor(cursor);

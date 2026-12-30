@@ -25,6 +25,8 @@ interface PxMeta {
   addedAt?: number;
   Genre?: PxTag[];
   Media?: PxMedia[];
+  Chapter?: { tag?: string; startTimeOffset?: number; endTimeOffset?: number }[];
+  playlistType?: string;
 }
 interface PxContainer { size?: number; totalSize?: number; Metadata?: PxMeta[]; Directory?: { key: string; type: string; title: string }[]; Hub?: { type: string; Metadata?: PxMeta[] }[] }
 interface PxResource { provides?: string; owned?: boolean; accessToken?: string; connections?: { protocol: string; uri: string; local?: boolean; relay?: boolean }[] }
@@ -128,12 +130,12 @@ function image(t: Target, path?: string): string | null {
 }
 
 const isMusic = (m: PxMeta) => m.type === "track" || m.type === "album" || m.type === "artist";
-const isSeries = (m: PxMeta) => m.type === "show" || m.type === "album";
+const isSeries = (m: PxMeta) => m.type === "show" || m.type === "album" || m.type === "playlist";
 
 function item(t: Target, m: PxMeta): Item {
   const out: Item = {
     id: `${t.host}/${m.ratingKey}`,
-    type: isMusic(m) ? "music" : "video",
+    type: isMusic(m) || m.playlistType === "audio" ? "music" : "video",
     title: m.title,
     url: `${t.base}/library/metadata/${m.ratingKey}`,
     thumbnail: image(t, m.thumb),
@@ -161,10 +163,12 @@ function item(t: Target, m: PxMeta): Item {
 const TRACKS = "tracks";
 const BROWSABLE = new Set(["movie", "show", "artist"]);
 const CONTINUE = "continue";
+const NEXT = "next";
+const PLAYLISTS = "playlists";
 const LIB = "lib:";
 
 async function metadata(t: Target, rk: string): Promise<PxMeta> {
-  const m = (await api(t, `/library/metadata/${encodeURIComponent(rk)}`)).Metadata?.[0];
+  const m = (await api(t, `/library/metadata/${encodeURIComponent(rk)}?includeChapters=1`)).Metadata?.[0];
   if (!m) throw new Error(`plex: no item ${rk}`);
   return m;
 }
@@ -179,7 +183,8 @@ globalThis.extension = {
     const t = await target();
     const dirs = (await api(t, "/library/sections")).Directory ?? [];
     // why: a music library lists music, every other one video (FeedSection.type), so Browse files each library under its tab
-    return [{ id: CONTINUE, title: "Continue watching", type: "video" as const }, ...dirs.filter((d) => BROWSABLE.has(d.type)).map((d) => ({ id: LIB + d.key, title: d.title, type: d.type === "artist" ? ("music" as const) : ("video" as const) }))];
+    const head = [{ id: CONTINUE, title: "Continue watching", type: "video" as const }, { id: NEXT, title: "Next up", type: "video" as const }, { id: PLAYLISTS, title: "Playlists" }];
+    return [...head, ...dirs.filter((d) => BROWSABLE.has(d.type)).map((d) => ({ id: LIB + d.key, title: d.title, type: d.type === "artist" ? ("music" as const) : ("video" as const) }))];
   },
 
   async feed(cursor, section) {
@@ -188,6 +193,14 @@ globalThis.extension = {
     if (id === CONTINUE) {
       // why: continueWatching/items is the newer list; onDeck answers on servers that lack it
       const p = await paged(t, "/hubs/continueWatching/items", cursor).catch(() => paged(t, "/library/onDeck", cursor));
+      return { items: p.metas.map((m) => item(t, m)), nextCursor: p.next };
+    }
+    if (id === NEXT) {
+      const p = await paged(t, "/library/onDeck", cursor);
+      return { items: p.metas.map((m) => item(t, m)), nextCursor: p.next };
+    }
+    if (id === PLAYLISTS) {
+      const p = await paged(t, "/playlists", cursor);
       return { items: p.metas.map((m) => item(t, m)), nextCursor: p.next };
     }
     if (!id.startsWith(LIB)) throw new Error(`plex: no feed ${id}`);
@@ -199,24 +212,31 @@ globalThis.extension = {
     return { items: p.metas.map((m) => item(t, m)), nextCursor: p.next };
   },
 
-  async search(query, _cursor) {
+  async search(query, cursor) {
     const t = await target();
-    const hubs = (await api(t, `/hubs/search?query=${encodeURIComponent(query)}&limit=${PAGE}`)).Hub ?? [];
-    const wanted = new Set(["movie", "show", "album", "episode", "track"]);
-    const items = hubs.filter((h) => wanted.has(h.type)).flatMap((h) => h.Metadata ?? []).map((m) => item(t, m));
-    return { items, nextCursor: null };
+    const start = cursor ? Number(cursor) : 0;
+    // why: /hubs/search has no start offset; ask for enough hits to cover this page, then slice
+    const hubs = (await api(t, `/hubs/search?query=${encodeURIComponent(query)}&limit=${start + PAGE}`)).Hub ?? [];
+    const wanted = new Set(["movie", "show", "album", "episode", "track", "playlist"]);
+    const all = hubs.filter((h) => wanted.has(h.type)).flatMap((h) => h.Metadata ?? []);
+    const items = all.slice(start, start + PAGE).map((m) => item(t, m));
+    return { items, nextCursor: all.length > start + PAGE ? String(start + PAGE) : null };
   },
 
   async detail(id) {
     const [host, rk] = splitId(id);
     const t = await at(host);
     const m = await metadata(t, rk);
-    const out: Detail = { item: item(t, m), description: m.summary || null, category: m.Genre?.[0]?.tag ?? null };
+    const chapters = (m.Chapter ?? []).map((ch) => ({ title: ch.tag ?? "", startSeconds: Math.round((ch.startTimeOffset ?? 0) / 1000) }));
+    const out: Detail = { item: item(t, m), description: m.summary || null, category: m.Genre?.[0]?.tag ?? null, chapters: chapters.length > 1 ? chapters : [] };
     // why: year and genres sit on Detail for a work (API 2.8.0); an older host ignores fields it does not know
     if (m.type === "movie") {
       out.year = m.year ?? null;
       out.genres = (m.Genre ?? []).map((g) => g.tag);
     }
+    const similar = await api(t, `/library/metadata/${encodeURIComponent(rk)}/similar`).catch(() => ({ Metadata: [] }));
+    const related = (similar.Metadata ?? []).map((x) => item(t, x));
+    if (related.length) out.related = related;
     return out;
   },
 
@@ -224,7 +244,7 @@ globalThis.extension = {
     const [host, rk] = splitId(id);
     const t = await at(host);
     const m = await metadata(t, rk);
-    const music = m.type === "album";
+    const music = m.type === "album" || m.playlistType === "audio";
     if (!isSeries(m)) throw new Error(`plex: ${m.title} is not a series`);
     const base = {
       id,
@@ -236,6 +256,9 @@ globalThis.extension = {
       genres: (m.Genre ?? []).map((g) => g.tag),
       year: m.year ?? null,
     };
+    if (m.type === "playlist") {
+      return { ...base, type: music ? "music" : "video", sections: [{ id: TRACKS, title: "Items", entryCount: m.leafCount ?? null }], entryLabel: music ? "track" : "episode" };
+    }
     if (music) {
       const creator = m.parentRatingKey && m.parentTitle ? { id: `${t.host}/${m.parentRatingKey}`, name: m.parentTitle } : null;
       return { ...base, type: "music", creator, sections: [{ id: TRACKS, title: "Tracks", entryCount: m.leafCount ?? null }], entryLabel: "track" };
@@ -248,7 +271,10 @@ globalThis.extension = {
   async section(seriesId, sectionId, cursor) {
     const [host, rk] = splitId(seriesId);
     const t = await at(host);
-    const p = await paged(t, `/library/metadata/${encodeURIComponent(sectionId === TRACKS ? rk : sectionId)}/children`, cursor);
+    const path = sectionId === TRACKS
+      ? ((await metadata(t, rk)).type === "playlist" ? `/playlists/${encodeURIComponent(rk)}/items` : `/library/metadata/${encodeURIComponent(rk)}/children`)
+      : `/library/metadata/${encodeURIComponent(sectionId)}/children`;
+    const p = await paged(t, path, cursor);
     return { items: p.metas.map((m) => item(t, m)), nextCursor: p.next };
   },
 

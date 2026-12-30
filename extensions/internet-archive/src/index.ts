@@ -1,4 +1,8 @@
 import manifest from "../manifest.json";
+import { stripTags } from "../../../lib/plain";
+import { ocrHtml } from "../../../lib/ocr";
+
+export { ocrHtml };
 
 // why: the scrape API pages with a cursor and filters server side; /metadata gives the file list that the scrape fields do not
 const SITE = "https://archive.org";
@@ -85,6 +89,50 @@ export function categoryOf(subject: unknown): string | null {
     }
   }
   return null;
+}
+
+/** Subject topics of a film, same filter as categoryOf, in source order. */
+export function genresOf(subject: unknown): string[] {
+  const values = Array.isArray(subject) ? subject : [subject];
+  const out: string[] = [];
+  for (const value of values) {
+    if (typeof value !== "string") continue;
+    for (const entry of value.split(";")) {
+      const topic = entry.split(/ -- |:/, 1)[0].trim().replace(/\.$/, "").trimEnd();
+      if (topic.length > 40 || /\d/.test(topic) || (topic.match(/\p{L}/gu)?.length ?? 0) < 3 ||
+          GENERIC_SUBJECTS.has(topic.toLowerCase())) continue;
+      const name = topic.replace(/\p{L}/u, (letter) => letter.toUpperCase());
+      if (!out.includes(name)) out.push(name);
+    }
+  }
+  return out;
+}
+
+/** The calendar year of a film from its date or year field; null when neither names one. */
+export function filmYear(meta: Raw): number | null {
+  const y = /\b(1[0-9]{3}|20[0-9]{2})\b/.exec(first(meta.date) ?? first(meta.year) ?? "")?.[0];
+  return y ? Number(y) : null;
+}
+
+/** Non-empty .srt and .vtt files of a film, WebVTT first. Empty ASR tracks (size 0) are left out. */
+export function filmSubtitles(files: Raw[], id: string, language: string | null): Subtitle[] {
+  const lang = language ?? "en";
+  const out: Subtitle[] = [];
+  for (const f of publicFiles(files)) {
+    const name = f.name as string;
+    const vtt = /\.vtt$/i.test(name);
+    const srt = /\.srt$/i.test(name);
+    if (!vtt && !srt) continue;
+    if (Number(f.size) === 0) continue;
+    out.push({
+      url: downloadUrl(id, name),
+      language: lang,
+      label: /\.asr\./i.test(name) ? "English (automatic)" : lang === "en" ? "English" : lang,
+      auto: /\.asr\./i.test(name),
+      format: vtt ? "vtt" : "srt",
+    });
+  }
+  return out.sort((a, b) => (a.format === "vtt" ? 0 : 1) - (b.format === "vtt" ? 0 : 1));
 }
 
 const NAME_ROLE = /^(?:author|editor|ed\.?|ill\.?|illustrator|translator|tr\.?|joint ed\.?|compiler|comp\.?)$/i;
@@ -228,87 +276,11 @@ export function epubFile(files: Raw[], id: string): string | null {
 const djvuTextFile = (files: Raw[]) => publicFiles(files).find((f) => f.format === "DjVuTXT")?.name;
 const NO_READABLE_TEXT = "Internet Archive: this item has no readable text";
 
-interface OcrParagraph { text: string; singleLine: boolean }
-
-function joinOcrLines(before: string, after: string): string {
-  return before.endsWith("-") && /^\p{Ll}/u.test(after) ? before.slice(0, -1) + after : before + " " + after;
-}
-
-function ocrParagraph(raw: string): OcrParagraph {
-  const lines = raw.trim().split("\n").map((line) => line.trim());
-  const text = lines.reduce(joinOcrLines)
-    .replace(/\s+/g, " ")
-    .replace(/ +([,.;:!?)\]])/g, "$1")
-    .replace(/([(\[]) +/g, "$1")
-    .replace(/^(["“]) +| +(["”])$/g, "$1$2")
-    .trim();
-  return { text, singleLine: lines.length === 1 };
-}
-
-function readableOcrParagraph(text: string): boolean {
-  if (!text || /^[\divxlcdm]+\.?$/i.test(text.replace(/ /g, "")) || /digitized by|archive\.org\/details/i.test(text)) return false;
-  const tokens = text.split(" ");
-  if (tokens.length <= 2) return /\p{L}{2}/u.test(text);
-  const wordLike = /^["'“‘(\[{]*\p{L}{2}[\p{L}'’-]*[,.;:!?…"'”’)\]}]*$/u;
-  return tokens.filter((token) => wordLike.test(token)).length * 2 >= tokens.length;
-}
-
-function runningHeadKey(paragraph: OcrParagraph | undefined): string {
-  if (!paragraph?.singleLine || paragraph.text.length > 60) return "";
-  // why: OCR reads a page number as "lo" or "I9" and roman numerals number the front matter, so an edge token like that is not part of the head
-  return paragraph.text.replace(/^[\dlIoOS|ivxlcIVXLC]{1,5}\.?\s+|\s+[\dlIoOS|ivxlcIVXLC]{1,5}\.?$/g, "").replace(/\d/g, "").replace(/\s+/g, " ").trim().toLowerCase();
-}
-
-export function ocrHtml(text: string): string {
-  const pages = text.replace(/\r\n/g, "\n").replace(/\f/g, "").split(/\n{3,}/)
-    .map((page) => page.split("\n\n").map(ocrParagraph));
-  // why: a head can only be recognised as repeated after seeing the later pages
-  const headCounts = new Map<string, number>();
-  for (const [first] of pages) {
-    const key = runningHeadKey(first);
-    if (key) headCounts.set(key, (headCounts.get(key) ?? 0) + 1);
-  }
-
-  const paragraphs: OcrParagraph[] = [];
-  let previous: OcrParagraph | undefined;
-  for (const page of pages) {
-    const [head] = page;
-    const key = runningHeadKey(head);
-    const dropHead = key && (/^\d+\s+\S|\S\s+\d+$/.test(head.text) || (headCounts.get(key) ?? 0) >= 3);
-    const kept = (dropHead ? page.slice(1) : page).filter(({ text }) => readableOcrParagraph(text));
-    const first = kept[0];
-    if (first && previous && !/[.!?:"')\]”’]$/.test(previous.text) &&
-        (/^\p{Ll}/u.test(first.text) || previous.text.endsWith("-"))) {
-      previous.text = joinOcrLines(previous.text, first.text);
-      previous.singleLine = false;
-      kept.shift();
-    }
-    for (const paragraph of kept) paragraphs.push(paragraph);
-    // why: a blank or plate page between two halves of a paragraph keeps the join
-    previous = kept[kept.length - 1] ?? previous;
-  }
-
-  return paragraphs.map(({ text, singleLine }) => {
-    const allCaps = singleLine && /\p{L}.*\p{L}/u.test(text) && !/\p{Ll}/u.test(text);
-    const chapter = /^(chapter|book|part|canto|act|scene|section)\s+([\divxlc]+|[a-z]+)\b/i.test(text);
-    // why: one-word lines such as "AND" or "PAGE" on a title page, and contents lines ending in a page number, are not headings
-    const heading = text.length <= 80 && (allCaps || chapter) && (text.match(/\p{L}/gu) ?? []).length >= 4 && !/\s\d+$/.test(text) && !/^page\.?$/i.test(text);
-    const tag = heading ? "h2" : "p";
-    const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    return `<${tag}>${escaped}</${tag}>`;
-  }).join("\n");
-}
-
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 function plain(s: string): string {
-  // why: one pass of the tag regex can leave a tag behind ("<scr<script>ipt>"), so strip until the text stops changing, then drop lone angle brackets
-  let text = s.replace(/\r\n?/g, "\n").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n\n");
-  for (let prev = ""; prev !== text; ) {
-    prev = text;
-    text = text.replace(/<[^<>]*>/g, "");
-  }
+  // why: one pass of the tag regex can leave a tag behind ("<scr<script>ipt>"), so strip until the text stops changing; lone '<' and '>' stay
+  const text = stripTags(s.replace(/\r\n?/g, "\n").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n\n"));
   return text
-    .replace(/[<>]/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
       if (e[0] === "#") {
         const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
@@ -337,7 +309,7 @@ function openMeta(m: Meta): Raw {
 
 
 // ---- video and audio from curated open collections ----
-type MediaKey = "prelinger" | "librivox" | "oldtimeradio";
+type MediaKey = "prelinger" | "librivox" | "oldtimeradio" | "netlabels";
 interface MediaSource { collection: string; mediatype: "movies" | "audio"; type: "video" | "music" | "audiobook"; title: string; fields: string; lang: boolean; strict: boolean }
 // why: the scrape API answers a sorted request from a cache keyed on sort, fields and count, not on q (seen 2026-12-09: Popular of one collection came back for another), so every source asks for its own field order
 const MEDIA: Record<MediaKey, MediaSource> = {
@@ -345,6 +317,8 @@ const MEDIA: Record<MediaKey, MediaSource> = {
   librivox: { collection: "librivoxaudio", mediatype: "audio", type: "audiobook", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", lang: true, strict: false },
   // why: oldtimeradio is uploaded by anyone, so an item needs an open licenseurl or a rights note saying public domain
   oldtimeradio: { collection: "oldtimeradio", mediatype: "audio", type: "music", title: "Old Time Radio", fields: "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", lang: false, strict: true },
+  // why: netlabels is uploaded by anyone; keep only items that declare public domain, CC0, CC BY or CC BY-SA
+  netlabels: { collection: "netlabels", mediatype: "audio", type: "music", title: "Netlabels", fields: "identifier,creator,title,date,licenseurl,mediatype,runtime,collection", lang: false, strict: true },
 };
 const MEDIA_KEYS = Object.keys(MEDIA) as MediaKey[];
 // why: NC and ND licences are left out until the repo decides on them
@@ -366,13 +340,25 @@ export function runtimeSeconds(v: unknown): number | null {
   return Math.round(s.split(":").reduce((acc, p) => acc * 60 + Number(p), 0));
 }
 
+const OPEN_LICENCE_QUERY = ' AND (licenseurl:*publicdomain* OR licenseurl:*licenses\\/by\\/* OR licenseurl:*licenses\\/by-sa\\/* OR rights:"public domain")';
+
 /** The scrape URL of a media source; sort is "downloads desc" or "publicdate desc". */
-export function mediaUrl(key: MediaKey, sort: string, cursor: string | null): string {
+export function mediaUrl(key: MediaKey, sort: string | null, cursor: string | null, q: string | null = null): string {
   const src = MEDIA[key];
   const query = `collection:${src.collection} AND mediatype:${src.mediatype} AND NOT access-restricted-item:true` +
     (src.lang ? langClause() : "") +
-    (key === "oldtimeradio" ? ' AND (licenseurl:*publicdomain* OR licenseurl:*licenses\\/by\\/* OR licenseurl:*licenses\\/by-sa\\/* OR rights:"public domain")' : "");
-  return `${SCRAPE}?q=${enc(query)}&fields=${src.fields}&count=${COUNT}&sorts=${enc(sort)}` + (cursor ? `&cursor=${enc(cursor)}` : "");
+    (src.strict ? OPEN_LICENCE_QUERY : "") +
+    (q ? ` AND (${q})` : "");
+  return `${SCRAPE}?q=${enc(query)}&fields=${src.fields}&count=${COUNT}` + (sort ? `&sorts=${enc(sort)}` : "") + (cursor ? `&cursor=${enc(cursor)}` : "");
+}
+
+const SOURCE_MEDIA: Record<string, MediaKey> = { films: "prelinger", librivox: "librivox", otr: "oldtimeradio", netlabels: "netlabels" };
+
+function sourceKey(source: string | null | undefined): MediaKey | null {
+  if (!source || source === "books") return null;
+  const key = SOURCE_MEDIA[source];
+  if (!key) throw new Error(`Internet Archive: unknown source ${source}`);
+  return key;
 }
 
 function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
@@ -416,7 +402,8 @@ export function mediaKeyOf(meta: Raw): MediaKey | null {
 const encPath = (name: string) => name.split("/").map(encodeURIComponent).join("/");
 const downloadUrl = (id: string, name: string) => `${SITE}/download/${id}/${encPath(name)}`;
 const publicFiles = (files: Raw[]) => files.filter((f): f is Raw & { name: string } => f.private !== "true" && typeof f.name === "string");
-const AUDIO_FORMATS = ["64Kbps MP3", "VBR MP3", "128Kbps MP3", "32Kbps MP3", "24Kbps MP3", "MP3"];
+// why: prefer the higher-quality MP3 when the item lists more than one; 64 kbps is the fallback
+const AUDIO_FORMATS = ["VBR MP3", "128Kbps MP3", "MP3", "64Kbps MP3", "32Kbps MP3", "24Kbps MP3"];
 const VIDEO_FORMATS = ["h.264", "MPEG4", "512Kb MPEG4", "h.264 HD", "Ogg Video"];
 
 /** The MP3 files of an audio item in play order, all of one format: the first of AUDIO_FORMATS that is listed, else the MP3 format with the most files. */
@@ -466,6 +453,11 @@ async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> 
       detail.partsKind = "parts";
     }
   } else if (!videoStreams(m.files ?? [], id).length) throw new Error("Internet Archive: this item has no MP4 or OGV");
+  // why: year and genres sit on Detail for a work; tyba dev is still API 2.7.0, and an older host ignores fields it does not know
+  if (src.type === "video") {
+    detail.year = filmYear(meta);
+    detail.genres = genresOf(meta.subject);
+  }
   return detail;
 }
 
@@ -494,18 +486,24 @@ function kindOf(m: Meta): MediaKey | null {
 }
 
 const extension: Extension = {
-  async feeds() {
-    return SECTIONS.map(({ id, title, type }) => ({ id, title, type }));
+  async feeds(source) {
+    const sections = source ? SECTIONS.filter((s) => s.key === sourceKey(source)) : SECTIONS;
+    return sections.map(({ id, title, type }) => ({ id, title, type }));
   },
-  async feed(cursor, section) {
+  async feed(cursor, section, source) {
     const c = checkCursor(cursor);
-    const s = section === null || section === undefined ? SECTIONS[0] : SECTIONS.find((x) => x.id === section);
+    // why: a named section is looked up in every feed, so an old recording that asks for "prelinger" still plays
+    const pool = source && !section ? SECTIONS.filter((s) => s.key === sourceKey(source)) : SECTIONS;
+    const s = section === null || section === undefined ? pool[0] : pool.find((x) => x.id === section);
     if (!s) throw new Error(`Internet Archive: unknown feed ${section}`);
     return s.key ? mediaListing(s.key, await get(mediaUrl(s.key, s.sort, c))) : listing(await get(scrapeUrl(null, s.sort, c)));
   },
-  async search(query, cursor) {
+  async search(query, cursor, source) {
     const c = checkCursor(cursor);
-    return listing(await get(scrapeUrl(sanitize(query), null, c)));
+    const q = sanitize(query);
+    const key = sourceKey(source);
+    if (key) return mediaListing(key, await get(mediaUrl(key, null, c, q)));
+    return listing(await get(scrapeUrl(q, null, c)));
   },
   async detail(id) {
     const m = await itemMeta(id);
@@ -538,7 +536,8 @@ const extension: Extension = {
     if (MEDIA[key].type === "video") {
       const streams = videoStreams(m.files ?? [], id);
       if (!streams.length) throw new Error("Internet Archive: this item has no MP4 or OGV");
-      return { streams, playerHeaders: { "user-agent": UA } };
+      const subtitles = filmSubtitles(m.files ?? [], id, bcp47Of(first((m.metadata ?? {}).language)));
+      return { streams, ...(subtitles.length ? { subtitles } : {}), playerHeaders: { "user-agent": UA } };
     }
     const file = audioFiles(m.files ?? [])[0];
     if (!file) throw new Error("Internet Archive: this item has no MP3");
