@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://archive.org/metadata/art_of_war_librivox",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.7.1 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.8.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },
@@ -51,37 +51,37 @@
         "category": "Literature",
         "parts": [
             {
-                "id": "art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3",
                 "title": "1 Laying Plans - 2 Waging War",
-                "durationSeconds": 506
+                "durationSeconds": 507
             },
             {
-                "id": "art_of_war_librivox/art_of_war_03-04_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_03-04_sun_tzu.mp3",
                 "title": "3 Attack By Stratagem - 4 Tactical Dispositions",
-                "durationSeconds": 465
+                "durationSeconds": 466
             },
             {
-                "id": "art_of_war_librivox/art_of_war_05-06_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_05-06_sun_tzu.mp3",
                 "title": "5 Energy - 6 Weak Points and Strong",
-                "durationSeconds": 636
+                "durationSeconds": 637
             },
             {
-                "id": "art_of_war_librivox/art_of_war_07-08_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_07-08_sun_tzu.mp3",
                 "title": "7 Maneuvering - 8 Variation in Tactics",
-                "durationSeconds": 530
+                "durationSeconds": 531
             },
             {
-                "id": "art_of_war_librivox/art_of_war_09-10_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_09-10_sun_tzu.mp3",
                 "title": "9 The Army on the March - 10 Terrain",
-                "durationSeconds": 882
+                "durationSeconds": 883
             },
             {
-                "id": "art_of_war_librivox/art_of_war_11_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_11_sun_tzu.mp3",
                 "title": "11 The Nine Situations",
-                "durationSeconds": 776
+                "durationSeconds": 777
             },
             {
-                "id": "art_of_war_librivox/art_of_war_12-13_sun_tzu_64kb.mp3",
+                "id": "art_of_war_librivox/art_of_war_12-13_sun_tzu.mp3",
                 "title": "12 The Attack By Fire - 13 The Use of Spies",
                 "durationSeconds": 539
             }

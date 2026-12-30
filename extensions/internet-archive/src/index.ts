@@ -309,7 +309,7 @@ function openMeta(m: Meta): Raw {
 
 
 // ---- video and audio from curated open collections ----
-type MediaKey = "prelinger" | "librivox" | "oldtimeradio";
+type MediaKey = "prelinger" | "librivox" | "oldtimeradio" | "netlabels";
 interface MediaSource { collection: string; mediatype: "movies" | "audio"; type: "video" | "music" | "audiobook"; title: string; fields: string; lang: boolean; strict: boolean }
 // why: the scrape API answers a sorted request from a cache keyed on sort, fields and count, not on q (seen 2026-12-09: Popular of one collection came back for another), so every source asks for its own field order
 const MEDIA: Record<MediaKey, MediaSource> = {
@@ -317,6 +317,8 @@ const MEDIA: Record<MediaKey, MediaSource> = {
   librivox: { collection: "librivoxaudio", mediatype: "audio", type: "audiobook", title: "LibriVox recordings", fields: "identifier,creator,title,date,language,licenseurl,mediatype,runtime,collection", lang: true, strict: false },
   // why: oldtimeradio is uploaded by anyone, so an item needs an open licenseurl or a rights note saying public domain
   oldtimeradio: { collection: "oldtimeradio", mediatype: "audio", type: "music", title: "Old Time Radio", fields: "identifier,title,date,creator,rights,licenseurl,mediatype,runtime,collection", lang: false, strict: true },
+  // why: netlabels is uploaded by anyone; keep only items that declare public domain, CC0, CC BY or CC BY-SA
+  netlabels: { collection: "netlabels", mediatype: "audio", type: "music", title: "Netlabels", fields: "identifier,creator,title,date,licenseurl,mediatype,runtime,collection", lang: false, strict: true },
 };
 const MEDIA_KEYS = Object.keys(MEDIA) as MediaKey[];
 // why: NC and ND licences are left out until the repo decides on them
@@ -338,13 +340,25 @@ export function runtimeSeconds(v: unknown): number | null {
   return Math.round(s.split(":").reduce((acc, p) => acc * 60 + Number(p), 0));
 }
 
+const OPEN_LICENCE_QUERY = ' AND (licenseurl:*publicdomain* OR licenseurl:*licenses\\/by\\/* OR licenseurl:*licenses\\/by-sa\\/* OR rights:"public domain")';
+
 /** The scrape URL of a media source; sort is "downloads desc" or "publicdate desc". */
-export function mediaUrl(key: MediaKey, sort: string, cursor: string | null): string {
+export function mediaUrl(key: MediaKey, sort: string | null, cursor: string | null, q: string | null = null): string {
   const src = MEDIA[key];
   const query = `collection:${src.collection} AND mediatype:${src.mediatype} AND NOT access-restricted-item:true` +
     (src.lang ? langClause() : "") +
-    (key === "oldtimeradio" ? ' AND (licenseurl:*publicdomain* OR licenseurl:*licenses\\/by\\/* OR licenseurl:*licenses\\/by-sa\\/* OR rights:"public domain")' : "");
-  return `${SCRAPE}?q=${enc(query)}&fields=${src.fields}&count=${COUNT}&sorts=${enc(sort)}` + (cursor ? `&cursor=${enc(cursor)}` : "");
+    (src.strict ? OPEN_LICENCE_QUERY : "") +
+    (q ? ` AND (${q})` : "");
+  return `${SCRAPE}?q=${enc(query)}&fields=${src.fields}&count=${COUNT}` + (sort ? `&sorts=${enc(sort)}` : "") + (cursor ? `&cursor=${enc(cursor)}` : "");
+}
+
+const SOURCE_MEDIA: Record<string, MediaKey> = { films: "prelinger", librivox: "librivox", otr: "oldtimeradio", netlabels: "netlabels" };
+
+function sourceKey(source: string | null | undefined): MediaKey | null {
+  if (!source || source === "books") return null;
+  const key = SOURCE_MEDIA[source];
+  if (!key) throw new Error(`Internet Archive: unknown source ${source}`);
+  return key;
 }
 
 function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
@@ -388,7 +402,8 @@ export function mediaKeyOf(meta: Raw): MediaKey | null {
 const encPath = (name: string) => name.split("/").map(encodeURIComponent).join("/");
 const downloadUrl = (id: string, name: string) => `${SITE}/download/${id}/${encPath(name)}`;
 const publicFiles = (files: Raw[]) => files.filter((f): f is Raw & { name: string } => f.private !== "true" && typeof f.name === "string");
-const AUDIO_FORMATS = ["64Kbps MP3", "VBR MP3", "128Kbps MP3", "32Kbps MP3", "24Kbps MP3", "MP3"];
+// why: prefer the higher-quality MP3 when the item lists more than one; 64 kbps is the fallback
+const AUDIO_FORMATS = ["VBR MP3", "128Kbps MP3", "MP3", "64Kbps MP3", "32Kbps MP3", "24Kbps MP3"];
 const VIDEO_FORMATS = ["h.264", "MPEG4", "512Kb MPEG4", "h.264 HD", "Ogg Video"];
 
 /** The MP3 files of an audio item in play order, all of one format: the first of AUDIO_FORMATS that is listed, else the MP3 format with the most files. */
@@ -471,18 +486,24 @@ function kindOf(m: Meta): MediaKey | null {
 }
 
 const extension: Extension = {
-  async feeds() {
-    return SECTIONS.map(({ id, title, type }) => ({ id, title, type }));
+  async feeds(source) {
+    const sections = source ? SECTIONS.filter((s) => s.key === sourceKey(source)) : SECTIONS;
+    return sections.map(({ id, title, type }) => ({ id, title, type }));
   },
-  async feed(cursor, section) {
+  async feed(cursor, section, source) {
     const c = checkCursor(cursor);
-    const s = section === null || section === undefined ? SECTIONS[0] : SECTIONS.find((x) => x.id === section);
+    // why: a named section is looked up in every feed, so an old recording that asks for "prelinger" still plays
+    const pool = source && !section ? SECTIONS.filter((s) => s.key === sourceKey(source)) : SECTIONS;
+    const s = section === null || section === undefined ? pool[0] : pool.find((x) => x.id === section);
     if (!s) throw new Error(`Internet Archive: unknown feed ${section}`);
     return s.key ? mediaListing(s.key, await get(mediaUrl(s.key, s.sort, c))) : listing(await get(scrapeUrl(null, s.sort, c)));
   },
-  async search(query, cursor) {
+  async search(query, cursor, source) {
     const c = checkCursor(cursor);
-    return listing(await get(scrapeUrl(sanitize(query), null, c)));
+    const q = sanitize(query);
+    const key = sourceKey(source);
+    if (key) return mediaListing(key, await get(mediaUrl(key, null, c, q)));
+    return listing(await get(scrapeUrl(q, null, c)));
   },
   async detail(id) {
     const m = await itemMeta(id);

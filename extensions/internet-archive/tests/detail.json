@@ -8,7 +8,7 @@
             "request": {
                 "url": "https://archive.org/metadata/aliceinwonderlan00carriala",
                 "headers": {
-                    "user-agent": "tyba-official-extensions/1.7.1 (internet-archive)",
+                    "user-agent": "tyba-official-extensions/1.8.0 (internet-archive)",
                     "accept": "application/json"
                 }
             },
