@@ -9,7 +9,7 @@ const src = new URL("../src/index.ts", import.meta.url).pathname;
 const code = (await build({ entryPoints: [src], bundle: true, write: false, format: "iife", globalName: "archive", target: "es2023" })).outputFiles[0].text;
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 
-const UA = "tyba-official-extensions/1.7.0 (internet-archive)";
+const UA = "tyba-official-extensions/1.7.1 (internet-archive)";
 const OPEN =
   "mediatype:texts AND format:DjVuTXT AND imagecount:[24 TO 100000] AND NOT access-restricted-item:true" +
   " AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary OR dlarc)" +
