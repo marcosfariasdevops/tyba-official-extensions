@@ -88,6 +88,50 @@ export function categoryOf(subject: unknown): string | null {
   return null;
 }
 
+/** Subject topics of a film, same filter as categoryOf, in source order. */
+export function genresOf(subject: unknown): string[] {
+  const values = Array.isArray(subject) ? subject : [subject];
+  const out: string[] = [];
+  for (const value of values) {
+    if (typeof value !== "string") continue;
+    for (const entry of value.split(";")) {
+      const topic = entry.split(/ -- |:/, 1)[0].trim().replace(/\.$/, "").trimEnd();
+      if (topic.length > 40 || /\d/.test(topic) || (topic.match(/\p{L}/gu)?.length ?? 0) < 3 ||
+          GENERIC_SUBJECTS.has(topic.toLowerCase())) continue;
+      const name = topic.replace(/\p{L}/u, (letter) => letter.toUpperCase());
+      if (!out.includes(name)) out.push(name);
+    }
+  }
+  return out;
+}
+
+/** The calendar year of a film from its date or year field; null when neither names one. */
+export function filmYear(meta: Raw): number | null {
+  const y = /\b(1[0-9]{3}|20[0-9]{2})\b/.exec(first(meta.date) ?? first(meta.year) ?? "")?.[0];
+  return y ? Number(y) : null;
+}
+
+/** Non-empty .srt and .vtt files of a film, WebVTT first. Empty ASR tracks (size 0) are left out. */
+export function filmSubtitles(files: Raw[], id: string, language: string | null): Subtitle[] {
+  const lang = language ?? "en";
+  const out: Subtitle[] = [];
+  for (const f of publicFiles(files)) {
+    const name = f.name as string;
+    const vtt = /\.vtt$/i.test(name);
+    const srt = /\.srt$/i.test(name);
+    if (!vtt && !srt) continue;
+    if (Number(f.size) === 0) continue;
+    out.push({
+      url: downloadUrl(id, name),
+      language: lang,
+      label: /\.asr\./i.test(name) ? "English (automatic)" : lang === "en" ? "English" : lang,
+      auto: /\.asr\./i.test(name),
+      format: vtt ? "vtt" : "srt",
+    });
+  }
+  return out.sort((a, b) => (a.format === "vtt" ? 0 : 1) - (b.format === "vtt" ? 0 : 1));
+}
+
 const NAME_ROLE = /^(?:author|editor|ed\.?|ill\.?|illustrator|translator|tr\.?|joint ed\.?|compiler|comp\.?)$/i;
 const LIFE_DATE = /^(?:(?:b|d|fl)\.\s*\d{3,4}\??|(?:ca\.\s*)?(?:\d{3,4}\??(?:\s+or\s+\d{1,4}\??)?\s*-\s*(?:\d{3,4})?\??|-\s*\d{3,4}\??))$/i;
 const HONORIFIC = /^(?:Sir|Lady|Dame|Lord|Saint|Rev\.?|Dr\.?|Mrs\.?|Mr\.?)$/i;
@@ -462,6 +506,11 @@ async function mediaDetail(id: string, m: Meta, key: MediaKey): Promise<Detail> 
       detail.partsKind = "parts";
     }
   } else if (!videoStreams(m.files ?? [], id).length) throw new Error("Internet Archive: this item has no MP4 or OGV");
+  // why: year and genres sit on Detail for a work; tyba dev is still API 2.7.0, and an older host ignores fields it does not know
+  if (src.type === "video") {
+    detail.year = filmYear(meta);
+    detail.genres = genresOf(meta.subject);
+  }
   return detail;
 }
 
@@ -534,7 +583,8 @@ const extension: Extension = {
     if (MEDIA[key].type === "video") {
       const streams = videoStreams(m.files ?? [], id);
       if (!streams.length) throw new Error("Internet Archive: this item has no MP4 or OGV");
-      return { streams, playerHeaders: { "user-agent": UA } };
+      const subtitles = filmSubtitles(m.files ?? [], id, bcp47Of(first((m.metadata ?? {}).language)));
+      return { streams, ...(subtitles.length ? { subtitles } : {}), playerHeaders: { "user-agent": UA } };
     }
     const file = audioFiles(m.files ?? [])[0];
     if (!file) throw new Error("Internet Archive: this item has no MP3");
