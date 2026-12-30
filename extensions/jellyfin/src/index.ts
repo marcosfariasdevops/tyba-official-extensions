@@ -144,7 +144,8 @@ function thumb(c: Config, it: JfItem): string | null {
 const seconds = (ticks?: number) => (ticks ? Math.round(ticks / 1e7) : null);
 
 function published(it: JfItem): number | null {
-  const t = Date.parse(it.PremiereDate ?? it.DateCreated ?? "");
+  // why: a film's card shows this year, and the day it was added is not its year
+  const t = Date.parse(it.PremiereDate ?? (it.Type === "Movie" ? "" : it.DateCreated ?? ""));
   if (!Number.isNaN(t)) return t;
   return it.ProductionYear ? Date.UTC(it.ProductionYear, 0, 1) : null;
 }
@@ -251,10 +252,12 @@ async function feed(cursor: string | null, section?: string | null): Promise<Pag
 
 function describe(it: JfItem): string | null {
   const who = (type: string, max: number) => (it.People ?? []).filter((p) => p.Type === type).slice(0, max).map((p) => p.Name).join(", ");
+  // why: a film's page shows Detail.year and Detail.genres itself
+  const film = it.Type === "Movie";
   const lines = [
     it.Overview ?? "",
-    it.ProductionYear ? `Year: ${it.ProductionYear}` : "",
-    it.Genres?.length ? `Genres: ${it.Genres.join(", ")}` : "",
+    !film && it.ProductionYear ? `Year: ${it.ProductionYear}` : "",
+    !film && it.Genres?.length ? `Genres: ${it.Genres.join(", ")}` : "",
     who("Director", 5) && `Director: ${who("Director", 5)}`,
     who("Actor", 10) && `Cast: ${who("Actor", 10)}`,
   ].filter(Boolean);
