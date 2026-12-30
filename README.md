@@ -25,9 +25,9 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [PeerTube](docs/extensions/peertube.md) | Video, live | One PeerTube instance you enter: CC BY, CC BY-SA and public-domain videos only, search, feeds, channels, HLS | 2.0.0 |
 | [Podcast feeds](docs/extensions/rss.md) | Podcasts | Feeds you add by address: episodes as audio or video, chapters and transcripts where the feed has them | 2.0.0 |
 | [Owncast](docs/extensions/owncast.md) | Live | Your own Owncast server, or a streamer's that publishes openly: its live stream (HLS) and chat; nsfw servers are not served | 2.0.0 |
-| [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, search, playback | 2.0.0 |
+| [Jellyfin](docs/extensions/jellyfin.md) | Video, music, live TV | Your own Jellyfin server: libraries, continue watching, next up, playlists, search, playback | 2.0.0 |
 | [OpenSubsonic](docs/extensions/opensubsonic.md) | Music | Your own Navidrome, gonic, Ampache or LMS: newest, recent, random and starred albums, search, artists, playback | 2.0.0 |
-| [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, search, playback | 2.0.0 |
+| [Plex](docs/extensions/plex.md) | Video, music | Your own Plex Media Server: libraries, continue watching, next up, playlists, search, playback | 2.0.0 |
 
 Each extension's page says what it serves, how it filters and why it belongs here. [`STATE.md`](STATE.md) lists what works today and what is missing.
 

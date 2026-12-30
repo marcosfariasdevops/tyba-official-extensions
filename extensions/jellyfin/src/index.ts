@@ -3,6 +3,7 @@ import manifest from "../manifest.json";
 const PAGE = 30;
 const SEARCH_TYPES = "Movie,Series,Episode,MusicAlbum,Audio,MusicVideo";
 const TRACKS = "tracks";
+const PLAYLIST_ITEMS = "items";
 
 interface JfRef { Id: string; Name: string }
 interface JfStream { Index: number; Type: string; Codec?: string; Language?: string; DisplayTitle?: string; Title?: string; IsTextSubtitleStream?: boolean; Height?: number }
@@ -36,6 +37,7 @@ interface JfItem {
   AlbumArtists?: JfRef[];
   Chapters?: { StartPositionTicks: number; Name?: string }[];
   MediaSources?: JfSource[];
+  MediaType?: string;
 }
 interface JfList { Items: JfItem[]; TotalRecordCount: number; StartIndex?: number }
 interface JfView { Id: string; Name: string; CollectionType?: string }
@@ -174,6 +176,8 @@ function toItem(c: Config, it: JfItem, withEntry = false): Item | null {
     case "Audio": type = "music"; break;
     // why: an album is a series of tracks, not a playlist: a playlist() page is reachable only from a creator or a pasted link, while a series card opens from any feed or search result
     case "MusicAlbum": type = "music"; kind = "series"; break;
+    // why: a playlist opens as a series so a feed card can reach it; playlist() is only reachable from a creator or a link
+    case "Playlist": type = it.MediaType === "Audio" ? "music" : "video"; kind = "series"; break;
     case "TvChannel": case "LiveTvChannel": type = "live"; break;
     default: return null;
   }
@@ -209,15 +213,23 @@ const getItem = (c: Config, raw: string) => call<JfItem>(c, `/Items/${raw}?userI
 const VIEW_TYPES: Record<string, string> = { movies: "Movie", tvshows: "Series", music: "MusicAlbum", musicvideos: "MusicVideo", homevideos: "Video" };
 
 const RESUME = "resume";
+const NEXT = "nextup";
+const PLAYLISTS = "playlists";
 
 async function feeds(): Promise<FeedSection[]> {
   const c = config();
-  const [views, resume] = await Promise.all([
+  const [views, resume, next, playlists] = await Promise.all([
     call<{ Items: JfView[] }>(c, "/UserViews?userId={uid}"),
     call<JfList>(c, "/UserItems/Resume?userId={uid}&mediaTypes=Video,Audio&limit=1"),
+    call<JfList>(c, "/Shows/NextUp?userId={uid}&limit=1").catch(() => ({ Items: [], TotalRecordCount: 0 })),
+    call<JfList>(c, "/Items?userId={uid}&recursive=true&includeItemTypes=Playlist&limit=1").catch(() => ({ Items: [], TotalRecordCount: 0 })),
   ]);
   const sections = views.Items.map((v) => ({ id: `${v.CollectionType ?? "mixed"}:${v.Id}`, title: v.Name }));
-  return resume.TotalRecordCount > 0 ? [{ id: RESUME, title: "Continue watching" }, ...sections] : sections;
+  const head: FeedSection[] = [];
+  if (resume.TotalRecordCount > 0) head.push({ id: RESUME, title: "Continue watching" });
+  if (next.TotalRecordCount > 0) head.push({ id: NEXT, title: "Next up" });
+  if (playlists.TotalRecordCount > 0) head.push({ id: PLAYLISTS, title: "Playlists" });
+  return [...head, ...sections];
 }
 
 async function feed(cursor: string | null, section?: string | null): Promise<Page<Item>> {
@@ -225,6 +237,8 @@ async function feed(cursor: string | null, section?: string | null): Promise<Pag
   const id = section ?? (await feeds())[0]?.id;
   if (!id) return { items: [], nextCursor: null };
   if (id === RESUME) return listItems(c, "/UserItems/Resume?userId={uid}&mediaTypes=Video,Audio", cursor);
+  if (id === NEXT) return listItems(c, "/Shows/NextUp?userId={uid}", cursor);
+  if (id === PLAYLISTS) return listItems(c, "/Items?userId={uid}&recursive=true&includeItemTypes=Playlist&sortBy=SortName", cursor);
   const i = id.indexOf(":");
   if (i < 1) throw new Error(`jellyfin: no feed ${id}`);
   const type = id.slice(0, i);
@@ -259,6 +273,9 @@ async function detail(id: string): Promise<Detail> {
     out.year = it.ProductionYear ?? null;
     out.genres = it.Genres ?? [];
   }
+  const similar = await call<JfList>(c, `/Items/${rawId(c, id)}/Similar?userId={uid}&limit=12`).catch(() => ({ Items: [], TotalRecordCount: 0 }));
+  const related = similar.Items.map((x) => toItem(c, x)).filter((x): x is Item => x !== null);
+  if (related.length) out.related = related;
   return out;
 }
 
@@ -285,6 +302,16 @@ async function series(id: string): Promise<Series> {
       entryLabel: "track",
     };
   }
+  if (it.Type === "Playlist") {
+    const music = it.MediaType === "Audio";
+    return {
+      ...base,
+      type: music ? "music" : "video",
+      sections: [{ id: PLAYLIST_ITEMS, title: "Items", number: 1, entryCount: it.ChildCount ?? null, thumbnail: base.poster }],
+      sectionLabel: "part",
+      entryLabel: music ? "track" : "episode",
+    };
+  }
   const seasons = await call<JfList>(c, `/Shows/${raw}/Seasons?userId={uid}`);
   return {
     ...base,
@@ -303,6 +330,9 @@ async function section(seriesId: string, sectionId: string, cursor: string | nul
   const raw = rawId(c, seriesId);
   if (sectionId === TRACKS) {
     return listItems(c, `/Items?userId={uid}&parentId=${raw}&includeItemTypes=Audio&sortBy=ParentIndexNumber,IndexNumber,SortName`, cursor, true);
+  }
+  if (sectionId === PLAYLIST_ITEMS) {
+    return listItems(c, `/Playlists/${raw}/Items?userId={uid}`, cursor, true);
   }
   return listItems(c, `/Shows/${raw}/Episodes?userId={uid}&seasonId=${sectionId}`, cursor, true);
 }
@@ -391,4 +421,9 @@ async function resolveUrl(url: string): Promise<UrlTarget | null> {
   return { kind: target.kind === "series" ? "series" : "item", id: target.id };
 }
 
-globalThis.extension = { search, feeds, feed, creator, uploads, detail, series, section, streams, resolveUrl };
+async function playlist(playlistId: string, cursor: string | null): Promise<Page<Item>> {
+  const c = config();
+  return listItems(c, `/Playlists/${rawId(c, playlistId)}/Items?userId={uid}`, cursor, true);
+}
+
+globalThis.extension = { search, feeds, feed, creator, uploads, detail, series, section, streams, resolveUrl, playlist };

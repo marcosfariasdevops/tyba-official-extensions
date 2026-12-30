@@ -101,6 +101,8 @@ test("feeds: continue watching plus the movie, show and music libraries", async 
   const { ext } = run(direct);
   assert.deepEqual(await ext.feeds(), [
     { id: "continue", title: "Continue watching", type: "video" },
+    { id: "next", title: "Next up", type: "video" },
+    { id: "playlists", title: "Playlists" },
     { id: "lib:1", title: "Movies", type: "video" },
     { id: "lib:2", title: "TV Shows", type: "video" },
     { id: "lib:3", title: "Music", type: "music" },
@@ -166,6 +168,20 @@ test("search: movies, shows, albums, episodes and tracks from the hubs", async (
   assert.equal(p.nextCursor, null);
 });
 
+test("search: a later page asks for a larger hub limit and slices", async () => {
+  const search = JSON.parse(fx("search_test"));
+  const shows = search.MediaContainer.Hub.find((h) => h.type === "show");
+  const extra = Array.from({ length: 30 }, (_, i) => ({ ...shows.Metadata[0], ratingKey: String(100 + i), title: `Extra ${i}` }));
+  shows.Metadata = [...shows.Metadata, ...extra];
+  const { ext, calls } = run(direct, { answer: (u) => (u.includes("/hubs/search") ? { status: 200, headers: {}, body: JSON.stringify(search) } : null) });
+  const first = await ext.search("test", null);
+  assert.equal(first.items.length, 30);
+  assert.equal(first.nextCursor, "30");
+  const second = await ext.search("test", "30");
+  assert.ok(calls.some((c) => c.url.includes("limit=60")));
+  assert.ok(second.items.length > 0);
+});
+
 test("series: a show's seasons are its sections, the episodes come from section()", async () => {
   const { ext } = run(direct);
   const s = await ext.series("192.168.1.10:32400/2");
@@ -201,6 +217,26 @@ test("detail: a movie's item and summary; a bad id throws", async () => {
   assert.deepEqual(d.genres, []);
   await assert.rejects(ext.detail("nohost"), /bad id/);
   await assert.rejects(ext.detail("10.0.0.1:32400/1"), /server not configured/);
+});
+
+test("detail: chapters and similar titles when Plex has them", async () => {
+  const movie = JSON.parse(fx("movie"));
+  movie.MediaContainer.Metadata[0].Chapter = [
+    { tag: "Open", startTimeOffset: 0 },
+    { tag: "Close", startTimeOffset: 5000 },
+  ];
+  const similar = { MediaContainer: { Metadata: [{ ratingKey: "9", type: "movie", title: "Other" }] } };
+  const { ext } = run(direct, {
+    answer: (u) => {
+      const path = new URL(u).pathname;
+      if (path === "/library/metadata/1") return { status: 200, headers: {}, body: JSON.stringify(movie) };
+      if (path === "/library/metadata/1/similar") return { status: 200, headers: {}, body: JSON.stringify(similar) };
+      return null;
+    },
+  });
+  const d = await ext.detail("192.168.1.10:32400/1");
+  assert.deepEqual(d.chapters, [{ title: "Open", startSeconds: 0 }, { title: "Close", startSeconds: 5 }]);
+  assert.equal(d.related[0].title, "Other");
 });
 
 test("detail: a movie sends year and genres when Plex has them", async () => {

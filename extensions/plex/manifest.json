@@ -1,7 +1,7 @@
 {
   "id": "plex",
   "name": "Plex",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "minApi": "2.0.0",
   "domains": [
     "plex.tv",
