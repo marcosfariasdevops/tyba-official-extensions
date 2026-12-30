@@ -32,7 +32,7 @@ Project Gutenberg, Standard Ebooks, Wikisource, Internet Archive (books), Open L
 
 ### Waiting for the app
 
-Audiobookshelf (#31) still waits to be built. LibriVox (#30) uses the catalog API (`limit` capped at 500; 429 possible). The Internet Archive extension already lists the same recordings from `librivoxaudio`; the LibriVox extension adds the publisher's search, Latest feed and narrators.
+LibriVox (#30) uses the catalog API (`limit` capped at 500; 429 possible). The Internet Archive extension already lists the same recordings from `librivoxaudio`; the LibriVox extension adds the publisher's search, Latest feed and narrators. Audiobookshelf (#31) is the user's own server (Bearer token, libraries, play sessions, progress).
 
 ### Needs a decision
 
