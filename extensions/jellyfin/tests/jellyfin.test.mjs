@@ -188,13 +188,13 @@ test("series: an album is one section of tracks in order", async () => {
   assert.equal(page.items[0].id, ids.track);
 });
 
-test("detail: a movie carries overview, year and director", async () => {
+test("detail: a movie carries overview and director; year and genres are fields, not lines", async () => {
   const { x, missed } = run(["detail"]);
   const d = await x.detail(ids.movie);
   assert.deepEqual(missed, []);
   assert.equal(d.item.id, ids.movie);
   assert.equal(d.item.kind, "work");
-  assert.match(d.description, /^Part of The Process Tapes\n\nYear: 1977\n\nDirector: Peer Bode$/);
+  assert.match(d.description, /^Part of The Process Tapes\n\nDirector: Peer Bode$/);
   assert.equal(d.item.publishedAtMillis, Date.UTC(1977, 11, 21));
   assert.equal(d.year, 1977);
   assert.deepEqual(d.genres, []);
@@ -214,6 +214,23 @@ test("detail: a movie sends the genres Jellyfin lists", async () => {
   const d = await x.detail(ids.movie);
   assert.equal(d.year, 1977);
   assert.deepEqual(d.genres, ["Documentary", "Short"]);
+  assert.doesNotMatch(d.description, /Year:|Genres:/);
+});
+
+test("a movie with no premiere date shows its production year, never the day it was added", async () => {
+  const added = "2026-05-01T00:00:00Z";
+  const of = async (it) => {
+    const { x } = run([]);
+    globalThis.http.fetch = async (url) => ({
+      status: 200, headers: {}, url,
+      body: JSON.stringify(url.includes("Authenticate") ? { AccessToken: "t", User: { Id: "u" } } : { Items: [{ Id: "1".padStart(32, "0"), Name: "X", DateCreated: added, ...it }], TotalRecordCount: 1 }),
+    });
+    return (await x.search("x", null)).items[0].publishedAtMillis;
+  };
+  assert.equal(await of({ Type: "Movie", ProductionYear: 1954 }), Date.UTC(1954, 0, 1));
+  assert.equal(await of({ Type: "Movie", ProductionYear: 1954, PremiereDate: "1955-03-02T00:00:00Z" }), Date.UTC(1955, 2, 2));
+  assert.equal(await of({ Type: "Movie" }), null);
+  assert.equal(await of({ Type: "Episode" }), Date.parse(added));
 });
 
 test("detail: an episode and a track name their series and album", async () => {

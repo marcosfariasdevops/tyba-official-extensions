@@ -60,7 +60,7 @@ test("the Prelinger feed lists films with duration, creator and a cursor, sorted
   assert.equal(log[0].headers["user-agent"], UA);
   assert.equal(page.items.length, 4);
   assert.deepEqual(page.items[0], {
-    id: "AboutBan1935", type: "video", kind: "work", title: "About Bananas", url: "https://archive.org/details/AboutBan1935",
+    id: "AboutBan1935", type: "video", title: "About Bananas", url: "https://archive.org/details/AboutBan1935",
     thumbnail: "https://archive.org/services/img/AboutBan1935", creator: { id: "Castle Films", name: "Castle Films" },
     durationSeconds: 663, publishedAtMillis: Date.UTC(1935, 0, 1), language: null,
   });
@@ -126,7 +126,7 @@ test("detail of a film is built from its metadata and needs an MP4 or OGV", asyn
   const { x } = run({ [meta("AboutBan1935")]: [200, fixture("metadata-prelinger.json")] });
   const d = await x.detail("AboutBan1935");
   assert.equal(d.item.type, "video");
-  assert.equal(d.item.kind, "work");
+  assert.equal(d.item.kind, undefined);
   assert.equal(d.item.title, "About Bananas");
   assert.match(d.description, /banana industry/);
   assert.equal(d.category, "Agriculture");
