@@ -8,10 +8,11 @@ Paste this prompt into an AI assistant that can browse the web. It writes a tyba
 
 This is for trying a site out. An extension that should live in this repo is written in TypeScript with tests, as [writing-an-extension.md](writing-an-extension.md) describes.
 
-**Prompt version 2.1.0**, for extension API 2.6.0. When the API changes, update the prompt and this table.
+**Prompt version 2.2.0**, for extension API 2.7.0. When the API changes, update the prompt and this table.
 
 | Prompt | API | Change |
 |---|---|---|
+| 2.2.0 | 2.7.0 | `webview.load` takes `initScript` and says why it gave nothing: `scriptError`, `responseHeaders`. |
 | 2.1.0 | 2.6.0 | Shorter and reordered. Adds servers the user enters, request timeouts, the `playback` hint, sites behind a browser check, translated titles, music releases and scrambled comic pages. `minApi` is higher than `2.0.0` only when needed. |
 | 2.0.0 | 2.0.0 | `audience` is required; `nsfw` is gone. |
 | 1.x | 1.31.0 – 1.39.0 | No longer installs. To fix one, set `"minApi": "2.0.0"` and replace `"nsfw"` with `"audience"`. |
@@ -176,7 +177,7 @@ Series  { id, title, url, poster?, description?, genres?, year?, ongoing?, type?
 
 ## Only if the site needs it
 
-- **A page built by script, a browser check (such as Cloudflare's) or a login**: add the `webview` capability. `webview.load(url, {waitForSelector?, script?, intercept?: string[], captureResponseBody?, timeoutMillis?})` resolves to `{url, html, scriptResult, intercepted: [{url, method, headers, responseStatus?, responseBody?}], userAgent}`. Prefer `http` whenever it works. Test `typeof webview !== "undefined"`. On iPhone, a video page's player may never request its media, so `intercept` finds nothing there.
+- **A page built by script, a browser check (such as Cloudflare's) or a login**: add the `webview` capability. `webview.load(url, {waitForSelector?, script?, intercept?: string[], captureResponseBody?, initScript?, timeoutMillis?})` resolves to `{url, html, scriptResult, scriptError, intercepted: [{url, method, headers, responseStatus?, responseBody?, responseHeaders?}], userAgent}`. `initScript` runs before the page's own scripts; it, `scriptError` and `responseHeaders` are `"minApi": "2.7.0"`. Prefer `http` whenever it works. Test `typeof webview !== "undefined"`. On iPhone, a video page's player may never request its media, so `intercept` finds nothing there.
   Do not catch and replace the errors of `http`: the app recognizes a browser check or a login wall and offers to open the site for me. I sign in myself; never ask for my password in a setting when the site has its own login page. `"webViewUrl"` sets where that window starts.
 - **Titles translated by the site**: put the shown one in `title` and the original in `originalTitle`, with `originalLanguage` and `textLanguage`. `keptLanguages` lists the languages I read, so leave those untranslated.
 - **Scrambled comic pages** (`"minApi": "2.4.0"`): give an image `descramble: {width, height, rects: [{sx, sy, sw, sh, dx, dy}], xorKey?}`; the rects copy tiles of the downloaded image onto a `width`×`height` canvas, covering it exactly once.

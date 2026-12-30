@@ -1,4 +1,4 @@
-// shortcut: hand-written mirror of tyba :extension-api 2.6.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
+// shortcut: hand-written mirror of tyba :extension-api 2.7.0 (extension-api/src/commonMain/kotlin/Api.kt); replace with the npm SDK generated from it (ADR 0002) once that exists
 // How to read it: "API x.y.z" says when the host added a field or call. A 2.x host refuses a manifest whose minApi is 1.x, so every manifest says "minApi": "2.0.0" (or newer) and has an "audience"; within 2.x a field the host does not know is ignored.
 // Every call of an extension is optional; the manifest's capabilities and minApi say which ones the host may ask for (docs/writing-an-extension.md).
 
@@ -334,11 +334,11 @@ declare global {
   // The cookies and the User-Agent a page earns (a Cloudflare clearance, a sign-in) are kept per extension on the device, never synced or backed up, and http.fetch sends them to the host they belong to, so load() once and then call http.get for the rest.
   // A source that needs a person to sign in shows a sign-in window from the extension's settings page, starting at the manifest's webViewUrl.
   /** What webview.load takes. waitForSelector: a CSS selector to wait for before reading the page. script: JavaScript run in the page after that, its string result in scriptResult. intercept: URL patterns (a case-insensitive substring, or /regex/ or /regex/i) of sub-resource requests to report, such as a ".m3u8" a player asks for. timeoutMillis: capped by the host's call timeout. */
-  interface WebViewOptions { headers?: Record<string, string>; waitForSelector?: string | null; script?: string | null; intercept?: string[]; timeoutMillis?: number | null; /** API 2.3.0: also capture the bodies of the fetch and XHR responses that match intercept. */ captureResponseBody?: boolean }
+  interface WebViewOptions { headers?: Record<string, string>; waitForSelector?: string | null; script?: string | null; intercept?: string[]; timeoutMillis?: number | null; /** API 2.3.0: also capture the bodies of the fetch and XHR responses that match intercept. */ captureResponseBody?: boolean; /** API 2.7.0: JavaScript run in the top frame before the page's own scripts, in the hidden browser only and never in the sign-in window; at most 65536 characters. */ initScript?: string | null }
   /** API 2.3.0 adds the response fields; responseBodyTruncated: the body reached a host cap. */
-  interface InterceptedRequest { url: string; method?: string; headers?: Record<string, string>; responseStatus?: number | null; responseBody?: string | null; responseBodyTruncated?: boolean }
+  interface InterceptedRequest { url: string; method?: string; headers?: Record<string, string>; responseStatus?: number | null; responseBody?: string | null; responseBodyTruncated?: boolean; /** API 2.7.0, with captureResponseBody: the response headers the page could read, never set-cookie. */ responseHeaders?: Record<string, string> }
   /** url: where the page ended up, after redirects. html: its DOM when it was read. userAgent: what the engine sent. */
-  interface WebViewResult { url: string; html: string; scriptResult?: string | null; intercepted: InterceptedRequest[]; userAgent?: string | null }
+  interface WebViewResult { url: string; html: string; scriptResult?: string | null; intercepted: InterceptedRequest[]; userAgent?: string | null; /** API 2.7.0: why script threw or rejected, so scriptResult is null. */ scriptError?: string | null }
   interface WebViewCookie { name: string; value: string; domain: string; path?: string; expiresAtMillis?: number | null; secure?: boolean; httpOnly?: boolean }
   const webview: {
     load(url: string, opts?: WebViewOptions): Promise<WebViewResult>;
