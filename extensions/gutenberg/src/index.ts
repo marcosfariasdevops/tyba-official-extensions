@@ -125,6 +125,34 @@ function fromCursor(cursor: string): string {
 
 const SORTS: Record<string, string> = { popular: "downloads", latest: "release_date" };
 const ID = /^\d{1,7}$/;
+const LANG = /^[a-z]{2,3}$/;
+const LANG_NAMES: Record<string, string> = {
+  en: "English", fr: "French", de: "German", es: "Spanish", pt: "Portuguese", it: "Italian", nl: "Dutch", la: "Latin",
+  ru: "Russian", zh: "Chinese", ja: "Japanese", ko: "Korean", ar: "Arabic", el: "Greek", pl: "Polish", sv: "Swedish",
+  da: "Danish", nb: "Norwegian", fi: "Finnish", cs: "Czech", hu: "Hungarian", tr: "Turkish", he: "Hebrew", hi: "Hindi",
+  ca: "Catalan", ro: "Romanian", uk: "Ukrainian",
+};
+
+/** ISO 639-1 tags of the user's reading languages that Gutenberg's `l.<code>` query accepts. */
+export function readingLangs(): string[] {
+  const tags = typeof readingLanguages === "undefined" || !Array.isArray(readingLanguages) ? [] : readingLanguages;
+  const out: string[] = [];
+  for (const tag of tags) {
+    let code = String(tag).toLowerCase().split("-")[0];
+    if (code === "nn" || code === "no") code = "nb";
+    if (LANG.test(code) && !out.includes(code)) out.push(code);
+  }
+  return out;
+}
+
+function langQuery(code: string | null, extra = ""): string {
+  const parts = [code ? `l.${code}` : "", extra.trim()].filter(Boolean);
+  return parts.length ? `query=${encodeURIComponent(parts.join(" "))}&` : "";
+}
+
+function feedUrl(sort: string, code: string | null): string {
+  return `${SITE}/ebooks/search.opds/?${langQuery(code)}sort_order=${sort}`;
+}
 
 function checkId(id: string): string {
   if (!ID.test(id)) throw new Error(`Project Gutenberg: bad book id ${id}`);
@@ -138,17 +166,32 @@ export function linkedBook(url: string): string | null {
 
 const extension: Extension = {
   async feeds() {
-    return [
-      { id: "popular", title: "Popular" },
-      { id: "latest", title: "Latest" },
+    const sections: FeedSection[] = [
+      { id: "popular", title: "Popular", type: "book" },
+      { id: "latest", title: "Latest", type: "book" },
     ];
+    for (const code of readingLangs()) {
+      const name = LANG_NAMES[code] ?? code;
+      sections.push({ id: `popular:${code}`, title: `Popular (${name})`, type: "book" });
+      sections.push({ id: `latest:${code}`, title: `Latest (${name})`, type: "book" });
+    }
+    return sections;
   },
   async feed(cursor, section) {
-    const sort = SORTS[section ?? "popular"] ?? SORTS.popular;
-    return listing(await get(cursor ? fromCursor(cursor) : `${SITE}/ebooks/search.opds/?sort_order=${sort}`));
+    if (cursor) return listing(await get(fromCursor(cursor)));
+    const id = section ?? "popular";
+    const lang = /^(popular|latest):([a-z]{2,3})$/.exec(id);
+    const sort = SORTS[lang ? lang[1] : id] ?? SORTS.popular;
+    if (!lang && id !== "popular" && id !== "latest") throw new Error(`Project Gutenberg: unknown feed ${id}`);
+    return listing(await get(feedUrl(sort, lang ? lang[2] : null)));
   },
   async search(query, cursor) {
-    return listing(await get(cursor ? fromCursor(cursor) : `${SITE}/ebooks/search.opds/?query=${encodeURIComponent(query.trim())}`));
+    if (cursor) return listing(await get(fromCursor(cursor)));
+    const langs = readingLangs();
+    // why: Gutenberg's OPDS treats "l.pt Dom" as Portuguese titles matching Dom; several reading languages stay unfiltered
+    const code = langs.length === 1 ? langs[0] : null;
+    const q = [code ? `l.${code}` : "", query.trim()].filter(Boolean).join(" ");
+    return listing(await get(`${SITE}/ebooks/search.opds/?query=${encodeURIComponent(q)}`));
   },
   async detail(id) {
     return record(checkId(id), await get(`${SITE}/ebooks/${checkId(id)}.opds`));
