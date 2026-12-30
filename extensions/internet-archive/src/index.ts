@@ -378,7 +378,7 @@ export function mediaUrl(key: MediaKey, sort: string, cursor: string | null): st
 function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
   const name = first(m.creator);
   const who = name && !/^unknown$/i.test(name.trim()) ? prettyName(name) : null;
-  return {
+  const item: Item = {
     id,
     type: src.type,
     title: cleanTitle(first(m.title) ?? "") || id,
@@ -389,6 +389,9 @@ function toMediaItem(id: string, m: Raw, src: MediaSource): Item {
     publishedAtMillis: year(m.date),
     language: bcp47Of(first(m.language)),
   };
+  // why: a Prelinger film is a whole work; audiobooks and radio stay ordinary media of their type
+  if (src.type === "video") item.kind = "work";
+  return item;
 }
 
 /** A scrape response of a media source as a page: only items that are in the source's collection and have an open licence. */

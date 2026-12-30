@@ -141,6 +141,8 @@ function item(t: Target, m: PxMeta): Item {
     publishedAtMillis: m.originallyAvailableAt ? Date.parse(m.originallyAvailableAt) : m.addedAt ? m.addedAt * 1000 : null,
   };
   if (isSeries(m)) out.kind = "series";
+  // why: a movie is a whole film, so the host can open its page; episodes and clips stay ordinary media
+  else if (m.type === "movie") out.kind = "work";
   if (m.type === "track" || m.type === "album") {
     const artist = m.type === "track" ? m.grandparentRatingKey : m.parentRatingKey;
     const name = m.type === "track" ? m.grandparentTitle : m.parentTitle;
@@ -209,7 +211,13 @@ globalThis.extension = {
     const [host, rk] = splitId(id);
     const t = await at(host);
     const m = await metadata(t, rk);
-    return { item: item(t, m), description: m.summary || null, category: m.Genre?.[0]?.tag ?? null };
+    const out: Detail = { item: item(t, m), description: m.summary || null, category: m.Genre?.[0]?.tag ?? null };
+    // why: year and genres sit on Detail for a work (API 2.8.0); an older host ignores fields it does not know
+    if (m.type === "movie") {
+      out.year = m.year ?? null;
+      out.genres = (m.Genre ?? []).map((g) => g.tag);
+    }
+    return out;
   },
 
   async series(id) {

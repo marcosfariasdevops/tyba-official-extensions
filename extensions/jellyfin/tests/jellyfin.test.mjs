@@ -46,7 +46,7 @@ test("signs in once with the MediaBrowser header, keeps only token and user id, 
   assert.equal(logins.length, 1);
   assert.equal(logins[0].method, "POST");
   assert.deepEqual(JSON.parse(logins[0].body), { Username: "tyba", Pw: "secret-pw" });
-  assert.equal(logins[0].headers.Authorization, 'MediaBrowser Client="tyba", Device="tyba", DeviceId="' + data.get("deviceId") + '", Version="1.1.0"');
+  assert.equal(logins[0].headers.Authorization, 'MediaBrowser Client="tyba", Device="tyba", DeviceId="' + data.get("deviceId") + '", Version="1.2.0"');
   assert.match(data.get("deviceId"), /^[0-9a-f]{32}$/);
   const saved = data.get(`auth:${SERVER}|tyba`);
   assert.deepEqual(JSON.parse(saved), { token: "TESTTOKEN", userId: "a2e87b79f1a6428bb1c376ed4e0d04a6" });
@@ -112,7 +112,7 @@ test("feed: view items newest first, typed by what they are", async () => {
   const m = movies.items[0];
   assert.equal(m.id, ids.movie);
   assert.equal(m.type, "video");
-  assert.equal(m.kind, "media");
+  assert.equal(m.kind, "work");
   assert.equal(m.durationSeconds, 20);
   assert.equal(m.url, `${SERVER}/web/#/details?id=${raw(ids.movie)}`);
   assert.match(m.thumbnail, new RegExp(`^${SERVER}/Items/${raw(ids.movie)}/Images/Primary\\?maxWidth=480&tag=[0-9a-f]+$`));
@@ -123,7 +123,9 @@ test("feed: view items newest first, typed by what they are", async () => {
 
 test("feed: Continue watching lists the started movie; no section picks the first", async () => {
   const { x } = run(["feeds"]);
-  assert.equal((await x.feed(null, "resume")).items[0].id, ids.movie);
+  const movie = (await x.feed(null, "resume")).items[0];
+  assert.equal(movie.id, ids.movie);
+  assert.equal(movie.kind, "work");
 });
 
 test("search: one query over the playable types", async () => {
@@ -133,6 +135,16 @@ test("search: one query over the playable types", async () => {
   assert.ok(log.some((l) => l.url.includes("searchTerm=tone&recursive=true&includeItemTypes=Movie,Series,Episode,MusicAlbum,Audio,MusicVideo")));
   assert.deepEqual(page.items.map((i) => [i.title, i.type]), [["Tone 1", "music"], ["Tone 2", "music"]]);
   assert.equal(page.nextCursor, null);
+});
+
+test("search: a movie is a whole work", async () => {
+  const { x } = run([]);
+  globalThis.http.fetch = async (url) => ({
+    url, status: 200, headers: {},
+    body: JSON.stringify(url.includes("Authenticate") ? { AccessToken: "t", User: { Id: "u" } } : { Items: [{ Id: "1".padStart(32, "0"), Name: "Film", Type: "Movie", ProductionYear: 1999 }], TotalRecordCount: 1 }),
+  });
+  const page = await x.search("film", null);
+  assert.deepEqual([page.items[0].type, page.items[0].kind, page.items[0].title], ["video", "work", "Film"]);
 });
 
 test("pagination: the cursor is the next startIndex while the server has more", async () => {
@@ -158,6 +170,7 @@ test("series: a show's seasons are sections and its episodes the entries", async
   assert.deepEqual(page.items.map((i) => i.entry.number), [1, 2]);
   assert.deepEqual([page.items[0].entry.seriesId, page.items[0].entry.sectionId, page.items[0].entry.section], [ids.show, s.sections[0].id, 1]);
   assert.equal(page.items[0].type, "video");
+  assert.equal(page.items[0].kind, "media");
   assert.equal(page.items[0].id, ids.episode);
 });
 
@@ -176,14 +189,36 @@ test("detail: a movie carries overview, year and director", async () => {
   const d = await x.detail(ids.movie);
   assert.deepEqual(missed, []);
   assert.equal(d.item.id, ids.movie);
+  assert.equal(d.item.kind, "work");
   assert.match(d.description, /^Part of The Process Tapes\n\nYear: 1977\n\nDirector: Peer Bode$/);
   assert.equal(d.item.publishedAtMillis, Date.UTC(1977, 11, 21));
+  assert.equal(d.year, 1977);
+  assert.deepEqual(d.genres, []);
+});
+
+test("detail: a movie sends the genres Jellyfin lists", async () => {
+  const saved = { deviceId: "d", [`auth:${SERVER}|tyba`]: JSON.stringify({ token: "TESTTOKEN", userId: "a2e87b79f1a6428bb1c376ed4e0d04a6" }) };
+  const { x } = run(["detail"], { saved });
+  const inner = globalThis.http.fetch;
+  globalThis.http.fetch = async (url, o = {}) => {
+    const res = await inner(url, o);
+    if (!url.includes(`/Items/${raw(ids.movie)}?`)) return res;
+    const body = JSON.parse(res.body);
+    body.Genres = ["Documentary", "Short"];
+    return { ...res, body: JSON.stringify(body) };
+  };
+  const d = await x.detail(ids.movie);
+  assert.equal(d.year, 1977);
+  assert.deepEqual(d.genres, ["Documentary", "Short"]);
 });
 
 test("detail: an episode and a track name their series and album", async () => {
   const { x } = run(["detail"]);
   const e = await x.detail(ids.episode);
   assert.deepEqual([e.item.entry.seriesId, e.item.entry.number], [ids.show, 1]);
+  assert.equal(e.item.kind, "media");
+  assert.equal(e.year, undefined);
+  assert.equal(e.genres, undefined);
   const t = await x.detail(ids.track);
   assert.deepEqual([t.item.type, t.item.entry.seriesId, t.item.entry.seriesTitle], ["music", ids.album, "Sine Album"]);
   assert.equal(t.item.creator.name, "Tyba Tones");
