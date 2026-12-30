@@ -1,0 +1,104 @@
+{
+  "books": [
+    {
+      "id": "23188",
+      "title": "Amazing Stories Annual - Vol No. 1",
+      "description": "Compendium of 7 science fiction stories by famous authors of the time:  Edgar Rice Burroughs, A. Merritt, Austin Hall, A. Hyatt Verrill, Jacques Morgan and H.G. Wells.  Stories that deal with Mars, exploration into the jungle, scientists that save the earth, or other timely stories of the period. - Summary by Joseph DeNoia",
+      "language": "English",
+      "num_sections": "41",
+      "url_librivox": "",
+      "totaltimesecs": 0,
+      "authors": [
+        {
+          "id": "18",
+          "first_name": "",
+          "last_name": "Various",
+          "dob": "",
+          "dod": ""
+        }
+      ],
+      "coverart_jpg": null,
+      "coverart_thumbnail": null
+    },
+    {
+      "id": "23187",
+      "title": "Twelve Years in a Monastery",
+      "description": "Joseph McCabe (1867\u20131955) was one of the most active and prolific advocates of secularism in the early Twentieth Century.  Raised in a pious Catholic family, he entered the Franciscan order in 1882 and was ordained in 1890, taking the name Father Anthony.  Over the next few years he gradually lost his faith and left the priesthood in 1896.   Thereafter, he became a strident critic of religion in general and Catholicism in particular,  and engaged in debates with notable religious celebrities, including Cardinal Henry Manning.\r\n\r\nMcCabe was an outstanding scholar and linguist, and published over 250 books and pamphlets.  His books cover many subjects, including theology, philosophy, history and popular science, and include translations of scientific and historical texts.\r\n\r\nIn Twelve Years in a Monastery, he discusses his life as a priest and the process by which he lost his faith.\r\n - Summary by Algy Pug",
+      "language": "English",
+      "num_sections": "13",
+      "url_librivox": "",
+      "totaltimesecs": 0,
+      "authors": [
+        {
+          "id": "7080",
+          "first_name": "Joseph Martin",
+          "last_name": "McCabe",
+          "dob": "1867",
+          "dod": "1955"
+        }
+      ],
+      "coverart_jpg": null,
+      "coverart_thumbnail": null
+    },
+    {
+      "id": "23186",
+      "title": "Mother West Wind's Animal Friends (Version 2)",
+      "description": "to be completed after recording - Summary by Jude Somers",
+      "language": "English",
+      "num_sections": "15",
+      "url_librivox": "",
+      "totaltimesecs": 0,
+      "authors": [
+        {
+          "id": "282",
+          "first_name": "Thornton W.",
+          "last_name": "Burgess",
+          "dob": "1874",
+          "dod": "1965"
+        }
+      ],
+      "coverart_jpg": null,
+      "coverart_thumbnail": null
+    },
+    {
+      "id": "23185",
+      "title": "David Thompson, the Explorer",
+      "description": "David Thompson, the Explorer, chronicles the life of the British fur trader, surveyor, and cartographer who became one of the greatest land geographers of North America. It follows his humble origins as an orphan in London, through his apprenticeship with the Hudson's Bay Company, to his remarkable career mapping vast stretches of the continent for both the Hudson's Bay and North West Companies. by Kevin McAsh",
+      "language": "English",
+      "num_sections": "8",
+      "url_librivox": "",
+      "totaltimesecs": 0,
+      "authors": [
+        {
+          "id": "19985",
+          "first_name": "Charles Norris",
+          "last_name": "Cochrane",
+          "dob": "1889",
+          "dod": "1945"
+        }
+      ],
+      "coverart_jpg": null,
+      "coverart_thumbnail": null
+    },
+    {
+      "id": "23184",
+      "title": "Household Words Issue 26",
+      "description": "Household Words was an English weekly magazine edited by Charles Dickens in the 1850s. It took its name from the line in Shakespeare's Henry V: \"Familiar in his mouth as household words.\" The subject matter was varied, including poetry, fiction, non-fiction and opinions. - Summary by LynneT",
+      "language": "English",
+      "num_sections": "8",
+      "url_librivox": "",
+      "totaltimesecs": 0,
+      "authors": [
+        {
+          "id": "91",
+          "first_name": "Charles",
+          "last_name": "Dickens",
+          "dob": "1812",
+          "dod": "1870"
+        }
+      ],
+      "coverart_jpg": null,
+      "coverart_thumbnail": null
+    }
+  ]
+}
