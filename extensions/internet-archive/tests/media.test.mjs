@@ -10,7 +10,7 @@ const code = (await build({ entryPoints: [src], bundle: true, write: false, form
 const fixture = (n) => readFileSync(new URL("./fixtures/" + n, import.meta.url), "utf8");
 const json = (n) => JSON.parse(fixture(n));
 
-const UA = "tyba-official-extensions/1.7.1 (internet-archive)";
+const UA = "tyba-official-extensions/1.8.0 (internet-archive)";
 const BASE = "https://archive.org/services/search/v1/scrape?q=";
 const media = (collection, type, fields, sort, extra = "", cursor) =>
   BASE + encodeURIComponent(`collection:${collection} AND mediatype:${type} AND NOT access-restricted-item:true${extra}`) +
@@ -44,11 +44,13 @@ function run(table = {}, opts = {}) {
 test("feeds list the book feeds and one popular and one recent feed per collection", async () => {
   const { x } = run();
   const f = await x.feeds();
-  assert.deepEqual(f.map((s) => s.id), ["popular", "recent", "prelinger", "prelinger-recent", "librivox", "librivox-recent", "oldtimeradio", "oldtimeradio-recent"]);
+  assert.deepEqual(f.map((s) => s.id), ["popular", "recent", "prelinger", "prelinger-recent", "librivox", "librivox-recent", "oldtimeradio", "oldtimeradio-recent", "netlabels", "netlabels-recent"]);
   // each feed names its own type, so one extension fills the Books, Videos, Audiobooks and Music tabs
   assert.deepEqual(Object.fromEntries(f.map((s) => [s.id, s.type])), {
-    popular: "book", recent: "book", prelinger: "video", "prelinger-recent": "video", librivox: "audiobook", "librivox-recent": "audiobook", oldtimeradio: "music", "oldtimeradio-recent": "music",
+    popular: "book", recent: "book", prelinger: "video", "prelinger-recent": "video", librivox: "audiobook", "librivox-recent": "audiobook", oldtimeradio: "music", "oldtimeradio-recent": "music", netlabels: "music", "netlabels-recent": "music",
   });
+  assert.deepEqual((await x.feeds("films")).map((s) => s.id), ["prelinger", "prelinger-recent"]);
+  assert.deepEqual((await x.feeds("books")).map((s) => s.id), ["popular", "recent"]);
 });
 
 test("the Prelinger feed lists films with duration, creator and a cursor, sorted by downloads", async () => {
@@ -172,26 +174,26 @@ test("a LibriVox audiobook is a list of MP3 chapters in order, one format only",
   assert.equal(d.category, "Literature");
   assert.equal(d.partsKind, "parts");
   assert.deepEqual(d.parts.map((p) => p.id), [
-    "art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3",
-    "art_of_war_librivox/art_of_war_03-04_sun_tzu_64kb.mp3",
-    "art_of_war_librivox/art_of_war_05-06_sun_tzu_64kb.mp3",
-    "art_of_war_librivox/art_of_war_07-08_sun_tzu_64kb.mp3",
+    "art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3",
+    "art_of_war_librivox/art_of_war_03-04_sun_tzu.mp3",
+    "art_of_war_librivox/art_of_war_05-06_sun_tzu.mp3",
+    "art_of_war_librivox/art_of_war_07-08_sun_tzu.mp3",
   ]);
   assert.equal(d.parts[0].title, "1 Laying Plans - 2 Waging War");
-  assert.equal(d.parts[0].durationSeconds, 506);
+  assert.equal(d.parts[0].durationSeconds, 507);
 });
 
 test("a part is checked against the item's metadata before it gets a URL", async () => {
   const table = { [meta("art_of_war_librivox")]: [200, fixture("metadata-librivox.json")] };
   const { x, log } = run(table);
-  const s = await x.streams("art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3");
+  const s = await x.streams("art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3");
   assert.equal(log.length, 1);
-  assert.deepEqual(s.streams, [{ url: "https://archive.org/download/art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3", kind: "audio-only", mimeType: "audio/mpeg" }]);
-  for (const bad of ["art_of_war_librivox/not_listed.mp3", "art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3", "art_of_war_librivox/../etc.mp3"]) await assert.rejects(() => run(table).x.streams(bad), /unknown part/);
+  assert.deepEqual(s.streams, [{ url: "https://archive.org/download/art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3", kind: "audio-only", mimeType: "audio/mpeg" }]);
+  for (const bad of ["art_of_war_librivox/not_listed.mp3", "art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3", "art_of_war_librivox/../etc.mp3"]) await assert.rejects(() => run(table).x.streams(bad), /unknown part/);
   for (const bad of ["/a.mp3", "bad id/a.mp3"]) await assert.rejects(() => run(table).x.streams(bad));
   const other = json("metadata-librivox.json");
   other.metadata.collection = ["opensource_audio"];
-  await assert.rejects(() => run({ [meta("art_of_war_librivox")]: [200, JSON.stringify(other)] }).x.streams("art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3"), /not an open/);
+  await assert.rejects(() => run({ [meta("art_of_war_librivox")]: [200, JSON.stringify(other)] }).x.streams("art_of_war_librivox/art_of_war_01-02_sun_tzu.mp3"), /not an open/);
   const film = run({ [meta("AboutBan1935")]: [200, fixture("metadata-prelinger.json")] });
   await assert.rejects(() => film.x.streams("AboutBan1935/AboutBan1935.mp4"), /unknown part/);
 });
@@ -201,6 +203,22 @@ test("an item that is not in the source's collection is dropped from its feed", 
   body.items.push({ identifier: "foreign", title: "F", mediatype: "movies", licenseurl: "http://creativecommons.org/publicdomain/zero/1.0/", collection: ["opensource_movies"] }, { identifier: "nocoll", title: "G", mediatype: "movies" });
   const { x } = run({ [PRE()]: [200, JSON.stringify(body)] });
   assert.deepEqual((await x.feed(null, "prelinger")).items.map((i) => i.id), ["AboutBan1935", "Doctorin1946", "HealthYo1953", "FromtheG1954"]);
+});
+
+test("search on a media source asks that collection, and netlabels drops items with no open licence", async () => {
+  const films = BASE + encodeURIComponent("collection:prelinger AND mediatype:movies AND NOT access-restricted-item:true AND (banana)") +
+    "&fields=identifier,title,creator,date,licenseurl,mediatype,runtime,collection&count=100";
+  const labels = BASE + encodeURIComponent("collection:netlabels AND mediatype:audio AND NOT access-restricted-item:true" + OTR_LICENCE + " AND (wallbient)") +
+    "&fields=identifier,creator,title,date,licenseurl,mediatype,runtime,collection&count=100";
+  const body = { items: [
+    { identifier: "open-album", title: "Open", mediatype: "audio", collection: ["netlabels"], licenseurl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    { identifier: "nc-album", title: "NC", mediatype: "audio", collection: ["netlabels"], licenseurl: "https://creativecommons.org/licenses/by-nc/3.0/" },
+    { identifier: "bare-album", title: "Bare", mediatype: "audio", collection: ["netlabels"] },
+  ] };
+  const { x, missed } = run({ [films]: [200, fixture("feed-prelinger.json")], [labels]: [200, JSON.stringify(body)] });
+  assert.ok((await x.search("banana", null, "films")).items.length > 0);
+  assert.deepEqual((await x.search("wallbient", null, "netlabels")).items.map((i) => i.id), ["open-album"]);
+  assert.deepEqual(missed, []);
 });
 
 test("an unknown feed id throws before any request", async () => {

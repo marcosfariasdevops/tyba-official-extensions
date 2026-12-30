@@ -14,7 +14,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Project Gutenberg](docs/extensions/gutenberg.md) | Books | Search, Popular and Latest feeds, EPUBs from the PGLAF mirror | 2.0.0 |
 | [Standard Ebooks](docs/extensions/standard-ebooks.md) | Books | New Releases feed; search and the full catalog with a Patrons Circle email | 2.0.0 |
 | [Wikisource](docs/extensions/wikisource.md) | Books | Search in your reading languages, EPUBs from WS Export | 2.0.0 |
-| [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audiobooks, music | Open texts with an EPUB, Prelinger films, LibriVox audiobooks and licence-filtered Old Time Radio: search (books), Popular and Recently added feeds per collection, each feed with its own type | 2.0.0 |
+| [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audiobooks, music | Open texts, Prelinger films, LibriVox, Old Time Radio and Netlabels as separate sources, each searchable, with higher-quality MP3s when listed | 2.0.0 |
 | [LibriVox](docs/extensions/librivox.md) | Audiobooks | Public-domain audiobooks from LibriVox's catalog: search, Latest feed, chapters as parts, narrators; files on archive.org | 2.0.0 |
 | [Audiobookshelf](docs/extensions/audiobookshelf.md) | Audiobooks, podcasts | Your own Audiobookshelf server: libraries, search, chapters, podcast episodes, progress sync | 2.0.0 |
 | [Pepper&Carrot](docs/extensions/pepper-carrot.md) | Comics | The CC BY webcomic by David Revoy: episodes as pages, translations in your reading languages | 2.0.0 |
