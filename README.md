@@ -15,6 +15,7 @@ tyba ships with this repo already added (tyba ADR 0107), so its extensions show 
 | [Standard Ebooks](docs/extensions/standard-ebooks.md) | Books | New Releases feed; search and the full catalog with a Patrons Circle email | 2.0.0 |
 | [Wikisource](docs/extensions/wikisource.md) | Books | Search in your reading languages, EPUBs from WS Export | 2.0.0 |
 | [Internet Archive](docs/extensions/internet-archive.md) | Books, video, audiobooks, music | Open texts with an EPUB, Prelinger films, LibriVox audiobooks and licence-filtered Old Time Radio: search (books), Popular and Recently added feeds per collection, each feed with its own type | 2.0.0 |
+| [LibriVox](docs/extensions/librivox.md) | Audiobooks | Public-domain audiobooks from LibriVox's catalog: search, Latest feed, chapters as parts, narrators; files on archive.org | 2.0.0 |
 | [Pepper&Carrot](docs/extensions/pepper-carrot.md) | Comics | The CC BY webcomic by David Revoy: episodes as pages, translations in your reading languages | 2.0.0 |
 | [Open Library](docs/extensions/open-library.md) | Books | Public editions only: search, Popular feed, EPUBs from archive.org | 2.0.0 |
 | [OPDS catalog](docs/extensions/opds.md) | Books, comics | Your own OPDS catalog (Calibre-Web, Calibre, Komga, Kavita, Stump): feeds, search, EPUBs, comics page by page | 2.0.0 |

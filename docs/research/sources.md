@@ -32,7 +32,7 @@ Project Gutenberg, Standard Ebooks, Wikisource, Internet Archive (books), Open L
 
 ### Waiting for the app
 
-LibriVox (#30) and Audiobookshelf (#31) wait for audiobook support in tyba (tyba#537, milestone Audiobooks). LibriVox's API caps `limit` at 500 and may add 429s.
+Audiobookshelf (#31) still waits to be built. LibriVox (#30) uses the catalog API (`limit` capped at 500; 429 possible). The Internet Archive extension already lists the same recordings from `librivoxaudio`; the LibriVox extension adds the publisher's search, Latest feed and narrators.
 
 ### Needs a decision
 

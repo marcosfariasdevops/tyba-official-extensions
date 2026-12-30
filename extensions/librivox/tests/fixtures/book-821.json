@@ -1,0 +1,218 @@
+{
+  "books": [
+    {
+      "id": "821",
+      "title": "Magi",
+      "description": "LibriVox volunteers bring you 14 different recordings of <em>The Magi</em>, by William Butler Yeats to celebrate the Feast of the Epiphany. This was the weekly poetry project for the week of January 7th, 2007.",
+      "language": "English",
+      "num_sections": "14",
+      "url_librivox": "https://librivox.org/the-magi-by-william-butler-yeats/",
+      "totaltimesecs": 759,
+      "authors": [
+        {
+          "id": "335",
+          "first_name": "William Butler",
+          "last_name": "Yeats",
+          "dob": "1865",
+          "dod": "1939"
+        }
+      ],
+      "coverart_jpg": "https://archive.org/download/magi_librivox/Magi_1107.jpg",
+      "coverart_thumbnail": "https://archive.org/download/magi_librivox/Magi_1107_thumb.jpg",
+      "genres": [
+        {
+          "id": "25",
+          "name": "Poetry"
+        },
+        {
+          "id": "71",
+          "name": "Multi-version (Weekly and Fortnightly poetry)"
+        }
+      ],
+      "sections": [
+        {
+          "id": "133518",
+          "section_number": "1",
+          "title": "Version 1",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_apc_64kb.mp3",
+          "playtime": "58",
+          "readers": [
+            {
+              "reader_id": "30",
+              "display_name": "Annie Coleman Rothenberg"
+            }
+          ]
+        },
+        {
+          "id": "133519",
+          "section_number": "2",
+          "title": "Version 2",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_avl_64kb.mp3",
+          "playtime": "62",
+          "readers": [
+            {
+              "reader_id": "622",
+              "display_name": "Andrew Lebrun"
+            }
+          ]
+        },
+        {
+          "id": "133520",
+          "section_number": "3",
+          "title": "Version 3",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_bp_64kb.mp3",
+          "playtime": "49",
+          "readers": [
+            {
+              "reader_id": "1044",
+              "display_name": "Beth Peat"
+            }
+          ]
+        },
+        {
+          "id": "133521",
+          "section_number": "4",
+          "title": "Version 4",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_cg_64kb.mp3",
+          "playtime": "49",
+          "readers": [
+            {
+              "reader_id": "125",
+              "display_name": "Claire Goget"
+            }
+          ]
+        },
+        {
+          "id": "133522",
+          "section_number": "5",
+          "title": "Version 5",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_db_64kb.mp3",
+          "playtime": "50",
+          "readers": [
+            {
+              "reader_id": "1047",
+              "display_name": "Dixie"
+            }
+          ]
+        },
+        {
+          "id": "133523",
+          "section_number": "6",
+          "title": "Version 6",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_dda_64kb.mp3",
+          "playtime": "56",
+          "readers": [
+            {
+              "reader_id": "859",
+              "display_name": "Douglas D. Anderson"
+            }
+          ]
+        },
+        {
+          "id": "133524",
+          "section_number": "7",
+          "title": "Version 7",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_ja_64kb.mp3",
+          "playtime": "49",
+          "readers": [
+            {
+              "reader_id": "1018",
+              "display_name": "JimmyLogan"
+            }
+          ]
+        },
+        {
+          "id": "133525",
+          "section_number": "8",
+          "title": "Version 8",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_jb_64kb.mp3",
+          "playtime": "50",
+          "readers": [
+            {
+              "reader_id": "77",
+              "display_name": "JemmaBlythe"
+            }
+          ]
+        },
+        {
+          "id": "133526",
+          "section_number": "9",
+          "title": "Version 9",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_jcj_64kb.mp3",
+          "playtime": "72",
+          "readers": [
+            {
+              "reader_id": "606",
+              "display_name": "Julian Jamison"
+            }
+          ]
+        },
+        {
+          "id": "133527",
+          "section_number": "10",
+          "title": "Version 10",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_klh_64kb.mp3",
+          "playtime": "62",
+          "readers": [
+            {
+              "reader_id": "28",
+              "display_name": "Kristin Hughes (1974-2021)"
+            }
+          ]
+        },
+        {
+          "id": "133528",
+          "section_number": "11",
+          "title": "Version 11",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_lds_64kb.mp3",
+          "playtime": "47",
+          "readers": [
+            {
+              "reader_id": "981",
+              "display_name": "Lowell"
+            }
+          ]
+        },
+        {
+          "id": "133529",
+          "section_number": "12",
+          "title": "Version 12",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_sdm_64kb.mp3",
+          "playtime": "56",
+          "readers": [
+            {
+              "reader_id": "27",
+              "display_name": "Sean McKinley"
+            }
+          ]
+        },
+        {
+          "id": "133530",
+          "section_number": "13",
+          "title": "Version 13",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_smm_64kb.mp3",
+          "playtime": "54",
+          "readers": [
+            {
+              "reader_id": "231",
+              "display_name": "Sean McGaughey"
+            }
+          ]
+        },
+        {
+          "id": "133531",
+          "section_number": "14",
+          "title": "Version 14",
+          "listen_url": "https://www.archive.org/download/magi_librivox/magi_yeats_sn_64kb.mp3",
+          "playtime": "45",
+          "readers": [
+            {
+              "reader_id": "1048",
+              "display_name": "Sean N."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "books": [
+    {
+      "id": "821",
+      "title": "Magi",
+      "description": "LibriVox volunteers bring you 14 different recordings of <em>The Magi</em>, by William Butler Yeats to celebrate the Feast of the Epiphany. This was the weekly poetry project for the week of January 7th, 2007.",
+      "language": "English",
+      "num_sections": "14",
+      "url_librivox": "https://librivox.org/the-magi-by-william-butler-yeats/",
+      "totaltimesecs": 759,
+      "authors": [
+        {
+          "id": "335",
+          "first_name": "William Butler",
+          "last_name": "Yeats",
+          "dob": "1865",
+          "dod": "1939"
+        }
+      ],
+      "coverart_jpg": "https://archive.org/download/magi_librivox/Magi_1107.jpg",
+      "coverart_thumbnail": "https://archive.org/download/magi_librivox/Magi_1107_thumb.jpg"
+    }
+  ]
+}

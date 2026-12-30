@@ -1,0 +1,21 @@
+{
+  "id": "librivox",
+  "name": "LibriVox",
+  "version": "0.1.0",
+  "minApi": "2.0.0",
+  "domains": [
+    "librivox.org",
+    "archive.org"
+  ],
+  "types": [
+    "audiobook"
+  ],
+  "capabilities": [
+    "search",
+    "feed",
+    "detail",
+    "streams"
+  ],
+  "audience": "general",
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABsUlEQVR4nO2boU/EMBTG+3fUIxtOklMToO88ZoKcqcCgCEgEgswQBP8A4gQoAuoMBkEuwaFOgEPM4EuarAkZI2sWtu+t7y35/Pf91vZ1XZ9SEY81OrNGF9bolTW6tEY7oiorj95rFpOtLXhujd4QCNZV3nveJfjEGr0mEOC/5LNMYsPPiQ/zrvKZ5jHh0Ub7VjOEatin+OabRsLv6ZDYnG/Tuh4+J2BqaOU/AYy51HXVJoTPCJhBKVPVrgltBKVCVVtHtBGUVopJ6ftLpSJgAioBgDaAlgBAG0CrdwDPy8Kd7G7Dg8IAfH08uc+3R3dzegAPCwMQ9Hp/7c5mU3hoGICgu/NDeHAoAK/3l1t3sb/HF0DQw+WxO9rZ4gsgLJJXixlfAEGIkkkKAKJkkgMwdMkkC2CokkkeQN8lcxQA+iyZowLQR8kUAGMCwHYKsF4E2ZZBthsh1lthth9DrD+H2R6IsD4SY3soyvZYnPWPEfa/xqhLAKANoCUA0AbQkmtyclFSrsoyvyzN/rq8NExIy4w0TUnbXAOEFEdCe+NkbTqktCbEt87WQPBsnm4AkWz7/DeSGlpB87yTXwAAAABJRU5ErkJggg=="
+}
